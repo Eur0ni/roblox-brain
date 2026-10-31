@@ -1,0 +1,10 @@
+# The Studio MCP runs code in its own Luau VM
+
+**What happened:** requiring the game's server modules from the MCP's code tool gave fresh
+copies with no player data, so tests saw empty state.
+
+**Fix:** a Studio-only BindableFunction `ServerStorage.DevTools` that the game creates. The MCP
+calls `:Invoke("addCoins", player, 5000)` and reaches the real modules (`modules/DevTools`).
+
+**Rule:** every game gets DevTools from day one. Add a command for each new system so it can be
+tested without grinding.

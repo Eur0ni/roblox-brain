@@ -1,0 +1,47 @@
+# Lessons
+
+Every mistake we made and how we fixed it. One short note per file: what happened, the fix, the
+rule. Add a new note when something costs us time, and add it to this list.
+
+## Rojo, Git and files
+- [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`
+- [rojo-new-files-need-restart](rojo-new-files-need-restart.md): new folders in the project file need a restart
+- [props-rbxm-empty-copy](props-rbxm-empty-copy.md): saving Props from Studio can save an empty copy
+- [binary-files-dont-merge](binary-files-dont-merge.md): one person per `.rbxm` at a time
+- [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
+- [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
+
+## Studio MCP and testing
+- [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
+- [require-cache-clone](require-cache-clone.md): `require(module:Clone())`
+- [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front
+- [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
+- [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
+
+## Luau and engine traps
+- [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
+- [streaming-teleport](streaming-teleport.md): `RequestStreamAroundAsync` before teleports
+- [prompt-inside-prop](prompt-inside-prop.md): prompts inside props never show
+- [scaleto-is-relative](scaleto-is-relative.md): scale from `GetScale()`
+- [client-motion-drift](client-motion-drift.md): client motion from recorded rest offsets, not the pivot
+- [far-objects-in-fog](far-objects-in-fog.md): sky things go on the Sky
+- [duplicate-lighting](duplicate-lighting.md): the Baseplate template doubles Atmosphere and Bloom
+- [new-emoji-render-blank](new-emoji-render-blank.md): Unicode 12 emoji or older
+- [default-animations](default-animations.md): NPCs rely on Roblox's default animation ids
+- [part-count](part-count.md): streaming, non-colliding decor, merged parts
+
+## Models and art
+- [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
+- [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
+- [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them
+- [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
+- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses
+
+## Game design
+- [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
+- [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating
+- [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
+- [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
+
+## Working together
+- [big-batches](big-batches.md): the owner likes big batches and one report at the end

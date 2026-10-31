@@ -1,0 +1,40 @@
+# roblox-brain
+
+Everything we learned making Roblox games, so each new game starts smarter. Claude reads this
+file at the start of every new game. New here? Read [TUTORIAL.md](TUTORIAL.md).
+
+## Find things fast
+
+| I need... | Look in |
+|---|---|
+| The rules Claude follows in every Roblox game | [rules/CLAUDE.md](rules/CLAUDE.md) (installed to `RobloxGames/CLAUDE.md`) |
+| A mistake we already made (and the fix) | [lessons/README.md](lessons/README.md) |
+| Ready code: saving, purchases, plots, dev commands, remotes, rate limit, props | [modules/README.md](modules/README.md) |
+| A model, sound or image id | [assets/models.md](assets/models.md), [assets/sounds.md](assets/sounds.md) |
+| Models never to use | [assets/blocked.md](assets/blocked.md) |
+| Vetted props, ready to insert | [assets/props/](assets/props/) (`.rbxm`, see [assets/README.md](assets/README.md)) |
+| What works in a genre | [genres/README.md](genres/README.md) (tycoon so far) |
+| Starter files for a new game | [templates/](templates/) (project, game CLAUDE.md, DESIGN.md) |
+| Slimming our own .glb models | [tools/slim-glb](tools/slim-glb/) |
+| The Claude skills (master copies) | [skills/](skills/) |
+
+## The skills (Roblox only)
+- **roblox-new-project**: "We're making a new Roblox game..." → questions, setup, research,
+  design, GitHub, then stop for approval.
+- **roblox-model-hunting**: find, compare, scan and record Creator Store models.
+- **roblox-monetization**: passes, products, safe ProcessReceipt, paid random items rules.
+- **roblox-polish-pass**: facing, floating, collisions, duplicates, lighting, walkability.
+- **roblox-playtest**: playtesting through the Studio MCP with DevTools.
+
+## Install and update
+`powershell -ExecutionPolicy Bypass -File .\install.ps1` copies the skills to
+`$HOME\.claude\skills` and the rules to the RobloxGames folder. Run it again after every
+`git pull`.
+
+## How it grows
+At the end of every big task or project, Claude suggests new lessons, modules, models and
+skill fixes, and asks before writing. Changes go on a branch with a pull request, like game code.
+
+## Games so far
+- **HauntedHouseBLOX** ("Haunt Lot Tycoon"): a 12-player Halloween haunted house tycoon. Source of
+  every lesson, module and model here. (Lives outside RobloxGames, in its own folder.)

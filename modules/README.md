@@ -1,0 +1,35 @@
+# Modules
+
+Reusable Luau modules, cleaned up from HauntedHouseBLOX so they work in any game. Copy them into
+a new game instead of rewriting them. Each folder has a README with where the files go and how
+to use them.
+
+| Module | What it does | Goes to |
+|---|---|---|
+| [PlayerData](PlayerData/) | Saving with ProfileStore: session locking, autosave, safe purchase records | `src/server/Data/` |
+| [Purchases](Purchases/) | Game passes, developer products, the one safe ProcessReceipt | `src/shared/Config/` + `src/server/Monetization/` |
+| [PlotClaim](PlotClaim/) | Claiming plots, auto-claim after 30 s, release on leave, teleport home | `src/server/Plots/` |
+| [DevTools](DevTools/) | Studio-only test commands for the MCP | `src/server/Util/` |
+| [Remotes](Remotes/) | All RemoteEvents created in one place | `src/shared/` |
+| [RateLimit](RateLimit/) | Per-player token bucket for remotes | `src/server/Util/` |
+| [PropKit](PropKit/) | Prepare and place props (faces -Z, bottom pivot, Height) | `tools/` or `src/shared/` |
+
+Dependencies: Purchases and DevTools need PlayerData. PlayerData needs ProfileStore (Wally).
+
+The server start script (`src/server/init.server.luau`) then looks like:
+```lua
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+require(ReplicatedStorage.Shared.Remotes).init()
+-- game systems .init() here
+require(script.Monetization.PassService).init()
+require(script.Monetization.ReceiptProcessor).init()
+require(script.Util.DevTools).init() -- Studio only
+require(script.Data.PlayerData).init() -- last
+```
+
+**Status:** PlayerData and the purchase pattern ran in HauntedHouseBLOX's playtests. These
+versions were made general (callbacks instead of game code) and the first game that uses them
+should playtest them once and fix anything here.
+
+Adding a module: make it general (no game names, settings at the top), add a README with
+"Install" and "Use", list it here.

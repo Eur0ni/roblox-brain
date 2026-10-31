@@ -1,0 +1,12 @@
+{
+  "name": "slim-glb",
+  "private": true,
+  "description": "Slims an own .glb model for Roblox (join by material, simplify). See slim.mjs.",
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "0.22.0"
+  }
+}
