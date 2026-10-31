@@ -72,3 +72,6 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   (mistakes and fixes), modules worth reusing, vetted models, genre notes, skill fixes. **Ask me
   before writing.** Then add them on a branch in `roblox-brain`, open a pull request, and after
   it's merged run `install.ps1` so the skills and these rules update.
+- "Update the brain": in `roblox-brain`, `git checkout main`, `git pull`, then
+  `powershell -ExecutionPolicy Bypass -File .\install.ps1`, and tell me to restart Claude.
+  The everyday how-to for people is `roblox-brain/GUIDE.md`.

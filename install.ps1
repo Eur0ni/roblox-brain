@@ -1,6 +1,7 @@
 # Installs or updates the shared Roblox setup from this roblox-brain folder:
 #   skills\<name>     ->  $HOME\.claude\skills\<name>   (the Roblox-only Claude skills)
 #   rules\CLAUDE.md   ->  the RobloxGames folder        (the folder that holds roblox-brain)
+#   GUIDE.md          ->  the RobloxGames folder        (our everyday how-to)
 # Run it again after every "git pull" of roblox-brain: it replaces the old copies.
 #
 # Usage, in PowerShell inside the roblox-brain folder:
@@ -45,12 +46,14 @@ foreach ($dir in Get-ChildItem -Path $SkillsTarget -Directory) {
     }
 }
 
-# 2. The Roblox rules for every game in the RobloxGames folder
+# 2. The Roblox rules for every game in the RobloxGames folder, and our everyday guide
 Copy-Item -Path (Join-Path $Brain 'rules\CLAUDE.md') -Destination (Join-Path $RobloxGames 'CLAUDE.md') -Force
+Copy-Item -Path (Join-Path $Brain 'GUIDE.md') -Destination (Join-Path $RobloxGames 'GUIDE.md') -Force
 
 Write-Host ''
 Write-Host "Skills installed in ${SkillsTarget}:"
 foreach ($name in $installed) { Write-Host "  - $name" }
 Write-Host "Roblox rules installed: $(Join-Path $RobloxGames 'CLAUDE.md')"
+Write-Host "Guide installed: $(Join-Path $RobloxGames 'GUIDE.md')"
 Write-Host ''
 Write-Host 'Done. Restart Claude Code so it loads the new skills.'

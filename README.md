@@ -1,7 +1,8 @@
 # roblox-brain
 
 Everything we learned making Roblox games, so each new game starts smarter. Claude reads this
-file at the start of every new game. New here? Read [TUTORIAL.md](TUTORIAL.md).
+file at the start of every new game. New computer? Read [TUTORIAL.md](TUTORIAL.md) (once).
+How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 
 ## Find things fast
 
