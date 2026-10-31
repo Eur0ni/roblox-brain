@@ -35,7 +35,9 @@ lives in OneDrive, use `$HOME\OneDrive\Documents\RobloxGames` instead in the fir
 What it did:
 - copied the skills into `%USERPROFILE%\.claude\skills` (only Roblox ones, named `roblox-...`),
 - copied the Roblox rules to `Documents\RobloxGames\CLAUDE.md`. Claude follows them in every game
-  folder inside `RobloxGames`, and nowhere else (so your other projects aren't affected).
+  folder inside `RobloxGames`, and nowhere else (so your other projects aren't affected),
+- copied our everyday guide to `Documents\RobloxGames\GUIDE.md`. Read it: it explains starting a
+  game, working on it, and saving what we learn to the brain.
 
 ## d) Start a new game
 ```powershell
