@@ -10,7 +10,8 @@ In the hand they read as loose confetti around the legs, not as rings.
 curve close to a half circle.) Add 2-3 neon balls riding on the ring so you can see it spin.
 Spin the hub with a `Weld` whose `C0` the client turns every frame (CollectionService tag), so it
 costs no network traffic. Example: Airplanes `src/shared/PlaneEffects.luau` +
-`src/client/PlaneOrbits.luau`.
+`src/client/PlaneOrbits.luau`. Ready-made for any model: [modules/ModelFx](../modules/ModelFx/)
+(`FxMarkers.orbitRing`).
 
 **Rule:** for smooth glowing curves (rings, arcs, halos) use Beams with CurveSize, not rows of
 parts. Hide them with `Beam.Enabled`, since Beams have no Transparency like parts.

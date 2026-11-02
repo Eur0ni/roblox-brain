@@ -10,7 +10,7 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 |---|---|
 | The rules Claude follows in every Roblox game | [rules/CLAUDE.md](rules/CLAUDE.md) (installed to `RobloxGames/CLAUDE.md`) |
 | A mistake we already made (and the fix) | [lessons/README.md](lessons/README.md) |
-| Ready code: saving, purchases, plots, dev commands, remotes, rate limit, props | [modules/README.md](modules/README.md) |
+| Ready code: saving, purchases, plots, dev commands, remotes, rate limit, props, model effects | [modules/README.md](modules/README.md) |
 | A model, sound or image id | [assets/models.md](assets/models.md), [assets/sounds.md](assets/sounds.md) |
 | Models never to use | [assets/blocked.md](assets/blocked.md) |
 | Vetted props, ready to insert | [assets/props/](assets/props/) (`.rbxm`, see [assets/README.md](assets/README.md)) |
@@ -18,6 +18,7 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 | Starter files for a new game | [templates/](templates/) (project, game CLAUDE.md, DESIGN.md) |
 | Slimming our own .glb models | [tools/slim-glb](tools/slim-glb/) |
 | Toy-brick models from a Blender script | [tools/blender-brickkit](tools/blender-brickkit/) |
+| Toy-brick meshes without Blender (PowerShell, voxels → .obj) | [tools/voxels-to-obj](tools/voxels-to-obj/) |
 | The Claude skills (master copies) | [skills/](skills/) |
 
 ## The skills (Roblox only)

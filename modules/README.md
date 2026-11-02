@@ -14,6 +14,7 @@ to use them.
 | [RateLimit](RateLimit/) | Per-player token bucket for remotes | `src/server/Util/` |
 | [PropKit](PropKit/) | Prepare and place props (faces -Z, bottom pivot, Height) | `tools/` or `src/shared/` |
 | [AssetLoader](AssetLoader/) | A custom model from `ReplicatedStorage.Assets` if there is one, else the code-built placeholder | `src/shared/` |
+| [ModelFx](ModelFx/) | Sparkles, glowing orbit rings and bobbing parts: the server tags, each client draws them near the camera | `src/shared/` + `src/client/` |
 
 Dependencies: Purchases and DevTools need PlayerData. PlayerData needs ProfileStore (Wally).
 
