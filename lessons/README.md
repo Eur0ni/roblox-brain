@@ -29,6 +29,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [new-emoji-render-blank](new-emoji-render-blank.md): Unicode 12 emoji or older
 - [default-animations](default-animations.md): NPCs rely on Roblox's default animation ids
 - [part-count](part-count.md): streaming, non-colliding decor, merged parts
+- [animation-constraint-joints](animation-constraint-joints.md): new avatar joints aren't Motor6Ds; handle both
 
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
