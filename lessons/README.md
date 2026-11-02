@@ -37,6 +37,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
 - [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses
+- [glb-import-faces-backwards](glb-import-faces-backwards.md): turn Blender models 180° before export
+- [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/` path; check file times
 
 ## Game design
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
