@@ -13,6 +13,7 @@ to use them.
 | [Remotes](Remotes/) | All RemoteEvents created in one place | `src/shared/` |
 | [RateLimit](RateLimit/) | Per-player token bucket for remotes | `src/server/Util/` |
 | [PropKit](PropKit/) | Prepare and place props (faces -Z, bottom pivot, Height) | `tools/` or `src/shared/` |
+| [AssetLoader](AssetLoader/) | A custom model from `ReplicatedStorage.Assets` if there is one, else the code-built placeholder | `src/shared/` |
 
 Dependencies: Purchases and DevTools need PlayerData. PlayerData needs ProfileStore (Wally).
 
