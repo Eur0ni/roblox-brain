@@ -1,0 +1,14 @@
+# Import 3D wraps models in a "Scene"; one .glb can carry a whole batch
+
+**What happened:** after Import 3D, the Airplanes plane wasn't in the Workspace under its own
+name: the importer put it inside a model called `Scene` (Workspace.Scene.galaxy). Scripts that
+looked for `workspace.galaxy` found nothing.
+
+**Fix:** look inside `Scene` and move the models out (then delete the empty `Scene`). This also
+means a `.glb` with several root objects imports as `Scene` with one model per root, named after
+the Blender objects. Airplanes uses that for batches: 5 planes in one `.glb`, one Import 3D,
+prepare them through the MCP, put them in a Folder, and one Save to File for the whole Folder
+(`assets/Planes/pack-folds-1.rbxm`). The loader looks one level into such Folders.
+
+**Rule:** after an import, search `Workspace.Scene` first. Batch own models into one `.glb` and
+one pack `.rbxm` so the user clicks Import and Save once per batch, not once per model.
