@@ -17,6 +17,7 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 | What works in a genre | [genres/README.md](genres/README.md) (tycoon so far) |
 | Starter files for a new game | [templates/](templates/) (project, game CLAUDE.md, DESIGN.md) |
 | Slimming our own .glb models | [tools/slim-glb](tools/slim-glb/) |
+| Toy-brick models from a Blender script | [tools/blender-brickkit](tools/blender-brickkit/) |
 | The Claude skills (master copies) | [skills/](skills/) |
 
 ## The skills (Roblox only)
