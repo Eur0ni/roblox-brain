@@ -10,6 +10,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [binary-files-dont-merge](binary-files-dont-merge.md): one person per `.rbxm` at a time
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
+- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code
 
 ## Studio MCP and testing
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
@@ -29,16 +30,19 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [new-emoji-render-blank](new-emoji-render-blank.md): Unicode 12 emoji or older
 - [default-animations](default-animations.md): NPCs rely on Roblox's default animation ids
 - [part-count](part-count.md): streaming, non-colliding decor, merged parts
-- [animation-constraint-joints](animation-constraint-joints.md): new avatar joints aren't Motor6Ds; handle both
+- [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment
+- [scrolling-canvas-in-pixels](scrolling-canvas-in-pixels.md): `CanvasPosition` is in real pixels; measure a real cell
 
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
 - [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
-- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses
+- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): turn Blender models 180° before export
-- [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/` path; check file times
+- [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/` path; find the file and copy it
+- [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb
+- [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
 
 ## Game design
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay

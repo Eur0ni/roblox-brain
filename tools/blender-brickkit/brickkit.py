@@ -61,8 +61,11 @@ def _stud(bm, cx, cy, z):
     bm.faces.new(ring_hi)
 
 
-def build(cells: dict, parent, collection, glow: set = frozenset()):
-    """cells: {(x, y, z): 'RRGGBB'}. Returns the created objects."""
+def build(cells: dict, parent, collection, glow: set = frozenset(), tag: str = ""):
+    """cells: {(x, y, z): 'RRGGBB'}. Returns the created objects.
+    tag: added to the mesh names (C_<hex>__<tag>) so several planes can live in one Blender file
+    without a rebuild of one replacing the other's meshes. PrepareImport only reads the C_<hex>
+    start and the _glow part, so tagged names import the same way."""
     groups: dict = {}
     for key, hexc in cells.items():
         groups.setdefault(hexc, []).append(key)
@@ -74,7 +77,7 @@ def build(cells: dict, parent, collection, glow: set = frozenset()):
             _box(bm, x - 0.5 + GAP, y - 0.5 + GAP, zb, x + 0.5 - GAP, y + 0.5 - GAP, zb + PLATE - GAP)
             if (x, y, z + 1) not in cells:
                 _stud(bm, x, y, zb + PLATE - GAP)
-        name = f"C_{hexc}" + ("_glow" if hexc in glow else "")
+        name = f"C_{hexc}" + ("_glow" if hexc in glow else "") + (f"__{tag}" if tag else "")
         old = bpy.data.meshes.get(name)
         if old:  # a rebuild: free the name so it doesn't become "C_xxx.001"
             bpy.data.meshes.remove(old)
