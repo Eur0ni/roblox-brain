@@ -10,5 +10,7 @@ the Blender objects. Airplanes uses that for batches: 5 planes in one `.glb`, on
 prepare them through the MCP, put them in a Folder, and one Save to File for the whole Folder
 (`assets/Planes/pack-folds-1.rbxm`). The loader looks one level into such Folders.
 
-**Rule:** after an import, search `Workspace.Scene` first. Batch own models into one `.glb` and
+three.js exports land in `Workspace.AuxScene` instead (`threejs-glb-quirks`).
+
+**Rule:** after an import, search `Workspace.Scene` (or `AuxScene`) first. Batch own models into one `.glb` and
 one pack `.rbxm` so the user clicks Import and Save once per batch, not once per model.

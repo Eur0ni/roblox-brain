@@ -43,6 +43,10 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/` path; find the file and copy it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
+- [threejs-glb-quirks](threejs-glb-quirks.md): three.js .glb files hide a scale (0.008) and import into `AuxScene`
+
+## Offline tools
+- [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`
 
 ## Game design
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay

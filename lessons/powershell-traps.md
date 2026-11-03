@@ -1,0 +1,16 @@
+# PowerShell traps in our offline tools
+
+**What happened:** writing `tools/prep-glb` (Windows PowerShell 5.1), two bugs cost time:
+1. `[math]::Max(0, [math]::Min(1, $v))` rounded `$v` to 0 or 1. With whole numbers PowerShell
+   picks `Math.Min(int, int)` and turns `$v` into an int. Every colour came out pure blue
+   (`#0000ff`) or white (`#ffffff`).
+2. A `-Palette` parameter stopped working after a `$palette = @()` line further down: PowerShell
+   variable names ignore case, so both are the same variable.
+
+**Fix:** `[math]::Min([double]1.0, $v)`; rename the list to `$paletteColours`.
+
+**Rule:** in PowerShell maths, write `0.0` / `1.0` (or cast to `[double]`). Never give two
+variables names that differ only in case, and never reuse a parameter's name. Also: `"$var:"`
+in a string is a parse error (drive syntax), write `"${var}:"`. Test number output once on a
+Czech/German Windows: `-join` and `Format-Table` print decimal commas, but `ConvertTo-Json` and
+`[double]::Parse(..., InvariantCulture)` don't.
