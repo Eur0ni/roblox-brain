@@ -15,7 +15,8 @@
       brick, like Target 1)
     - adds tiny "Point_<Name>" marker pieces: Point_Pivot at the origin (the bottom centre) and
       Point_HitPoint in the front middle of the glowing pieces (the bullseye), unless -Points sets
-      them. ModelImport turns the markers into attachments and the pivot.
+      them. An empty node in the file that is only moved (three.js's "HitPoint") becomes that
+      marker too. ModelImport turns the markers into attachments and the pivot.
     The model's front must face +Z in the file (glTF's front): the importer turns it to -Z.
 
 .EXAMPLE
@@ -86,7 +87,116 @@ foreach ($nodeIndex in @($gltf.scenes[[int](Get-Prop $gltf 'scene')].nodes)) {
 		$top.PSObject.Properties.Remove('scale')
 	}
 }
+# --- Bake moved/turned pieces -------------------------------------------------------------------
+# three.js exports loose bricks (the splash) as pieces with their own move and turn, often sharing
+# one mesh. Each such piece gets its own copy of the mesh with the move and turn built in.
+function Get-NodeMatrix($node) {
+	$matrix = Get-Prop $node 'matrix'
+	if ($matrix) { return @($matrix | ForEach-Object { [double]$_ }) }
+	$t = Get-Prop $node 'translation'; if (-not $t) { $t = @(0, 0, 0) }
+	$q = Get-Prop $node 'rotation'; if (-not $q) { $q = @(0, 0, 0, 1) }
+	$s = Get-Prop $node 'scale'; if (-not $s) { $s = @(1, 1, 1) }
+	$x = [double]$q[0]; $y = [double]$q[1]; $z = [double]$q[2]; $w = [double]$q[3]
+	$r = @(
+		(1 - 2 * ($y * $y + $z * $z)), (2 * ($x * $y + $z * $w)), (2 * ($x * $z - $y * $w)),
+		(2 * ($x * $y - $z * $w)), (1 - 2 * ($x * $x + $z * $z)), (2 * ($y * $z + $x * $w)),
+		(2 * ($x * $z + $y * $w)), (2 * ($y * $z - $x * $w)), (1 - 2 * ($x * $x + $y * $y))
+	)
+	return @(
+		($r[0] * $s[0]), ($r[1] * $s[0]), ($r[2] * $s[0]), 0,
+		($r[3] * $s[1]), ($r[4] * $s[1]), ($r[5] * $s[1]), 0,
+		($r[6] * $s[2]), ($r[7] * $s[2]), ($r[8] * $s[2]), 0,
+		[double]$t[0], [double]$t[1], [double]$t[2], 1
+	)
+}
+$extra = New-Object System.Collections.Generic.List[byte]
+function Copy-Vec3([int]$accIndex, [double[]]$m, [bool]$isNormal) {
+	# Copies a VEC3 float accessor through the matrix (normals: turned only, kept 1 long) and
+	# returns the new accessor's index. The new data goes after the file's binary data.
+	$acc = $gltf.accessors[$accIndex]
+	$view = $gltf.bufferViews[[int]$acc.bufferView]
+	$stride = Get-Prop $view 'byteStride'; if (-not $stride) { $stride = 12 }
+	$start = [int](Get-Prop $view 'byteOffset') + [int](Get-Prop $acc 'byteOffset')
+	while (($bin.Length + $extra.Count) % 4 -ne 0) { $extra.Add(0) }
+	$offset = $bin.Length + $extra.Count
+	$mn = @(1e30, 1e30, 1e30); $mx = @(-1e30, -1e30, -1e30)
+	for ($i = 0; $i -lt [int]$acc.count; $i++) {
+		$o = $start + $i * $stride
+		$x = [BitConverter]::ToSingle($bin, $o); $y = [BitConverter]::ToSingle($bin, $o + 4); $z = [BitConverter]::ToSingle($bin, $o + 8)
+		$v = @(($m[0] * $x + $m[4] * $y + $m[8] * $z), ($m[1] * $x + $m[5] * $y + $m[9] * $z), ($m[2] * $x + $m[6] * $y + $m[10] * $z))
+		if ($isNormal) {
+			$len = [math]::Sqrt($v[0] * $v[0] + $v[1] * $v[1] + $v[2] * $v[2]); if ($len -gt 0) { $v = @(($v[0] / $len), ($v[1] / $len), ($v[2] / $len)) }
+		} else {
+			$v = @(($v[0] + $m[12]), ($v[1] + $m[13]), ($v[2] + $m[14]))
+		}
+		for ($k = 0; $k -lt 3; $k++) {
+			$extra.AddRange([BitConverter]::GetBytes([single]$v[$k]))
+			$mn[$k] = [math]::Min($mn[$k], $v[$k]); $mx[$k] = [math]::Max($mx[$k], $v[$k])
+		}
+	}
+	$gltf.bufferViews += [pscustomobject]@{ buffer = 0; byteOffset = $offset; byteLength = [int]$acc.count * 12; target = 34962 }
+	$new = [pscustomobject]@{ bufferView = $gltf.bufferViews.Count - 1; componentType = 5126; count = [int]$acc.count; type = 'VEC3' }
+	if (-not $isNormal) { $new | Add-Member -NotePropertyName min -NotePropertyValue $mn; $new | Add-Member -NotePropertyName max -NotePropertyValue $mx }
+	$gltf.accessors += $new
+	return $gltf.accessors.Count - 1
+}
+$baked = 0
 foreach ($node in $gltf.nodes) {
+	$mi = Get-Prop $node 'mesh'
+	if ($null -eq $mi -or (Get-Prop $node 'children')) { continue }
+	if (-not ((Get-Prop $node 'matrix') -or (Get-Prop $node 'translation') -or (Get-Prop $node 'rotation') -or (Get-Prop $node 'scale'))) { continue }
+	$m = Get-NodeMatrix $node
+	$det = $m[0] * ($m[5] * $m[10] - $m[9] * $m[6]) - $m[4] * ($m[1] * $m[10] - $m[9] * $m[2]) + $m[8] * ($m[1] * $m[6] - $m[5] * $m[2])
+	if ($det -le 0) { throw "Node '$($node.name)' is mirrored. Apply its transform before exporting." }
+	$prims = @()
+	foreach ($prim in $gltf.meshes[[int]$mi].primitives) {
+		$attrs = [pscustomobject]@{ POSITION = (Copy-Vec3 ([int]$prim.attributes.POSITION) $m $false) }
+		$normal = Get-Prop $prim.attributes 'NORMAL'
+		if ($null -ne $normal) { $attrs | Add-Member -NotePropertyName NORMAL -NotePropertyValue (Copy-Vec3 ([int]$normal) $m $true) }
+		$copy = [pscustomobject]@{ attributes = $attrs }
+		foreach ($key in 'indices', 'material', 'mode') { $val = Get-Prop $prim $key; if ($null -ne $val) { $copy | Add-Member -NotePropertyName $key -NotePropertyValue $val } }
+		$prims += $copy
+	}
+	$gltf.meshes += [pscustomobject]@{ name = $node.name; primitives = $prims }
+	$node.mesh = $gltf.meshes.Count - 1
+	foreach ($key in 'matrix', 'translation', 'rotation', 'scale') { $node.PSObject.Properties.Remove($key) }
+	$baked++
+}
+if ($baked -gt 0) {
+	$bin = [byte[]]($bin + $extra.ToArray())
+	Write-Host "Baked the move/turn of $baked pieces into their meshes."
+}
+
+# An empty node (no mesh) that is only moved, like three.js's "HitPoint", is a marker point: it
+# becomes a Point_<Name> marker (below) and is taken out of the model.
+$fileMarkers = [ordered]@{}
+for ($ni = 0; $ni -lt $gltf.nodes.Count; $ni++) {
+	$node = $gltf.nodes[$ni]
+	if ($null -ne (Get-Prop $node 'mesh') -or (Get-Prop $node 'children')) { continue }
+	$t = $null
+	$matrix = Get-Prop $node 'matrix'
+	if ($matrix) {
+		$m = @($matrix | ForEach-Object { [double]$_ })
+		$identity = @(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
+		$onlyMoved = $m[15] -eq 1
+		for ($k = 0; $k -lt 12; $k++) { if ($m[$k] -ne $identity[$k]) { $onlyMoved = $false } }
+		if ($onlyMoved) { $t = @($m[12], $m[13], $m[14]) }
+	} elseif (-not (Get-Prop $node 'rotation') -and -not (Get-Prop $node 'scale')) {
+		$t = Get-Prop $node 'translation'
+		if (-not $t) { $t = @(0.0, 0.0, 0.0) }
+	}
+	if ($null -eq $t -or -not $node.name) { continue }
+	$fileMarkers[[string]$node.name] = @($t | ForEach-Object { [double]$_ * $Scale })
+	foreach ($key in 'matrix', 'translation') { $node.PSObject.Properties.Remove($key) }
+	foreach ($other in $gltf.nodes) {
+		$kids = Get-Prop $other 'children'
+		if ($kids) { Set-Prop $other 'children' @($kids | Where-Object { [int]$_ -ne $ni }) }
+	}
+	foreach ($scene in $gltf.scenes) { $scene.nodes = @($scene.nodes | Where-Object { [int]$_ -ne $ni }) }
+	Write-Host "Marker '$($node.name)' from the file."
+}
+foreach ($node in $gltf.nodes) {
+	if ($fileMarkers.Contains([string]$node.name) -and $null -eq (Get-Prop $node 'mesh')) { continue }
 	if ((Get-Prop $node 'rotation') -or (Get-Prop $node 'matrix') -or (Get-Prop $node 'scale') -or (Get-Prop $node 'translation')) {
 		throw "Node '$($node.name)' has its own move/turn/scale. Apply the transforms before exporting (this script expects plain pieces)."
 	}
@@ -189,6 +299,7 @@ if ($glowBox -and -not $NoAutoHitPoint) {
 	# The front (+Z) middle of the glowing pieces: the bullseye's centre.
 	$markers.HitPoint = @((($glowBox.Min[0] + $glowBox.Max[0]) / 2), (($glowBox.Min[1] + $glowBox.Max[1]) / 2), $glowBox.Max[2])
 }
+foreach ($name in $fileMarkers.Keys) { $markers[$name] = $fileMarkers[$name] } # the file's own markers win
 if ($Points -ne '') {
 	foreach ($entry in $Points.Split(';')) {
 		$pair = $entry.Split('=')
