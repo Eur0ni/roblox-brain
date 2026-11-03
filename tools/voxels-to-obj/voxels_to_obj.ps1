@@ -24,6 +24,9 @@
     - puts Neon colours in their own objects ("Neon_rrggbb"), so they import as separate MeshParts
     - adds tiny "Point_<Name>" marker objects (and Point_Pivot at the origin)
     - splits any object over -MaxTriangles (Roblox allows 20,000 per mesh)
+    - turns the model 180 degrees in the .obj: Studio's 3D Importer turns it 180 degrees back,
+      so the front ends up facing -Z (lessons/glb-import-faces-backwards.md: Airplanes' Target 1
+      faced away from its pad without this). -NoImporterTurn skips it.
   After importing, run ModelImport.luau in Studio to finish the model (README.md).
 
 .EXAMPLE
@@ -36,7 +39,8 @@ param(
 	[double]$BrickSize = 0.5, # studs per micro brick
 	[double]$HeightRatio = 1.0, # brick height / width
 	[int]$MaxTriangles = 20000,
-	[switch]$NoStuds
+	[switch]$NoStuds,
+	[switch]$NoImporterTurn
 )
 
 $ErrorActionPreference = 'Stop'
@@ -386,7 +390,10 @@ for ($i = 0; $i -lt $Colors.Count; $i++) {
 }
 $normalIndex = @{}
 $normalCount = 0
+# 180 degrees around Y for the importer (see the top): x -> -x, z -> -z, for points and normals.
+$Turn = if ($NoImporterTurn) { 1.0 } else { -1.0 }
 function Get-NormalIndex([double[]]$n) {
+	$n = [double[]]@(($n[0] * $Turn), $n[1], ($n[2] * $Turn))
 	$key = '{0},{1},{2}' -f (F $n[0]), (F $n[1]), (F $n[2])
 	if (-not $normalIndex.ContainsKey($key)) {
 		$script:normalCount++
@@ -408,7 +415,7 @@ function Write-Object([string]$name, [string]$material, $faces) {
 	$triangles = 0
 	foreach ($prim in $faces) {
 		$ids = foreach ($p in $prim.Corners) {
-			$key = '{0},{1},{2}' -f (F ($p[0] * $BrickSize)), (F ($p[1] * $scaleY)), (F ($p[2] * $BrickSize))
+			$key = '{0},{1},{2}' -f (F ($p[0] * $BrickSize * $Turn)), (F ($p[1] * $scaleY)), (F ($p[2] * $BrickSize * $Turn))
 			if (-not $vertexKeys.ContainsKey($key)) {
 				$count++
 				$vertexKeys[$key] = $script:vertexBase + $count

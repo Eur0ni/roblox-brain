@@ -3,6 +3,8 @@
   Draws an .obj from voxels_to_obj.ps1 as a PNG (a 3/4 view from the upper right, like the
   style drawings), so a model can be checked without Studio. Flat shading, back faces skipped,
   triangles painted far to near. Marker objects (Point_*) are left out.
+  voxels_to_obj.ps1 stores the model turned 180 degrees (for Studio's importer), so it's turned
+  back here before drawing; pass -NoImporterTurn for an .obj made with -NoImporterTurn.
 
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File preview_obj.ps1 out/example-target/example-target.obj
@@ -12,8 +14,10 @@ param(
 	[string]$Out = '', # default: <name>_preview.png next to the .obj
 	[int]$Width = 900,
 	[int]$Height = 1000,
-	[double]$ViewX = 1, [double]$ViewY = 0.9, [double]$ViewZ = -1.1 # towards the viewer (front is -Z)
+	[double]$ViewX = 1, [double]$ViewY = 0.9, [double]$ViewZ = -1.1, # towards the viewer (front is -Z)
+	[switch]$NoImporterTurn
 )
+$Turn = if ($NoImporterTurn) { 1.0 } else { -1.0 } # undo voxels_to_obj's turn: x -> -x, z -> -z
 $ErrorActionPreference = 'Stop'
 $inv = [Globalization.CultureInfo]::InvariantCulture
 Add-Type -AssemblyName System.Drawing
@@ -34,9 +38,9 @@ $skip = $false
 foreach ($line in [IO.File]::ReadLines($Obj)) {
 	$p = $line.Split(' ')
 	switch ($p[0]) {
-		'v' { $verts.Add([double[]]@([double]::Parse($p[1], $inv), [double]::Parse($p[2], $inv), [double]::Parse($p[3], $inv))) }
+		'v' { $verts.Add([double[]]@(([double]::Parse($p[1], $inv) * $Turn), [double]::Parse($p[2], $inv), ([double]::Parse($p[3], $inv) * $Turn))) }
 		'vt' { $uvs.Add([double[]]@([double]::Parse($p[1], $inv), [double]::Parse($p[2], $inv))) }
-		'vn' { $norms.Add([double[]]@([double]::Parse($p[1], $inv), [double]::Parse($p[2], $inv), [double]::Parse($p[3], $inv))) }
+		'vn' { $norms.Add([double[]]@(([double]::Parse($p[1], $inv) * $Turn), [double]::Parse($p[2], $inv), ([double]::Parse($p[3], $inv) * $Turn))) }
 		'o' { $skip = $p[1] -like 'Point_*' }
 		'f' {
 			if ($skip) { continue }

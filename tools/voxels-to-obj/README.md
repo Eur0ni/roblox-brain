@@ -41,10 +41,14 @@ A generator `.ps1` just outputs those lines (see `example-target.ps1`: loops, a 
 
 ## Use
 1. `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/voxels_to_obj.ps1 models/src/<name>.ps1`
-   (options: `-BrickSize 0.5` studs, `-HeightRatio 1`, `-MaxTriangles 20000`, `-NoStuds`).
+   (options: `-BrickSize 0.5` studs, `-HeightRatio 1`, `-MaxTriangles 20000`, `-NoStuds`,
+   `-NoImporterTurn`). The `.obj` is stored turned 180° on purpose: Studio's importer turns it
+   back, so the front faces -Z in Studio (lessons/glb-import-faces-backwards).
 2. Check it: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/preview_obj.ps1 models/out/<name>/<name>.obj`
+   (it turns the model back, so you see the front).
 3. Studio, Edit mode: **Home → Import 3D** → the `.obj` (keep the 3 files together; scale unit
-   studs). It lands inside `Workspace.Scene` (lessons/import-3d-scene-wrapper).
+   studs). It lands inside `Workspace.Scene` or straight in the Workspace under the file's name,
+   sometimes under the ground: look in the Explorer (lessons/import-3d-scene-wrapper).
 4. Select it, then in the Command Bar: `require(game.ServerStorage.Tools.ModelImport:Clone()).prepare("<id>")`
 5. Right-click → **Save to File...** → `assets/<Category>/<id>.rbxm` (lessons/save-to-file-remembers-folder).
    Rojo drops the PrimaryPart from `.rbxm` files, so the game's loader should pick the biggest
