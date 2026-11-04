@@ -8,6 +8,10 @@ keeps every triangle and only:
 - writes each piece's colour into its name: `<piece>_C_rrggbb`, glowing (emissive) pieces
   `<piece>_Neon_rrggbb`. Linear glTF colours become normal sRGB hex, snapped to the game's
   `Palette.luau` colour when one is very close.
+- splits a piece coloured by vertex colours (`COLOR_0`, several colours in one piece) into one
+  piece per colour, each named after its colour (`<piece>_1_C_rrggbb`, ...). Studio would show
+  those colours almost black (`lessons/glb-import-loses-colours`). Grey vertex colours are only
+  shading and are left alone.
 - scales the model (`-Scale`, default 0.5: a 1-unit brick in the file becomes a 0.5-stud micro
   brick), and drops any plain scale on the top node (three.js exports often have one, like
   0.008: `lessons/threejs-glb-quirks`).
@@ -19,7 +23,7 @@ keeps every triangle and only:
   `HitPoint` node) into that `Point_` marker. Mirrored pieces stop it.
 - prints the triangles per piece and warns over 20,000 (Roblox's limit per MeshPart).
 
-Pure Windows PowerShell 5.1, nothing to install. First used for the Airplanes Targets 2 and 3.
+Pure Windows PowerShell 5.1, nothing to install. First used for the Airplanes Targets 2 and 3 (vertex colours: Target 5).
 
 ## Use
 Copy `prep_glb.ps1` into the game's `scripts/`, then in a terminal **in the game folder**:
@@ -36,7 +40,10 @@ kept as they are).
   0.188 units tall → `-Scale 88` for 16.5 studs.
 - The front facing +Z in the file (glTF's front): the importer turns it to Roblox's -Z.
 - Pieces may be moved and turned (they get baked), but not mirrored.
-- One colour per piece. Name pieces clearly (`board_frame`, `neon_centre`): the names survive.
+- One colour per piece (a material colour, or vertex colours, which get split by colour). Name
+  pieces clearly (`board_frame`, `neon_centre`): the names survive.
+- Keep the original in `models/src/`, not in `models/out/`: next to the prepped file it gets
+  imported by mistake.
 - **About 10,000 triangles.** The heavy part is the studs: 16-sided studs made the first
   Target 2 55,000 triangles; with low-sided studs the same model was 11,000.
 

@@ -109,9 +109,9 @@ function ModelImport.prepare(id: string): string
 	local root = primary :: BasePart
 
 	model.Name = id
-	-- Rojo drops PrimaryPart from .rbxm files (lessons/rojo-rbxm-loses-primarypart), so the root
-	-- is also the biggest part: a loader that picks the biggest part finds the same one, with
-	-- the pivot and attachments on it.
+	-- Rojo drops PrimaryPart from .rbxm files (lessons/rojo-rbxm-loses-primarypart). The root is
+	-- the biggest brick part, but a Neon piece can be bigger, so a loader must pick the part
+	-- holding the pivot (set below), not simply the biggest part.
 	model.PrimaryPart = root
 	local pivot = points.Pivot
 	if not pivot then

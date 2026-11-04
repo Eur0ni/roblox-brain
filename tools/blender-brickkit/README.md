@@ -29,7 +29,8 @@ file share mesh names like `C_FFFFFF`, and rebuilding one deletes the other's me
 In Studio: one Import 3D (`Scene` holds one model per plane), prepare them through the MCP, put
 them in a Folder named like the pack, one Save to File → `assets/Planes/<pack>.rbxm`. The game's
 loader must look one level into such Folders (Airplanes `AssetLoader.custom`). Rojo drops the
-PrimaryPart from `.rbxm` files, so the loader also picks the biggest part again.
+PrimaryPart from `.rbxm` files, so the loader picks it again: the part holding the pivot, else
+the biggest part (`lessons/rojo-rbxm-loses-primarypart`).
 
 ## Numbers that worked
 A 30-brick-long plane: 519 bricks → 5 meshes, ~15k triangles (Roblox allows 20k per mesh).
