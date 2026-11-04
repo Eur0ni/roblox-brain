@@ -7,6 +7,9 @@
     so this script writes the colour into each piece's name, for tools/ModelImport to paint back:
     - a piece with a glowing (emissive) material is named "<name>_Neon_rrggbb"
     - every other piece is named "<name>_C_rrggbb"
+    - a piece coloured by vertex colours (COLOR_0, like Target 5's) is split into one piece per
+      colour first ("<name>_1", "<name>_2", ...), each taking its vertex colour; grey vertex
+      colours are only shading (Target 2's) and keep the material colour
     Colours are turned from the file's linear colours into normal (sRGB) hex, and snapped to the
     nearest Palette.luau colour when one is very close (-Palette, a Luau file with
     Name = hex("#rrggbb") lines; default src/shared/World/Palette.luau). Run it from the game folder.
@@ -228,6 +231,153 @@ function Get-Hex([double[]]$linear) {
 	return [pscustomobject]@{ Hex = ('{0:x2}{1:x2}{2:x2}' -f $r, $g, $b); Palette = $(if ($best) { $best.Name } else { '(not in Palette)' }) }
 }
 
+# --- Split pieces that keep their colours per corner (vertex colours) -----------------------------
+# Some files (Target 5) colour one piece with several colours through COLOR_0 instead of materials.
+# Studio keeps those in the wrong colour space (almost black) and a Neon part glows in one colour
+# only, so each colour becomes its own piece (named after it below), without COLOR_0. Grey vertex
+# colours are only shading (Target 2's) and are left alone.
+$componentCount = @{ SCALAR = 1; VEC2 = 2; VEC3 = 3; VEC4 = 4 }
+function Read-Accessor([int]$accIndex) {
+	# Every value of an accessor, flat (element i, component k is at i * components + k).
+	$acc = $gltf.accessors[$accIndex]
+	$view = $gltf.bufferViews[[int]$acc.bufferView]
+	$n = $componentCount[[string]$acc.type]
+	$type = [int]$acc.componentType
+	$size = switch ($type) { 5126 { 4 } 5125 { 4 } 5123 { 2 } 5121 { 1 } default { throw "Accessor $accIndex has an unknown component type $type." } }
+	$stride = Get-Prop $view 'byteStride'; if (-not $stride) { $stride = $n * $size }
+	$start = [int](Get-Prop $view 'byteOffset') + [int](Get-Prop $acc 'byteOffset')
+	$count = [int]$acc.count * $n
+	if ($type -eq 5126 -and $stride -eq $n * 4) {
+		$floats = New-Object single[] $count
+		[Buffer]::BlockCopy($bin, $start, $floats, 0, $count * 4)
+		return , $floats
+	}
+	$normalized = [bool](Get-Prop $acc 'normalized')
+	$values = New-Object double[] $count
+	for ($i = 0; $i -lt [int]$acc.count; $i++) {
+		for ($k = 0; $k -lt $n; $k++) {
+			$o = $start + $i * $stride + $k * $size
+			$v = switch ($type) { 5126 { [BitConverter]::ToSingle($bin, $o) } 5125 { [BitConverter]::ToUInt32($bin, $o) } 5123 { [BitConverter]::ToUInt16($bin, $o) } 5121 { $bin[$o] } }
+			if ($normalized -and $type -eq 5123) { $v = $v / 65535 } elseif ($normalized -and $type -eq 5121) { $v = $v / 255 }
+			$values[$i * $n + $k] = $v
+		}
+	}
+	return , $values
+}
+$splitBytes = New-Object System.Collections.Generic.List[byte]
+function Add-SplitFloats([System.Collections.Generic.List[single]]$values) {
+	while (($bin.Length + $splitBytes.Count) % 4 -ne 0) { $splitBytes.Add(0) }
+	$offset = $bin.Length + $splitBytes.Count
+	$array = $values.ToArray()
+	$bytes = New-Object byte[] ($array.Length * 4)
+	[Buffer]::BlockCopy($array, 0, $bytes, 0, $bytes.Length)
+	$splitBytes.AddRange($bytes)
+	return $offset
+}
+$vertexColourOf = @{} # node index -> its colour (Get-Hex), for the naming below
+$hexCache = @{}
+$nodeCount = $gltf.nodes.Count
+for ($ni = 0; $ni -lt $nodeCount; $ni++) {
+	$node = $gltf.nodes[$ni]
+	$mi = Get-Prop $node 'mesh'
+	if ($null -eq $mi) { continue }
+	$prims = @($gltf.meshes[[int]$mi].primitives)
+	if ($prims.Count -ne 1 -or $null -eq (Get-Prop $prims[0].attributes 'COLOR_0')) { continue }
+	$prim = $prims[0]
+	$colourAcc = [int]$prim.attributes.COLOR_0
+	$cn = $componentCount[[string]$gltf.accessors[$colourAcc].type]
+	$colours = Read-Accessor $colourAcc
+	$coloured = $false
+	for ($i = 0; $i -lt $colours.Length; $i += $cn) {
+		if ([math]::Abs($colours[$i] - $colours[$i + 1]) -gt 0.002 -or [math]::Abs($colours[$i + 1] - $colours[$i + 2]) -gt 0.002) { $coloured = $true; break }
+	}
+	if (-not $coloured) { continue }
+	$pieceName = [string]$node.name
+	$mode = Get-Prop $prim 'mode'
+	if ($null -ne $mode -and [int]$mode -ne 4) { throw "Piece '$($node.name)' isn't made of triangles (mode $mode)." }
+	$positions = Read-Accessor ([int]$prim.attributes.POSITION)
+	$normalAcc = Get-Prop $prim.attributes 'NORMAL'
+	$normals = if ($null -ne $normalAcc) { Read-Accessor ([int]$normalAcc) } else { $null }
+	$vertexCount = [int]$gltf.accessors[[int]$prim.attributes.POSITION].count
+	$indexAcc = Get-Prop $prim 'indices'
+	$order = if ($null -ne $indexAcc) { Read-Accessor ([int]$indexAcc) } else { 0..($vertexCount - 1) }
+	$material = Get-Prop $prim 'material'
+	$base = @(1.0, 1.0, 1.0)
+	if ($null -ne $material) {
+		$factor = Get-Prop (Get-Prop $gltf.materials[[int]$material] 'pbrMetallicRoughness') 'baseColorFactor'
+		if ($factor) { $base = @([double]$factor[0], [double]$factor[1], [double]$factor[2]) }
+	}
+	# Each triangle takes the colour of its first corner (bricks are one colour per face).
+	$groups = [ordered]@{}
+	for ($t = 0; $t -lt $order.Length; $t += 3) {
+		$c = [int]$order[$t] * $cn
+		$key = "{0}|{1}|{2}" -f $colours[$c], $colours[$c + 1], $colours[$c + 2]
+		if (-not $hexCache.ContainsKey($key)) { $hexCache[$key] = Get-Hex @(($colours[$c] * $base[0]), ($colours[$c + 1] * $base[1]), ($colours[$c + 2] * $base[2])) }
+		$colour = $hexCache[$key]
+		if (-not $groups.Contains($colour.Hex)) { $groups[$colour.Hex] = [pscustomobject]@{ Colour = $colour; Triangles = (New-Object System.Collections.Generic.List[int]) } }
+		$groups[$colour.Hex].Triangles.Add($t)
+	}
+	$newIndices = @()
+	$k = 0
+	foreach ($group in $groups.Values) {
+		$k++
+		$p = New-Object System.Collections.Generic.List[single]
+		$nrm = New-Object System.Collections.Generic.List[single]
+		$mn = @(1e30, 1e30, 1e30); $mx = @(-1e30, -1e30, -1e30)
+		foreach ($t in $group.Triangles) {
+			for ($corner = 0; $corner -lt 3; $corner++) {
+				$v = [int]$order[$t + $corner] * 3
+				for ($a = 0; $a -lt 3; $a++) {
+					$value = [double]$positions[$v + $a]
+					$p.Add([single]$value)
+					if ($value -lt $mn[$a]) { $mn[$a] = $value }
+					if ($value -gt $mx[$a]) { $mx[$a] = $value }
+					if ($null -ne $normals) { $nrm.Add([single]$normals[$v + $a]) }
+				}
+			}
+		}
+		$pView = $gltf.bufferViews.Count
+		$gltf.bufferViews += [pscustomobject]@{ buffer = 0; byteOffset = (Add-SplitFloats $p); byteLength = $p.Count * 4; target = 34962 }
+		$gltf.accessors += [pscustomobject]@{ bufferView = $pView; componentType = 5126; count = [int]($p.Count / 3); type = 'VEC3'; min = $mn; max = $mx }
+		$attrs = [pscustomobject]@{ POSITION = $gltf.accessors.Count - 1 }
+		if ($null -ne $normals) {
+			$gltf.bufferViews += [pscustomobject]@{ buffer = 0; byteOffset = (Add-SplitFloats $nrm); byteLength = $nrm.Count * 4; target = 34962 }
+			$gltf.accessors += [pscustomobject]@{ bufferView = $gltf.bufferViews.Count - 1; componentType = 5126; count = [int]($nrm.Count / 3); type = 'VEC3' }
+			$attrs | Add-Member -NotePropertyName NORMAL -NotePropertyValue ($gltf.accessors.Count - 1)
+		}
+		$newPrim = [pscustomobject]@{ attributes = $attrs }
+		if ($null -ne $material) { $newPrim | Add-Member -NotePropertyName material -NotePropertyValue $material }
+		$name = if ($groups.Count -gt 1) { "${pieceName}_$k" } else { $pieceName }
+		$gltf.meshes += [pscustomobject]@{ name = $name; primitives = @($newPrim) }
+		if ($k -eq 1) {
+			$node.mesh = $gltf.meshes.Count - 1
+			$node.name = $name
+			$vertexColourOf[$ni] = $group.Colour
+		} else {
+			$gltf.nodes += [pscustomobject]@{ name = $name; mesh = $gltf.meshes.Count - 1 }
+			$vertexColourOf[$gltf.nodes.Count - 1] = $group.Colour
+			$newIndices += $gltf.nodes.Count - 1
+		}
+	}
+	if ($newIndices.Count -gt 0) {
+		# The new pieces sit next to the first one (same parent, or the scene).
+		foreach ($other in $gltf.nodes) {
+			$kids = Get-Prop $other 'children'
+			if ($kids -and (@($kids | ForEach-Object { [int]$_ }) -contains $ni)) { Set-Prop $other 'children' (@($kids) + $newIndices) }
+		}
+		foreach ($scene in $gltf.scenes) {
+			if (@($scene.nodes | ForEach-Object { [int]$_ }) -contains $ni) { $scene.nodes = @($scene.nodes) + $newIndices }
+		}
+	}
+	Write-Host "Split '$pieceName' by its vertex colours into $($groups.Count) pieces: $(($groups.Keys | ForEach-Object { "#$_" }) -join ', ')."
+}
+if ($splitBytes.Count -gt 0) {
+	$joined = New-Object byte[] ($bin.Length + $splitBytes.Count)
+	[Array]::Copy($bin, $joined, $bin.Length)
+	$splitBytes.CopyTo($joined, $bin.Length)
+	$bin = $joined
+}
+
 # --- Scale every position (and its min/max) -------------------------------------------------------
 $scaled = @{}
 $glowBox = $null
@@ -257,10 +407,12 @@ $binList = New-Object System.Collections.Generic.List[byte]
 $binList.AddRange($bin)
 
 # --- Name the pieces after their colours --------------------------------------------------------
-foreach ($node in $gltf.nodes) {
+for ($ni = 0; $ni -lt $gltf.nodes.Count; $ni++) {
+	$node = $gltf.nodes[$ni]
 	$mi = Get-Prop $node 'mesh'
 	if ($null -eq $mi) { continue }
 	$mesh = $gltf.meshes[[int]$mi]
+	$split = $vertexColourOf[$ni] # a piece split by its vertex colours takes that colour
 	$materials = @($mesh.primitives | ForEach-Object { Get-Prop $_ 'material' } | Sort-Object -Unique)
 	if ($materials.Count -gt 1) { Write-Warning "Piece '$($node.name)' has $($materials.Count) colours: it gets the first one only." }
 	$tris = 0
@@ -277,9 +429,9 @@ foreach ($node in $gltf.nodes) {
 		if (-not $baseColour) { $baseColour = @(1, 1, 1, 1) }
 		$emissive = Get-Prop $mat 'emissiveFactor'
 		$glows = $emissive -and (([double]$emissive[0] + [double]$emissive[1] + [double]$emissive[2]) -gt 0.05)
-		$colour = if ($glows) { Get-Hex $emissive } else { Get-Hex $baseColour }
+		$colour = if ($split) { $split } elseif ($glows) { Get-Hex $emissive } else { Get-Hex $baseColour }
 		$tag = $(if ($glows) { 'Neon_' } else { 'C_' }) + $colour.Hex
-		$colourName = "$($mat.name) -> $($colour.Palette)"
+		$colourName = "$($mat.name)$(if ($split) { ' (vertex colour)' }) -> $($colour.Palette)"
 		if ($glows) {
 			foreach ($prim in $mesh.primitives) {
 				$acc = $gltf.accessors[[int]$prim.attributes.POSITION]
@@ -287,6 +439,9 @@ foreach ($node in $gltf.nodes) {
 				else { for ($k = 0; $k -lt 3; $k++) { $glowBox.Min[$k] = [math]::Min($glowBox.Min[$k], $acc.min[$k]); $glowBox.Max[$k] = [math]::Max($glowBox.Max[$k], $acc.max[$k]) } }
 			}
 		}
+	} elseif ($split) {
+		$tag = 'C_' + $split.Hex
+		$colourName = "(vertex colour) -> $($split.Palette)"
 	}
 	$node.name = "${name}_$tag"
 	Set-Prop $mesh 'name' $node.name

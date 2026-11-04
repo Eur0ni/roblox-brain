@@ -10,7 +10,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [binary-files-dont-merge](binary-files-dont-merge.md): one person per `.rbxm` at a time
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
-- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code
+- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest
 
 ## Studio MCP and testing
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
@@ -36,7 +36,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
-- [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them
+- [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
 - [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): turn Blender models 180° before export
