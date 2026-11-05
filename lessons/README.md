@@ -19,6 +19,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
+- [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
+- [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
@@ -45,6 +47,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
 - [threejs-glb-quirks](threejs-glb-quirks.md): three.js .glb files hide a scale (0.008), move pieces, use marker nodes, and import into `AuxScene`; pick `-Scale` from the height you want
+
+- [sounds-process-cc0](sounds-process-cc0.md): store sounds are loud and often ripped; measure and process CC0 files with ffmpeg
 
 ## Offline tools
 - [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`

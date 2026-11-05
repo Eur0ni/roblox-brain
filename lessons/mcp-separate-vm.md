@@ -7,4 +7,5 @@ copies with no player data, so tests saw empty state.
 calls `:Invoke("addCoins", player, 5000)` and reaches the real modules (`modules/DevTools`).
 
 **Rule:** every game gets DevTools from day one. Add a command for each new system so it can be
-tested without grinding.
+tested without grinding. If the MCP is blocked from DevTools, see
+[mcp-capability-blocks-tools](mcp-capability-blocks-tools.md).
