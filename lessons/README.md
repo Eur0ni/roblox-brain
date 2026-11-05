@@ -16,7 +16,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 ## Studio MCP and testing
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
 - [require-cache-clone](require-cache-clone.md): `require(module:Clone())`
-- [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front
+- [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front; one capture at a time, they can hang
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
@@ -42,7 +42,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
 - [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
-- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses
+- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses, a lone knot loop as a noose
+- [hidden-pieces-for-hit-effects](hidden-pieces-for-hit-effects.md): cracks and rings as hidden pieces of the model, saved hidden; fit the reaction to how often hits come
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): Import 3D turns models 180° (.glb and .obj): turn them before import, or fix a saved .rbxm with rojo build
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/` path; find the file and copy it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb
@@ -55,6 +56,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`
 
 ## Game design
+- [aim-point-not-hitbox](aim-point-not-hitbox.md): a throw drawn on the client needs an aim point; check how the game decides a hit before adding a part
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
 - [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
