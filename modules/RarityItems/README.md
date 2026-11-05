@@ -5,6 +5,9 @@ a backpack, and the player wears a few of them in slots for stat bonuses. The sa
 owned (and worn) more than once: the backpack stores counts, so the save never grows. The server
 rolls and checks everything.
 
+Two kinds of slotted things in one game (items and pets)? See [SlotKit](../SlotKit/): Airplanes moved
+to it on 2026-11-05, so its menus are no longer the ones named under "The UI" below.
+
 First used in Airplanes (boss boxes, 2026-11-04). Playtested there: 400 rolls came out
 48 / 31 / 15.5 / 5% for 50 / 30 / 15 / 5, 3 x +100% items gave exactly x4, and junk remote
 calls (wrong types, slot 99, 1.5, NaN, unknown ids) were ignored.

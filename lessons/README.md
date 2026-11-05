@@ -21,6 +21,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
+- [mcp-prompt-test-camera](mcp-prompt-test-camera.md): testing a prompt: stand close and turn the camera to it
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
@@ -35,6 +36,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [part-count](part-count.md): streaming, non-colliding decor, merged parts
 - [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment
 - [scrolling-canvas-in-pixels](scrolling-canvas-in-pixels.md): `CanvasPosition` is in real pixels; measure a real cell
+- [primarypart-pivot-beats-worldpivot](primarypart-pivot-beats-worldpivot.md): building a model in code: set `PivotOffset` on the PrimaryPart, not WorldPivot
 
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
@@ -58,6 +60,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
+- [reveal-spoilers](reveal-spoilers.md): don't update the screen behind an egg or box opening
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
