@@ -33,7 +33,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   while `rojo serve` runs: it crashes Rojo and Studio keeps old code. Restart it, user reconnects.
 - Studio MCP: use it to look around, playtest, read the Output and take screenshots. Its code
   runs in a separate Luau VM, so drive the game through `ServerStorage.DevTools`, and require
-  `module:Clone()` to skip the require cache. Details: `roblox-playtest` skill.
+  `module:Clone()` to skip the require cache. If Roblox blocks that ("Capabilities"), press the
+  game's DEV panel with mouse input instead. Details: `roblox-playtest` skill.
 - After a change, say what to test. If the MCP is connected, playtest yourself and read the Output.
 
 ## Quality rules (check before calling visual work done)

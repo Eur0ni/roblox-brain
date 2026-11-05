@@ -4,13 +4,14 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
-- [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`
+- [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`; how to catch up with `main` safely
+- [stale-pr-duplicate-code](stale-pr-duplicate-code.md): merging an old pull request can leave code in twice; read the diff after
 - [rojo-new-files-need-restart](rojo-new-files-need-restart.md): new folders in the project file need a restart
 - [props-rbxm-empty-copy](props-rbxm-empty-copy.md): saving Props from Studio can save an empty copy
 - [binary-files-dont-merge](binary-files-dont-merge.md): one person per `.rbxm` at a time
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
-- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code
+- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest
 
 ## Studio MCP and testing
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
@@ -18,6 +19,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
+- [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
+- [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
@@ -36,13 +39,19 @@ rule. Add a new note when something costs us time, and add it to this list.
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
-- [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them
+- [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
 - [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): Import 3D turns models 180° (.glb and .obj): turn them before import, or fix a saved .rbxm with rojo build
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/` path; find the file and copy it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
+- [threejs-glb-quirks](threejs-glb-quirks.md): three.js .glb files hide a scale (0.008), move pieces, use marker nodes, and import into `AuxScene`; pick `-Scale` from the height you want
+
+- [sounds-process-cc0](sounds-process-cc0.md): store sounds are loud and often ripped; measure and process CC0 files with ffmpeg
+
+## Offline tools
+- [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`
 
 ## Game design
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay

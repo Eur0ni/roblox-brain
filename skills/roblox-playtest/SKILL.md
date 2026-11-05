@@ -14,6 +14,9 @@ description: Roblox projects only. Use when playtesting a Roblox game through th
 4. If the user is playing, don't stop their playtest: wait for Edit mode.
 5. Building in Edit mode: `require(game.ServerStorage.Tools.BuildWorld:Clone())` (always
    `:Clone()`, or `require` returns the old cached version). Remind the user to save (Ctrl+S).
+   If the MCP gets "cannot require ... Capabilities", it can't run the builder (Roblox's sandbox:
+   don't trick it). Check whether the place already has the change, change Workspace directly for
+   a test if that's enough, and give the user the Command Bar line only when nothing else works.
 
 ## Run it
 1. Start play (server + one player) with the MCP's play tool.
@@ -28,8 +31,15 @@ description: Roblox projects only. Use when playtesting a Roblox game through th
    ```
    The game's commands are listed in its CLAUDE.md. Missing one? Add it to the game
    (`DevTools.register`) instead of hacking state from the MCP.
+   **If `Invoke` fails with "cannot invoke ... Capabilities"**, press the game's DEV panel instead:
+   `user_mouse_input` with `moveTo` + an `instance_path` (for example
+   `LocalPlayer.PlayerGui.Hud.DevPanel.Buttons.someButton.Body.Text`), then `mouseButtonClick`. Find
+   the buttons by listing the PlayerGui from the Client side. To check a result, watch instances
+   from the Client side, or set an attribute on Workspace on the Server side and read it on the
+   Client side. Lesson: `mcp-capability-blocks-tools`.
 4. Moving the player: from the **client** side (server `Humanoid:MoveTo` fights client physics),
    or `character:PivotTo(cf)` after `player:RequestStreamAroundAsync(pos)` when streaming is on.
+   To hold a character in one spot for a test (behind cover, say), loop `PivotTo` on the Server side.
 5. Read the Output: every error and warning since play started. Fix errors before anything else.
    Known harmless noise is listed in the game's DESIGN.md "known issues".
 6. Screenshots: only when a visual result matters, at most one per room, from player height.
