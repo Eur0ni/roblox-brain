@@ -11,7 +11,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [binary-files-dont-merge](binary-files-dont-merge.md): one person per `.rbxm` at a time
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
-- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest
+- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot
 
 ## Studio MCP and testing
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
@@ -21,6 +21,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
+- [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play; test effects on plain-part stand-ins, never frame rates
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models

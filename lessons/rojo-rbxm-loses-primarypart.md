@@ -17,6 +17,12 @@ took the glow piece. It had no PivotOffset, so `PivotTo` placed the model by the
 glow piece and the target stood half in the ground. It showed up only after a Rojo restart (until
 then Studio still had the PrimaryPart from the import).
 
+**Third trap (a custom pivot doesn't always mean the root):** Airplanes' World 2 targets have moving pieces
+with their pivots set on their hinges (a jaw, a petal). The "part holding the pivot" rule would have picked any
+of them, and placed the whole model by that hinge. Caught by reading the loader before the real import, then
+checked on a small fake import: moving pieces are named `__Rig<Name>`, and the loader skips them. If you give
+pieces their own pivots, exclude them from the root search by name.
+
 **Rule:** never rely on Ref properties (PrimaryPart, ObjectValue.Value, constraint attachments
 across files) surviving a Rojo-synced `.rbxm`. Restore them in code from something that does
 survive (the pivot, an attachment, a name), not from a guess like size. Test in a fresh session
