@@ -15,9 +15,11 @@ to use them.
 | [PropKit](PropKit/) | Prepare and place props (faces -Z, bottom pivot, Height) | `tools/` or `src/shared/` |
 | [AssetLoader](AssetLoader/) | A custom model from `ReplicatedStorage.Assets` if there is one, else the code-built placeholder | `src/shared/` |
 | [ModelFx](ModelFx/) | Sparkles, glowing orbit rings and bobbing parts: the server tags, each client draws them near the camera | `src/shared/` + `src/client/` |
+| [RarityItems](RarityItems/) | Earned boxes rolled by rarity chances, a backpack (counts) and item slots with stat bonuses that add up | `src/shared/` + `src/server/` |
 | [LimbRig](LimbRig/) | Moves the limbs of an anchored model made of separate pieces, on each screen: joints from attachments, your poses, smoothed | `src/client/` |
 
 Dependencies: Purchases and DevTools need PlayerData. PlayerData needs ProfileStore (Wally).
+RarityItems needs PlayerData, Remotes, RateLimit and DevTools.
 
 The server start script (`src/server/init.server.luau`) then looks like:
 ```lua
