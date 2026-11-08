@@ -66,3 +66,4 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
+- [sounds-belong-to-the-uploader](sounds-belong-to-the-uploader.md): a teammate's uploaded sounds are silent in the owner's game; upload on the owner's account or share them
