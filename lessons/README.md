@@ -4,7 +4,7 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
-- [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`; how to catch up with `main` safely
+- [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`; catch up with `main` with `tools/catch-up-main`
 - [stale-pr-duplicate-code](stale-pr-duplicate-code.md): merging an old pull request can leave code in twice; read the diff after
 - [rojo-new-files-need-restart](rojo-new-files-need-restart.md): new folders in the project file need a restart
 - [props-rbxm-empty-copy](props-rbxm-empty-copy.md): saving Props from Studio can save an empty copy
@@ -55,12 +55,13 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [sounds-process-cc0](sounds-process-cc0.md): store sounds are loud and often ripped; measure and process CC0 files with ffmpeg
 
 ## Offline tools
-- [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`
+- [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`; `@(...)` round a one-item result
 
 ## Game design
 - [aim-point-not-hitbox](aim-point-not-hitbox.md): a throw drawn on the client needs an aim point; check how the game decides a hit before adding a part
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
 - [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating
+- [snapped-heights-sink-props](snapped-heights-sink-props.md): snapping builders change heights; plan in whole plates, place from one constant, measure the built part
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
 
