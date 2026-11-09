@@ -5,6 +5,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
 - [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`; catch up with `main` with `tools/catch-up-main`
+- [rojo-parallel-edits](rojo-parallel-edits.md): several quick edits to one file at once crash `rojo serve`; edit the same file one at a time
 - [stale-pr-duplicate-code](stale-pr-duplicate-code.md): merging an old pull request can leave code in twice; read the diff after
 - [rojo-new-files-need-restart](rojo-new-files-need-restart.md): new folders in the project file need a restart
 - [props-rbxm-empty-copy](props-rbxm-empty-copy.md): saving Props from Studio can save an empty copy
