@@ -12,11 +12,14 @@ branch while Rojo runs; for a quick commit on `main`, use a separate `git worktr
 `git checkout -b new-branch` is fine. Before a playtest, check that a new line really is in the
 Studio script's Source.
 
-**Catching up with `main` while Rojo runs** (from Airplanes): a fast-forward merge also
-rewrites the changed files, so it has the same risk. Make Git skip them:
-1. `git checkout -b my-branch` (from where you are: nothing is rewritten).
-2. `git diff HEAD origin/main -- src` shows what `main` changed in watched files. Make those
-   same changes with Edit/Write, so each file matches `main` exactly.
-3. `git add` those files, check with `git diff --cached --quiet origin/main -- <files>`.
-4. `git merge --ff-only origin/main`: Git keeps every file whose staged copy already matches,
-   and only writes the others (docs and anything Rojo doesn't watch).
+**Catching up with `main` while Rojo runs** (from Airplanes): a merge or fast-forward also
+rewrites the changed files, so it has the same risk. Use `tools/catch-up-main` (2026-11-09): it
+merges in a scratch worktree, rewrites each changed file in place (truncate and write, never a
+rename), deletes removed files one at a time, stages them, and fast-forwards. Git keeps every
+file whose staged copy already matches and only writes the others (docs and anything Rojo
+doesn't watch). It took 33 files in one step, where retyping each file with Edit/Write (the old
+way) would take dozens of steps. Conflicts are fixed in the scratch folder, never in the game folder.
+
+When you write files in place yourself (Python, PowerShell), open the existing file and truncate
+it: Python `open(path, "wb")`, PowerShell `[IO.File]::WriteAllBytes`. `open(path, "r+b")` plus
+`write` without `truncate()` leaves the old file's tail behind when the new text is shorter.

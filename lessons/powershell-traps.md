@@ -14,3 +14,7 @@ variables names that differ only in case, and never reuse a parameter's name. Al
 in a string is a parse error (drive syntax), write `"${var}:"`. Test number output once on a
 Czech/German Windows: `-join` and `Format-Table` print decimal commas, but `ConvertTo-Json` and
 `[double]::Parse(..., InvariantCulture)` don't.
+
+**Also (2026-11-09, `tools/catch-up-main`):** a function that returns a list with one item hands
+back the item itself, not a list. `(Get-Lines)[0]` on one path gave `C`, the path's first letter.
+Wrap the call: `@(Get-Lines)[0]`, `@(Get-Lines).Count`.

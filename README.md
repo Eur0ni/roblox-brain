@@ -20,6 +20,7 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 | Brick .glb models into Studio with their colours (keeps the studs, PowerShell) | [tools/prep-glb](tools/prep-glb/) |
 | Toy-brick models from a Blender script | [tools/blender-brickkit](tools/blender-brickkit/) |
 | Toy-brick meshes without Blender (PowerShell, voxels → .obj) | [tools/voxels-to-obj](tools/voxels-to-obj/) |
+| Merging `main` into a branch while `rojo serve` runs (PowerShell) | [tools/catch-up-main](tools/catch-up-main/) |
 | The Claude skills (master copies) | [skills/](skills/) |
 
 ## The skills (Roblox only)
