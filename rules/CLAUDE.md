@@ -32,6 +32,7 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
 - Edit files with Edit/Write. Never `sed -i` in `src/` and never `git checkout` another branch
   while `rojo serve` runs: it crashes Rojo and Studio keeps old code. Restart it, user reconnects.
   To merge `main` into a branch while Rojo runs, use `roblox-brain/tools/catch-up-main`.
+  Edits to the same file go one at a time (a burst of parallel edits to one file crashes Rojo too).
 - Studio MCP: use it to look around, playtest, read the Output and take screenshots. Its code
   runs in a separate Luau VM, so drive the game through `ServerStorage.DevTools`, and require
   `module:Clone()` to skip the require cache. If Roblox blocks that ("Capabilities"), press the
