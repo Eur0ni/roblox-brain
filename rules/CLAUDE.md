@@ -31,6 +31,7 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   are not in Git. Props live in an `.rbxm` file that only one person changes at a time.
 - Edit files with Edit/Write. Never `sed -i` in `src/` and never `git checkout` another branch
   while `rojo serve` runs: it crashes Rojo and Studio keeps old code. Restart it, user reconnects.
+  To merge `main` into a branch while Rojo runs, use `roblox-brain/tools/catch-up-main`.
 - Studio MCP: use it to look around, playtest, read the Output and take screenshots. Its code
   runs in a separate Luau VM, so drive the game through `ServerStorage.DevTools`, and require
   `module:Clone()` to skip the require cache. If Roblox blocks that ("Capabilities"), press the
