@@ -72,10 +72,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 Then restart Claude. Always run `install.ps1` after a pull: Claude uses the installed copies,
 not the files in the repo.
 
-**Adding lessons, models or skills:** at the end of a big task Claude suggests what to add to the
-brain and asks first. Say yes, and Claude does it like any game change: a branch in
-`roblox-brain`, small commits, and a pull request. The other person looks at it on GitHub and
-merges it, then you both pull and run `install.ps1`.
+**Adding lessons, models or skills:** at the end of a big task Claude adds what we learned to the
+brain by itself, without asking: a branch in `roblox-brain`, small commits, a pull request that it
+merges, then `install.ps1`. It tells you what it added; the other person pulls and runs
+`install.ps1` too.
 
 Never edit the installed copies (`.claude\skills\roblox-...` or `RobloxGames\CLAUDE.md`):
 `install.ps1` overwrites them. Change the files inside `roblox-brain` instead.

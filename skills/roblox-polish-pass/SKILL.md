@@ -65,4 +65,4 @@ same model never twice in view).
 Fix each problem in `tools/` (or the prop library), rebuild, re-run the checks. Then report to
 the user as a short list: what was wrong → what you changed, plus anything you weren't sure
 about. Say whether the other person must re-run `BuildWorld`. Write anything left over into
-`docs/DESIGN.md` ("Unfinished"). Suggest new lessons for `roblox-brain` (ask before writing).
+`docs/DESIGN.md` ("Unfinished"). Add new lessons to `roblox-brain` yourself, without asking.

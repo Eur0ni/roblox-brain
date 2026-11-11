@@ -71,10 +71,11 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
 - I like big batches: decide small details yourself, keep going, and report once at the end.
 
 ## Make the brain grow
-- At the end of every big task or project, suggest what to add to `roblox-brain`: new lessons
-  (mistakes and fixes), modules worth reusing, vetted models, genre notes, skill fixes. **Ask me
-  before writing.** Then add them on a branch in `roblox-brain`, open a pull request, and after
-  it's merged run `install.ps1` so the skills and these rules update.
+- At the end of every big task or project, add what we learned to `roblox-brain` yourself: new
+  lessons (mistakes and fixes), modules worth reusing, vetted models and sounds, genre notes, skill
+  fixes. **Don't ask first: just do it** (Jakub, 2026-11-11). Add them on a branch in
+  `roblox-brain`, open a pull request, merge it, run `install.ps1` so the skills and these rules
+  update, and then tell me what you added and to restart Claude.
 - "Update the brain": in `roblox-brain`, `git checkout main`, `git pull`, then
   `powershell -ExecutionPolicy Bypass -File .\install.ps1`, and tell me to restart Claude.
   The everyday how-to for people is `roblox-brain/GUIDE.md`.
