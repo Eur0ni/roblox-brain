@@ -39,8 +39,22 @@ Roblox and safe. Put ids in the game's `Config/Assets.luau` (an empty string tur
 | Deep boom | rbxassetid://9125484359 | a deep boom under a strike | Pro Sound Effects |
 | Bone crack | rbxassetid://9113542694 | "Bone Cracks 16", dry, 1.2 s | Pro Sound Effects |
 | Heavy drops | rbxassetid://9114543259 | "Furniture Various Heavy Drops 4" (bones falling) | Pro Sound Effects |
-| Monster roar | rbxassetid://9113980644 | "Creature Mix Giant Crab Monster Roar Growl 4", 2.9 s (deeper at 0.75x) | Pro Sound Effects |
+| Monster roar | rbxassetid://9113980644 | "Creature Mix Giant Crab Monster Roar Growl 4", 2.9 s (deeper at 0.75x). Jakub found it weird as a dragon (2026-11-11) | Pro Sound Effects |
 | Portal hum (loop) | rbxassetid://9125674114 | a soft hum; keep it ~0.08 and within 40 studs | Pro Sound Effects |
+| Lion roar | rbxassetid://9116302511 | "Lion Roar Short Blast Attack Angry Sharp 4", 1.8 s (a dragon at 0.65x) | Pro Sound Effects |
+| Cardboard thud | rbxassetid://9113562288 | "Box Grab Department Store Type 1", 0.5 s | Pro Sound Effects |
+| Pipe ring | rbxassetid://9125740659 | "Pipe Ring Offs Soft Ringing Clinking Impacts 2" | Pro Sound Effects |
+| Squeaky toy | rbxassetid://9125994570 | "Squeeze Toy Squeaky Rubber With Noisemaker Hits 10", 0.6 s | Pro Sound Effects |
+| Magical mallets | rbxassetid://9048777175 | "Enchanted Butterflies - Mnemonic1", 4 s, childlike | APM Music |
+| Ice cracking | rbxassetid://9114858583 | "Ice Crackle Large Block Cracks 1", 4 s | Pro Sound Effects |
+| Bubbles | rbxassetid://9120306595 | "Underwater Bubbles 4" (lava at 0.55x) | Pro Sound Effects |
+| Rock rumble | rbxassetid://9114221261 | "Earthquake Debris 3", 4.3 s | Pro Sound Effects |
+| Comic snaps | rbxassetid://9113957245 | "Crab Claw Fast Comic Snaps Repetitive Clicks 3" (a biting mouth) | Pro Sound Effects |
+| Pop | rbxassetid://9113263647 | "Balloon Pop 4, Resonant Impacts" | Pro Sound Effects |
+| Wrapper crinkle | rbxassetid://9117411092 | "Plastic Bag Handling Crunchy Cellophane 23" | Pro Sound Effects |
+| Glass tinks | rbxassetid://9114619221 | "Glass Tinks 3, Tonal Varieties" | Pro Sound Effects |
+| Rock drop | rbxassetid://9118588165 | "Rock Drop On Concrete Drops Breaks 10" | Pro Sound Effects |
+| Drum sting | rbxassetid://9043511963 | "Run Forth (sting b)", 2 s, a boss is coming (replaced a "goofy" gong) | APM Music |
 
 ## Images
 | Name | Id | What |

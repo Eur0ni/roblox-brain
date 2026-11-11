@@ -57,8 +57,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 - [sounds-process-cc0](sounds-process-cc0.md): store sounds are loud and often ripped; measure and process CC0 files with ffmpeg
 - [music-from-apm](music-from-apm.md): music only from `APMOfficial`; our lo-fi and boss picks; crossfade to boss music on the fight attribute
-- [audio-too-loud](audio-too-loud.md): music 0.1 with a fade-in, one-shots x0.55, hums quiet and heard only within 40 studs; levels in one module
-- [finding-licensed-sounds](finding-licensed-sounds.md): search like Pro Sound Effects names things, keep only `ProSoundEffects`/`APMOfficial`; change pitch to borrow a sound
+- [audio-too-loud](audio-too-loud.md): music 0.1 with a fade-in, one-shots x0.55, loops quiet; roll-off measured from the camera, not the character (too short = silent); levels in one module
+- [finding-licensed-sounds](finding-licensed-sounds.md): plain physical words + `verifiedCreatorsOnly`, keep only `ProSoundEffects`/`APMOfficial`; change pitch to borrow a sound
 
 ## Offline tools
 - [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`; `gh --body-file`, not `--body`; `@(...)` round a one-item result
