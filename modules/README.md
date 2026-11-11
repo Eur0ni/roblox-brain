@@ -16,6 +16,7 @@ to use them.
 | [AssetLoader](AssetLoader/) | A custom model from `ReplicatedStorage.Assets` if there is one, else the code-built placeholder | `src/shared/` |
 | [ModelFx](ModelFx/) | Sparkles, glowing orbit rings and bobbing parts: the server tags, each client draws them near the camera | `src/shared/` + `src/client/` |
 | [RarityItems](RarityItems/) | Earned boxes rolled by rarity chances, a backpack (counts) and item slots with stat bonuses that add up | `src/shared/` + `src/server/` |
+| [SoundLevels](SoundLevels/) | Every sound id and volume in one place: Master/Music/Effects/Ambient groups, music fade-in, quiet positional loops | `src/shared/` |
 | [LimbRig](LimbRig/) | Moves the limbs of an anchored model made of separate pieces, on each screen: joints from attachments, your poses, smoothed | `src/client/` |
 
 Dependencies: Purchases and DevTools need PlayerData. PlayerData needs ProfileStore (Wally).

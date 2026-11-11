@@ -62,5 +62,5 @@ fits the game's style best (the same look as the other props), show the user, an
 ## 7. Clean up and record
 - Delete `Workspace._ModelTest`.
 - Add the id and a one-line description to the game's asset config (e.g. `Config/Assets.Models`).
-- New good model? Suggest adding a row to `roblox-brain/assets/models.md` (id, creator, what,
-  style, notes) and new bad ones to `assets/blocked.md`. **Ask the user before writing to the brain.**
+- New good model? Add a row to `roblox-brain/assets/models.md` (id, creator, what,
+  style, notes) and new bad ones to `assets/blocked.md`. Write them to the brain yourself, without asking (Jakub, 2026-11-11).

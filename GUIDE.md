@@ -47,8 +47,8 @@ and he clones the game into his own `Documents\RobloxGames`.
 6. Before you stop, say **"write down what's unfinished"**. Claude puts it in `docs\DESIGN.md`.
 
 ## 3. Save what we learned to the brain
-At the end of a big task, Claude suggests what to add to the brain and asks you first. You can
-also say it any time, in any game:
+At the end of a big task, Claude adds what we learned to the brain by itself (no asking), merges
+it and tells you what it added. You can also say it any time, in any game:
 
 > **"Add what we learned today to the brain."**
 
