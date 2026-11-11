@@ -6,8 +6,15 @@ broken model, and it looked like the fix didn't work. In Airplanes it happened e
 Jakub's PC, Save to File always lands in `C:\Users\jakub\Documents\MyRobloxGame\assets` (he
 said every model is saved there).
 
-**Fix:** copy the file into the game's `assets/` folder yourself (or save again there).
+It also happens inside the right `assets` folder: in Airplanes (2026-11-11) the new trees went
+into `assets/Portals/` instead of `assets/Props/`, because the last model saved was a portal.
+Nothing broke, so it was silent: the map builder didn't find the trees and built the old
+placeholders again, and the person said "I don't see them in the game".
+
+**Fix:** move or copy the file into the right `assets/<Folder>/` yourself (or save again there).
 
 **Rule:** when asking the user to Save to File, give the full folder path to paste into the
-address bar, and afterwards check where the file really landed (search for it by name and time)
-and copy it into the repo yourself. If a fix "didn't work", first check the file's time in `assets/`.
+address bar (down to the subfolder, e.g. `...\Airplanes\assets\Props`). When they say "done",
+check right away that the file is where the code looks for it (search for it by name and time)
+and move it there yourself, before rebuilding or playtesting. If a fix "didn't work" or a new
+model "doesn't show", first check the file's place and time in `assets/`.
