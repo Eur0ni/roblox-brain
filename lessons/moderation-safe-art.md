@@ -6,8 +6,13 @@ each side) looked exactly like a cross from above. On the Rune Monolith, a Nordi
 big loop on a short stem came out as a noose. Nobody asked for it: the maths made the shape, and it
 only showed in the render. A Chinese lantern's frame (2026-11-11) was made red with two crossbars and
 up-turned ends: it was a Japanese torii, a Shinto shrine gate. It went back to plain bamboo.
+A steampunk boss (2026-11-11) had brass spires with a ball on top and a spinning-ball governor on a
+pole: from the front both read as crosses. Its clock faces, with the hands at ten to two, read as an
+angry face (two eyebrows).
 
-**Fix:** fantasy-only runes and sigils; the skeleton hangs by chains. Arrows get a wide V head
+**Fix:** fantasy-only runes and sigils; the skeleton hangs by chains. Spires end in stepped points,
+never a ball on a pole; a governor's arms meet at the top of its spindle; clock hands show four
+o'clock or similar, never both hands up. Arrows get a wide V head
 (two bricks on each side, stepping back), so they can't be read as a cross. Knots are braids of
 strands that cross again and again, never one lone loop. Real runes: leave out the ones hate groups
 have taken up (Othala, Tiwaz, Sowilo, Algiz, Hagalaz).
