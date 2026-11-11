@@ -25,6 +25,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
 - [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play; test effects on plain-part stand-ins, never frame rates
 - [mcp-click-by-path](mcp-click-by-path.md): click by `instance_path` with plain names (no emoji); hold a playtest camera with BindToRenderStep
+- [test-quality-level-restore](test-quality-level-restore.md): read Studio's QualityLevel before a low-graphics test and put that exact value back
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
