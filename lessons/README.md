@@ -24,6 +24,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
 - [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
 - [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play; test effects on plain-part stand-ins, never frame rates
+- [mcp-click-by-path](mcp-click-by-path.md): click by `instance_path` with plain names (no emoji); hold a playtest camera with BindToRenderStep
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
@@ -38,6 +39,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [part-count](part-count.md): streaming, non-colliding decor, merged parts
 - [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment
 - [scrolling-canvas-in-pixels](scrolling-canvas-in-pixels.md): `CanvasPosition` is in real pixels; measure a real cell
+- [lighting-style-studio-only](lighting-style-studio-only.md): LightingStyle and Technology only from Studio (builder + save); warn in every pcall
+- [surfaceappearance-hides-color](surfaceappearance-hides-color.md): copy Color into SurfaceAppearance.Color; no pictures = only a light sheen
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
 
 ## Models and art
