@@ -26,7 +26,21 @@ Roblox and safe. Put ids in the game's `Config/Assets.luau` (an empty string tur
 | Breathing (loop) | rbxassetid://9120494643 | "Washy Breathing 2" | Pro Sound Effects |
 | Music box | rbxassetid://1840004224 | "Twinkle (a 30)", nursery rhyme | APM Music |
 | Wood creak | rbxassetid://9120830278 | "Wood Creak 2" | Pro Sound Effects |
-| Wood slam | rbxassetid://9120900549 | "Wood Impact 7" | Pro Sound Effects |
+| Wood slam | rbxassetid://9120900549 | "Wood Impact 7" (at 2.2-2.6x speed it's a clock tick) | Pro Sound Effects |
+| Wind chimes (loop) | rbxassetid://9120750072 | "Wind Chimes 2", delicate, 31 s | Pro Sound Effects |
+| Chime burst | rbxassetid://9119447936 | "Sparkle Bell Tree Wind Chimes 1" | Pro Sound Effects |
+| Paper rip | rbxassetid://9125724621 | "Paper Tear Fast Harsh Rip Rustling Movement 1", 1.1 s | Pro Sound Effects |
+| Ocean surf (loop) | rbxassetid://9117143192 | surf on rocks, 32 s | Pro Sound Effects |
+| Glass rattle | rbxassetid://9117855894 | "Pot Rattle 22" | Pro Sound Effects |
+| Glass break | rbxassetid://9114593452 | "Glass Breaks 20" | Pro Sound Effects |
+| Machines (loop) | rbxassetid://9112839126 | machines humming and hissing, pumps clattering, 31 s | Pro Sound Effects |
+| Steam whistle | rbxassetid://9119628070 | "Steam Train Whistle Single Blows Airy 2" | Pro Sound Effects |
+| Air burst | rbxassetid://9113070117 | a swooshing burst of air (steam hiss at 1.4x) | Pro Sound Effects |
+| Deep boom | rbxassetid://9125484359 | a deep boom under a strike | Pro Sound Effects |
+| Bone crack | rbxassetid://9113542694 | "Bone Cracks 16", dry, 1.2 s | Pro Sound Effects |
+| Heavy drops | rbxassetid://9114543259 | "Furniture Various Heavy Drops 4" (bones falling) | Pro Sound Effects |
+| Monster roar | rbxassetid://9113980644 | "Creature Mix Giant Crab Monster Roar Growl 4", 2.9 s (deeper at 0.75x) | Pro Sound Effects |
+| Portal hum (loop) | rbxassetid://9125674114 | a soft hum; keep it ~0.08 and within 40 studs | Pro Sound Effects |
 
 ## Images
 | Name | Id | What |
