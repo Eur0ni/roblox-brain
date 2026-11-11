@@ -4,7 +4,8 @@
 noose. In Airplanes, a brick "this way up" arrow on a cardboard plane (a shaft with one brick on
 each side) looked exactly like a cross from above. On the Rune Monolith, a Nordic knot drawn as one
 big loop on a short stem came out as a noose. Nobody asked for it: the maths made the shape, and it
-only showed in the render.
+only showed in the render. A Chinese lantern's frame (2026-11-11) was made red with two crossbars and
+up-turned ends: it was a Japanese torii, a Shinto shrine gate. It went back to plain bamboo.
 
 **Fix:** fantasy-only runes and sigils; the skeleton hangs by chains. Arrows get a wide V head
 (two bricks on each side, stepping back), so they can't be read as a cross. Knots are braids of
