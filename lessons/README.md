@@ -50,7 +50,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses, a lone knot loop as a noose, a red double-bar gate as a shrine gate
 - [hidden-pieces-for-hit-effects](hidden-pieces-for-hit-effects.md): cracks and rings as hidden pieces of the model, saved hidden; fit the reaction to how often hits come
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): Import 3D turns models 180° (.glb and .obj): turn them before import, or fix a saved .rbxm with rojo build
-- [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/` path; find the file and copy it
+- [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
 - [threejs-glb-quirks](threejs-glb-quirks.md): three.js .glb files hide a scale (0.008), move pieces, use marker nodes, and import into `AuxScene`; pick `-Scale` from the height you want
