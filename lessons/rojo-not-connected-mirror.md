@@ -14,3 +14,8 @@ bite.
 
 **Rule:** first check if Studio has your change (`Source:find("something new")`). If not, and nobody can press
 Connect, mirror byte-for-byte and check the lengths. Never change only Studio; say in the report that you did it.
+
+**Update (Airplanes, 2026-11-13):** with Claude Code's auto mode on, the mirroring itself (MCP `multi_edit` on a synced
+script) was blocked as an unwanted action, and so was running a downloaded Luau analyser. Don't try other ways round it:
+read the code through, check data with small scripts (Node), open the PR as "not playtested", and list exactly what the
+person must press (Plugins → Rojo → Connect) and test.
