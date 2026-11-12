@@ -17,3 +17,8 @@ little server wasn't running yet.
 **Rule:** images (like sounds, see [mcp-upload-approved-folders](mcp-upload-approved-folders.md))
 belong to the account logged in to Studio. Images work in other people's games, but write down whose
 account it is next to the id.
+
+**Many images at once** (Airplanes, 2026-11-12, 24 stage icons): serve the whole folder and send every
+URL in one `upload_image` call. It returns a map of URL → id. There's no Python on Jakub's PC, so use Node:
+`node -e "const h=require('http'),fs=require('fs'),p=require('path');const d=process.argv[1];h.createServer((q,r)=>fs.readFile(p.join(d,p.basename(q.url)),(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':'image/png'});r.end(b)})).listen(8765,'127.0.0.1')" "<folder>"`
+Local file paths don't work ("Only http/https URLs are supported").
