@@ -22,6 +22,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
+- [mcp-prompt-test-camera](mcp-prompt-test-camera.md): testing a prompt: stand close and turn the camera to it
 - [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
 - [icons-drawn-as-svg](icons-drawn-as-svg.md): draw matching icons as SVG in a Node script, upload them yourself with `open_cloud_invoke`; MCP PreloadAsync always fails
 - [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play; test effects on plain-part stand-ins, never frame rates
@@ -42,6 +43,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [part-count](part-count.md): streaming, non-colliding decor, merged parts
 - [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment
 - [scrolling-canvas-in-pixels](scrolling-canvas-in-pixels.md): `CanvasPosition` is in real pixels; measure a real cell
+- [primarypart-pivot-beats-worldpivot](primarypart-pivot-beats-worldpivot.md): building a model in code: set `PivotOffset` on the PrimaryPart, not WorldPivot
 - [lighting-style-studio-only](lighting-style-studio-only.md): LightingStyle and Technology only from Studio (builder + save); warn in every pcall
 - [surfaceappearance-hides-color](surfaceappearance-hides-color.md): copy Color into SurfaceAppearance.Color; no pictures = only a light sheen
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
@@ -80,6 +82,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [snapped-heights-sink-props](snapped-heights-sink-props.md): snapping builders change heights; plan in whole plates, place from one constant, measure the built part
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
+- [reveal-spoilers](reveal-spoilers.md): don't update the screen behind an egg or box opening
 - [ui-rays-need-canvasgroup](ui-rays-need-canvasgroup.md): turned stripes in a rounded box go in a CanvasGroup (ClipsDescendants does not cut them)
 
 ## Working together
