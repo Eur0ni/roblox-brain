@@ -25,6 +25,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
 - [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play; test effects on plain-part stand-ins, never frame rates
 - [mcp-click-by-path](mcp-click-by-path.md): click by `instance_path` with plain names (no emoji); hold a playtest camera with BindToRenderStep
+- [mcp-capture-no-viewports](mcp-capture-no-viewports.md): `screen_capture` leaves ViewportFrames empty; check 3D UI pictures from code
 - [test-quality-level-restore](test-quality-level-restore.md): read Studio's QualityLevel before a low-graphics test and put that exact value back
 
 ## Luau and engine traps
@@ -78,6 +79,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [snapped-heights-sink-props](snapped-heights-sink-props.md): snapping builders change heights; plan in whole plates, place from one constant, measure the built part
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
+- [ui-rays-need-canvasgroup](ui-rays-need-canvasgroup.md): turned stripes in a rounded box go in a CanvasGroup (ClipsDescendants does not cut them)
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
