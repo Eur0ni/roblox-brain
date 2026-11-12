@@ -4,24 +4,31 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
-- [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`; how to catch up with `main` safely
+- [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`; catch up with `main` with `tools/catch-up-main`
+- [rojo-parallel-edits](rojo-parallel-edits.md): several quick edits to one file at once crash `rojo serve`; edit the same file one at a time
 - [stale-pr-duplicate-code](stale-pr-duplicate-code.md): merging an old pull request can leave code in twice; read the diff after
 - [rojo-new-files-need-restart](rojo-new-files-need-restart.md): new folders in the project file need a restart
 - [props-rbxm-empty-copy](props-rbxm-empty-copy.md): saving Props from Studio can save an empty copy
 - [binary-files-dont-merge](binary-files-dont-merge.md): one person per `.rbxm` at a time
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
-- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest
+- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot
 
 ## Studio MCP and testing
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
 - [require-cache-clone](require-cache-clone.md): `require(module:Clone())`
-- [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front
+- [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front; one capture at a time, they can hang
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
 - [mcp-prompt-test-camera](mcp-prompt-test-camera.md): testing a prompt: stand close and turn the camera to it
+- [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
+- [icons-drawn-as-svg](icons-drawn-as-svg.md): draw matching icons as SVG in a Node script, upload them yourself with `open_cloud_invoke`; MCP PreloadAsync always fails
+- [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play; test effects on plain-part stand-ins, never frame rates
+- [mcp-click-by-path](mcp-click-by-path.md): click by `instance_path` with plain names (no emoji); hold a playtest camera with BindToRenderStep
+- [mcp-capture-no-viewports](mcp-capture-no-viewports.md): `screen_capture` leaves ViewportFrames empty; check 3D UI pictures from code
+- [test-quality-level-restore](test-quality-level-restore.md): read Studio's QualityLevel before a low-graphics test and put that exact value back
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
@@ -37,30 +44,47 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment
 - [scrolling-canvas-in-pixels](scrolling-canvas-in-pixels.md): `CanvasPosition` is in real pixels; measure a real cell
 - [primarypart-pivot-beats-worldpivot](primarypart-pivot-beats-worldpivot.md): building a model in code: set `PivotOffset` on the PrimaryPart, not WorldPivot
+- [lighting-style-studio-only](lighting-style-studio-only.md): LightingStyle and Technology only from Studio (builder + save); warn in every pcall
+- [surfaceappearance-hides-color](surfaceappearance-hides-color.md): copy Color into SurfaceAppearance.Color; no pictures = only a light sheen
+- [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
 
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
 - [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
-- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses
+- [voxel-creatures-shape-first](voxel-creatures-shape-first.md): outline first, the face decides the animal, lava in the seams; the person OKs a render before any import
+- [moving-pieces-need-undersides](moving-pieces-need-undersides.md): no `FLOOR_Z` on a model whose bottom moves; test mid-move from a low camera
+- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses, a lone knot loop as a noose, a red double-bar gate as a shrine gate, a ball on a pole as a cross, clock hands at ten to two as a face
+- [flicker-coplanar-tops](flicker-coplanar-tops.md): flat effects 0.02 over the floor, and overlapping ring pieces with tops at one height, flicker as the camera moves
+- [playtest-the-feel](playtest-the-feel.md): check the timing against running speed and that a feature reads as what it is, not only that it runs
+- [hidden-pieces-for-hit-effects](hidden-pieces-for-hit-effects.md): cracks and rings as hidden pieces of the model, saved hidden; fit the reaction to how often hits come
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): Import 3D turns models 180° (.glb and .obj): turn them before import, or fix a saved .rbxm with rojo build
-- [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/` path; find the file and copy it
-- [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb
+- [blender-hex-colours-linear](blender-hex-colours-linear.md): convert hex to linear in Blender scripts, or every colour looks washed out
+- [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
+- [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
 - [threejs-glb-quirks](threejs-glb-quirks.md): three.js .glb files hide a scale (0.008), move pieces, use marker nodes, and import into `AuxScene`; pick `-Scale` from the height you want
+- [ui-pictures-from-screenshots](ui-pictures-from-screenshots.md): cut screenshot UI art along its frame (`tools/cut-card`), check the corners before uploading: upload ids never change
 
 - [sounds-process-cc0](sounds-process-cc0.md): store sounds are loud and often ripped; measure and process CC0 files with ffmpeg
+- [music-from-apm](music-from-apm.md): music only from `APMOfficial`; our lo-fi and boss picks; crossfade to boss music on the fight attribute
+- [audio-too-loud](audio-too-loud.md): music 0.1 with a fade-in, one-shots x0.55, loops quiet; roll-off measured from the camera, not the character (too short = silent); levels in one module
+- [finding-licensed-sounds](finding-licensed-sounds.md): plain physical words + `verifiedCreatorsOnly`, keep only `ProSoundEffects`/`APMOfficial`; change pitch to borrow a sound
 
 ## Offline tools
-- [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`
+- [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`; `gh --body-file`, not `--body`; `@(...)` round a one-item result
 
 ## Game design
+- [aim-point-not-hitbox](aim-point-not-hitbox.md): a throw drawn on the client needs an aim point; check how the game decides a hit before adding a part
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
 - [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating
+- [snapped-heights-sink-props](snapped-heights-sink-props.md): snapping builders change heights; plan in whole plates, place from one constant, measure the built part
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
 - [reveal-spoilers](reveal-spoilers.md): don't update the screen behind an egg or box opening
+- [ui-rays-need-canvasgroup](ui-rays-need-canvasgroup.md): turned stripes in a rounded box go in a CanvasGroup (ClipsDescendants does not cut them)
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
+- [sounds-belong-to-the-uploader](sounds-belong-to-the-uploader.md): a teammate's uploaded sounds are silent in the owner's game; upload on the owner's account or share them

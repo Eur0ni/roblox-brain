@@ -19,7 +19,10 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 | Slimming our own .glb models | [tools/slim-glb](tools/slim-glb/) |
 | Brick .glb models into Studio with their colours (keeps the studs, PowerShell) | [tools/prep-glb](tools/prep-glb/) |
 | Toy-brick models from a Blender script | [tools/blender-brickkit](tools/blender-brickkit/) |
+| Stylised low-poly trees from a Blender script (twisted trunks, shingled leaf puffs, particle markers) | [tools/blender-lowpoly-trees](tools/blender-lowpoly-trees/) |
 | Toy-brick meshes without Blender (PowerShell, voxels → .obj) | [tools/voxels-to-obj](tools/voxels-to-obj/) |
+| Merging `main` into a branch while `rojo serve` runs (PowerShell) | [tools/catch-up-main](tools/catch-up-main/) |
+| Cutting the grey or white background off UI pictures (screenshots of a framed card), PowerShell | [tools/cut-card](tools/cut-card/) |
 | The Claude skills (master copies) | [skills/](skills/) |
 
 ## The skills (Roblox only)

@@ -31,6 +31,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   are not in Git. Props live in an `.rbxm` file that only one person changes at a time.
 - Edit files with Edit/Write. Never `sed -i` in `src/` and never `git checkout` another branch
   while `rojo serve` runs: it crashes Rojo and Studio keeps old code. Restart it, user reconnects.
+  To merge `main` into a branch while Rojo runs, use `roblox-brain/tools/catch-up-main`.
+  Edits to the same file go one at a time (a burst of parallel edits to one file crashes Rojo too).
 - Studio MCP: use it to look around, playtest, read the Output and take screenshots. Its code
   runs in a separate Luau VM, so drive the game through `ServerStorage.DevTools`, and require
   `module:Clone()` to skip the require cache. If Roblox blocks that ("Capabilities"), press the
@@ -69,10 +71,11 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
 - I like big batches: decide small details yourself, keep going, and report once at the end.
 
 ## Make the brain grow
-- At the end of every big task or project, suggest what to add to `roblox-brain`: new lessons
-  (mistakes and fixes), modules worth reusing, vetted models, genre notes, skill fixes. **Ask me
-  before writing.** Then add them on a branch in `roblox-brain`, open a pull request, and after
-  it's merged run `install.ps1` so the skills and these rules update.
+- At the end of every big task or project, add what we learned to `roblox-brain` yourself: new
+  lessons (mistakes and fixes), modules worth reusing, vetted models and sounds, genre notes, skill
+  fixes. **Don't ask first: just do it** (Jakub, 2026-11-11). Add them on a branch in
+  `roblox-brain`, open a pull request, merge it, run `install.ps1` so the skills and these rules
+  update, and then tell me what you added and to restart Claude.
 - "Update the brain": in `roblox-brain`, `git checkout main`, `git pull`, then
   `powershell -ExecutionPolicy Bypass -File .\install.ps1`, and tell me to restart Claude.
   The everyday how-to for people is `roblox-brain/GUIDE.md`.
