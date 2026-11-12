@@ -53,6 +53,10 @@ Search the web for how the most successful Roblox games of this genre work (top 
 their core loop, pacing, retention features, monetization, what players complain about), and
 check Roblox's current monetization rules (paid random items, subscriptions). Use several
 searches in one go. Keep only findings that change the design, each with its source.
+Also read `RG/roblox-brain/platform/` (what Roblox itself teaches: how Home ranks games, the
+Kids/Select gate for under-16s, onboarding, Creator Rewards, invites). The design's onboarding,
+retention and launch plan must follow it, and the technical plan includes `modules/Analytics`
+(a new-player funnel from the first build).
 
 ## e) Write docs/DESIGN.md
 Start from `RG/roblox-brain/templates/DESIGN.md`. Fill in: research table, concept and loops,

@@ -10,7 +10,8 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 |---|---|
 | The rules Claude follows in every Roblox game | [rules/CLAUDE.md](rules/CLAUDE.md) (installed to `RobloxGames/CLAUDE.md`) |
 | A mistake we already made (and the fix) | [lessons/README.md](lessons/README.md) |
-| Ready code: saving, purchases, plots, dev commands, remotes, rate limit, props, model effects | [modules/README.md](modules/README.md) |
+| What Roblox itself teaches: analytics and funnels, how Home recommends games, the Kids/Select gate, thumbnails, ads, Creator Rewards, invites, live ops | [platform/README.md](platform/README.md) |
+| Ready code: saving, purchases, plots, dev commands, remotes, rate limit, props, model effects, analytics | [modules/README.md](modules/README.md) |
 | A model, sound or image id | [assets/models.md](assets/models.md), [assets/sounds.md](assets/sounds.md) |
 | Models never to use | [assets/blocked.md](assets/blocked.md) |
 | Vetted props, ready to insert | [assets/props/](assets/props/) (`.rbxm`, see [assets/README.md](assets/README.md)) |
