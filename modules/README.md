@@ -18,6 +18,7 @@ to use them.
 | [RarityItems](RarityItems/) | Earned boxes rolled by rarity chances, a backpack (counts) and item slots with stat bonuses that add up | `src/shared/` + `src/server/` |
 | [SlotKit](SlotKit/) | Things you own in stacks and pick a few of (items, pets): the rules, the slots menu, the opening popup, the cartoon UI kit | `src/shared/` + `src/client/Ui/` |
 | [SoundLevels](SoundLevels/) | Every sound id and volume in one place: Master/Music/Effects/Ambient groups, music fade-in, quiet positional loops | `src/shared/` |
+| [Analytics](Analytics/) | Roblox's Creator Dashboard: the new-player funnel, recurring funnels, the currency economy, custom events; batched, rate-limited, nothing sent from Studio | `src/server/` |
 | [LimbRig](LimbRig/) | Moves the limbs of an anchored model made of separate pieces, on each screen: joints from attachments, your poses, smoothed | `src/client/` |
 
 Dependencies: Purchases and DevTools need PlayerData. PlayerData needs ProfileStore (Wally).

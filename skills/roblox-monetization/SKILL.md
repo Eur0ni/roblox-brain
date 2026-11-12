@@ -51,7 +51,11 @@ Code to copy: `roblox-brain/modules/Purchases` (needs `modules/PlayerData`). Rea
 - Write a short `docs/MONETIZATION.md` for the owner: each item to create, its name, price,
   description, and where to paste the id.
 
-## Prices (starting points, tune with Roblox price optimization after launch)
+## Prices (starting points; Roblox's automatic price tests need ~60,000 sales a month)
+- **Show prices read from Roblox, never typed in code** (`MarketplaceService:GetProductInfoAsync(id,
+  Enum.InfoType.GamePass / Product)`): regional pricing and Roblox Plus discounts change them per player.
+- Calm words for kids ("View item", "Open shop"), real discounts only, no stacked pop-ups. More:
+  `roblox-brain/platform/earning-and-retention.md` (Creator Rewards, rewarded video ads, Roblox's Shop button).
 - A ladder: cheap (25-99 R$), mid (149-399), premium (449-999).
 - Typical passes: 2x currency (the flagship), auto-collect, faster production, VIP, cosmetics.
 - Typical products: currency packs, timed boosts (buy again = more time, with a cap), a
