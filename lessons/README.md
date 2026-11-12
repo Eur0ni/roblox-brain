@@ -38,7 +38,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [client-motion-drift](client-motion-drift.md): client motion from recorded rest offsets, not the pivot
 - [far-objects-in-fog](far-objects-in-fog.md): sky things go on the Sky
 - [duplicate-lighting](duplicate-lighting.md): the Baseplate template doubles Atmosphere and Bloom
-- [new-emoji-render-blank](new-emoji-render-blank.md): Unicode 12 emoji or older
+- [new-emoji-render-blank](new-emoji-render-blank.md): Unicode 12 emoji or older; arrow symbols (➤ ⬇) too: build arrows from Frames
 - [default-animations](default-animations.md): NPCs rely on Roblox's default animation ids
 - [part-count](part-count.md): streaming, non-colliding decor, merged parts
 - [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment
