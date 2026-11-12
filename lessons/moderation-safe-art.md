@@ -20,4 +20,6 @@ have taken up (Othala, Tiwaz, Sowilo, Algiz, Hagalaz).
 **Rule:** no gore, pentagrams, nooses or real religious symbols. Mild fear only, and fill in the
 Maturity questionnaire truthfully. Small pixel/brick shapes (plus signs, stars, arrows, loops) are easy
 to misread: look at every decal-like pattern from the top and the front before calling a model done.
-Check reference pictures too: a generated one can hide a small crown or symbol.
+Check reference pictures too: a generated one can hide a small crown or symbol. It happens again and again: in Airplanes
+(2026-11-12) a little "paper plane" on a tower banner was drawn as a stem with a short bar across: a cross. A V chevron with
+no stem fixed it.
