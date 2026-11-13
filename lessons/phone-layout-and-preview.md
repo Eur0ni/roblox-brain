@@ -3,14 +3,17 @@
 **What happened:** Airplanes, 2026-11-13. The whole HUD was a 1280x720 design scaled to fit. On a phone held sideways
 (about 750x330 points under Roblox's top bar) that came out at ~0.46: tiny buttons, and Roblox's thumbstick (bottom left)
 and jump button (bottom right) sat on the side columns and the corner chip. Jakub: "it wasn't great on the phone".
+Step 1 (a bigger two-column layout) still wasn't right on his real phone: the stats covered the middle and the character,
+the gear sat between Wins and the boss timer, the boss face hung onto the button under it.
 
-**Fix:** `Ui/Device.luau` says phone (touch, short side < 500 points) / tablet / PC, and `Hud.layout()` has a phone
-layout: one scale of min(X/1000, Y/600) (~20% bigger), side buttons in two columns at the top (a UIGridLayout swapped in
-for the UIListLayout), the right column's slots from one function (`Device.rightSlot`), nothing in the bottom corners,
-and each window sized to fit when it opens (a hook in `UiKit.popIn`). PC and tablet unchanged.
-A DEV "Phone preview" puts every HUD container in a phone-sized Frame in the middle of the PC screen (ClipsDescendants)
-with the thumbstick and jump button drawn as rings, so phone layouts can be checked (and screenshotted) without a phone.
+**Fix:** the [DeviceLayout module](../modules/DeviceLayout/) (phone / tablet / PC) and a phone layout in `Hud.layout()`:
+the stats in the Roblox top bar's row (`-GuiService:GetGuiInset().Y`), a thin level bar under them, the boss pill in the
+top right with a 2x2 grid under it, the left buttons as a 3-column grid with Settings in it, both bottom corners empty,
+everything at 85% of what fits, every window sized to fit when it opens. Gaps worked out from the real on-screen sizes
+(shadows, depth layers, pictures sticking up, badges) and checked by code. A DEV "Phone preview" shows it on a PC.
+Jakub wanted one thing back that the list had removed: the friend bonus pill, "or I wouldn't even know it exists".
 
-**Rule:** from the first HUD, put every container in one "Screen" frame and give phones their own layout: keep the bottom
-corners free (thumbstick, jump), side buttons up top, and windows that fit ~330 points of height. Check it with the
-preview before calling phone work done.
+**Rule:** from the first HUD, put every container in one "Screen" frame and give phones their own layout (module README
+has the recipe). Keep the bottom corners free, the middle of the screen clear, side buttons up top, and windows that fit
+~315 points of height. Measure gaps in code, not by eye. Never remove the only thing that shows a feature exists: move it.
+Check with the preview, then on a real phone.
