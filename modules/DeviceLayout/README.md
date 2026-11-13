@@ -4,7 +4,7 @@ From Airplanes (2026-11-13, PRs #120, #121 and #122). The HUD was one 1280x720 d
 (~750x330 points under the Roblox top bar) it came out at ~0.46, tiny, with Roblox's thumbstick (bottom left) and jump
 button (bottom right) sitting on the side columns. Jakub played it on his phone and wrote a list; this is the result.
 
-**Files:** `Device.luau` → `src/client/Ui/Device.luau`. The HUD part (below) lives in your own `Hud.luau`; Airplanes'
+**Files:** `Device.luau` → `src/client/Ui/Device.luau`; `PadIcons.luau` (the pad's button pictures) → `src/client/Ui/`. The HUD part (below) lives in your own `Hud.luau`; Airplanes'
 `src/client/Ui/Hud.luau` is the full worked example.
 
 ## The HUD recipe
@@ -58,8 +58,20 @@ the level bar on an iPad's narrower-for-its-height screen), starting a little lo
     `GuiService.SelectedObject` to its first real button (top-left first, skipping the close X) after a `task.defer`;
     **B** closes the window opened last (keep each window's onClose and an open-order list in the UI kit); the dark
     full-screen backdrop button gets `Selectable = false`; clear the selection when its window closes.
-  - Roblox's own UI navigation (the View/Select button, then the stick) reaches every GuiButton, so the side buttons
-    need nothing extra.
+  - **Roblox's own UI navigation (the View/Select button) is not enough:** Jakub, with a PS4 pad, couldn't press
+    anything or join the boss. Roblox's console guidelines say every key action needs its own button and its picture
+    on screen. Airplanes' scheme (`GamepadActions.luau`, one InputBegan handler): **R2** throw (hold), **L1** the
+    menus (`GuiService.SelectedObject` = the first side button; the stick moves, Cross/A presses, L1 again or B
+    leaves), **Triangle/Y** the main "join" action, **B** closes the window opened last (or leaves the menus). Square/X
+    stays for ProximityPrompts, which show it themselves. A stays jump.
+  - **The pad's own pictures on the buttons** (`PadIcons.luau` here): `UserInputService:GetImageForKeyCode(keyCode)`
+    gives PlayStation shapes or Xbox letters for the pad that's plugged in. Put them on the things they press (L1 on
+    the first side button, R2 on HOLD, Triangle on JOIN, B on each window's close X), visible only while
+    `usingGamepad()`. Better than a separate hints panel: the screen corners are full on PC and console.
+  - **Testing without a pad:** the Studio MCP's `user_keyboard_input` can press `ButtonL1`, `ButtonY`, `ButtonB`,
+    `ButtonR2`... and your InputBegan handlers get them. But they count as keyboard input (`GetLastInputType` =
+    Keyboard), so the pictures don't show, and Roblox's own "A presses the selected button" doesn't happen: check those
+    two with a real pad.
 - Setting `SelectedObject` with no controller connected (the DEV console preview on a PC) makes Roblox warn: only do
   it when `GamepadEnabled`.
 
