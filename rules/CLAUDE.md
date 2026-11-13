@@ -56,7 +56,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   throw away anything suspicious (`roblox-model-hunting`).
 - UI a 5-year-old understands: one menu per feature, big picture cards, green = active,
   purple = available, grey + lock = locked. Emoji from Unicode 12 or older only.
-- Phones get their own HUD layout (`modules/DeviceLayout`): bottom corners free (thumbstick, jump), the middle of the
+- Phones and tablets get the touch HUD layout, consoles a bigger one in the TV safe area with controller support
+  (`modules/DeviceLayout`). Touch: bottom corners free (thumbstick, jump), the middle of the
   screen clear, windows that fit ~315 points of height. Check overlaps in code and with the DEV phone preview.
 - The DEV menu is for the owners only: UserIds in one shared config, the server checks every dev remote, never on
   touch screens.
