@@ -17,6 +17,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot
 
 ## Studio MCP and testing
+- [mcp-play-restart-and-clicks](mcp-play-restart-and-clicks.md): a start right after a stop can stay in Edit; HUD clicks can land on the wrong button, test from code
+- [phone-layout-and-preview](phone-layout-and-preview.md): give phones their own HUD layout (bottom corners free, side buttons up top) and check it with a DEV phone preview
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
 - [require-cache-clone](require-cache-clone.md): `require(module:Clone())`
 - [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front; one capture at a time, they can hang
