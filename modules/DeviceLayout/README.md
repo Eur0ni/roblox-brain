@@ -1,6 +1,6 @@
-# DeviceLayout: a HUD that fits phones, tablets and PCs
+# DeviceLayout: a HUD that fits phones, tablets, PCs and consoles
 
-From Airplanes (2026-11-13, PRs #120 and #121). The HUD was one 1280x720 design scaled to fit; on a phone held sideways
+From Airplanes (2026-11-13, PRs #120, #121 and #122). The HUD was one 1280x720 design scaled to fit; on a phone held sideways
 (~750x330 points under the Roblox top bar) it came out at ~0.46, tiny, with Roblox's thumbstick (bottom left) and jump
 button (bottom right) sitting on the side columns. Jakub played it on his phone and wrote a list; this is the result.
 
@@ -38,9 +38,35 @@ phone, columns 36 apart for the badge), keep the boss face/badge inside the pill
 take each child of the container, the min/max of all its visible descendants' AbsolutePosition/AbsoluteSize, and report
 overlaps and the smallest gap. Airplanes ended at 0 overlaps, smallest gap 7 px (a badge's tip), on both phone sizes.
 
+## Tablets (iPads)
+
+A tablet is a touch screen too: thumbstick and jump button in the bottom corners. Give it the **touch layout**, not the
+PC one (the PC layout's left column reached the thumbstick and the corner pill sat under the jump button). Same scale
+rule (`min(X/1000, Y/600) * 0.85`, up to 1.1), so it's bigger than on a phone; the left grid in **2 columns** (3 reached
+the level bar on an iPad's narrower-for-its-height screen), starting a little lower; windows up to full size.
+
+## Consoles (Xbox, PlayStation)
+
+`GuiService:IsTenFootInterface()` → "console". A TV seen from the couch:
+- the PC layout **10% bigger**, but the tall side columns stay at what fits the height (bigger, they grew into the gear);
+- everything inside the **TV safe area**: the Screen frame at 92% of the screen, centred (TVs can cut the edges off);
+  lift a bottom-anchored hint a little more (its shadow poked past the line);
+- **controller support**, or a console player can't play at all:
+  - throwing: hold the **right trigger** (`Enum.KeyCode.ButtonR2`) like the mouse button, let go to throw; not A
+    (jump). Hints say "HOLD the right trigger" when `Device.usingGamepad()`.
+  - windows: when one opens with a gamepad connected (`UserInputService.GamepadEnabled`), set
+    `GuiService.SelectedObject` to its first real button (top-left first, skipping the close X) after a `task.defer`;
+    **B** closes the window opened last (keep each window's onClose and an open-order list in the UI kit); the dark
+    full-screen backdrop button gets `Selectable = false`; clear the selection when its window closes.
+  - Roblox's own UI navigation (the View/Select button, then the stick) reaches every GuiButton, so the side buttons
+    need nothing extra.
+- Setting `SelectedObject` with no controller connected (the DEV console preview on a PC) makes Roblox warn: only do
+  it when `GamepadEnabled`.
+
 ## The DEV phone preview
 
-A DEV button cycles big phone (750x332), small phone (667x315), tablet (1024x708), off: `Device.setPreview{ kind, size }`.
+A DEV button cycles big phone (750x332), small phone (667x315), tablet (1024x708), console (a TV at 1280x720, the
+safe area drawn as a line), off: `Device.setPreview{ kind, size }`.
 `Hud.layout()` then sizes the Screen frame to that, centred on the PC screen (no clipping: the top row sits above it), and
 draws rings where the thumbstick (`(110, h-100)`, 130 across) and the jump button (`(w-95, h-85)`, 90 across) would be,
 plus a fake 58-high top bar with three menu buttons on its left. You (and Claude, with screenshots) can then check the
