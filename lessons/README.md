@@ -31,6 +31,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-click-by-path](mcp-click-by-path.md): click by `instance_path` with plain names (no emoji); hold a playtest camera with BindToRenderStep
 - [mcp-capture-no-viewports](mcp-capture-no-viewports.md): `screen_capture` leaves ViewportFrames empty; check 3D UI pictures from code
 - [test-quality-level-restore](test-quality-level-restore.md): read Studio's QualityLevel before a low-graphics test and put that exact value back
+- [mcp-cant-save-to-file](mcp-cant-save-to-file.md): the MCP can serialize a model but not write it to disk (localhost HTTP is blocked); the person does Save to File
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
@@ -80,7 +81,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Game design
 - [showpiece-first-pass-is-mid](showpiece-first-pass-is-mid.md): a stand or gate needs a tall silhouette, one centrepiece, accent colours, then layers of detail
-- [robux-power-scales](robux-power-scales.md): anything sold for Robux that adds power is a % on top of the player's best, never a fixed top number
+- [robux-power-scales](robux-power-scales.md): anything sold for Robux that adds power is a % on top of the player's best, never a fixed top number; one rule for every number; the item follows the pass
 - [aim-point-not-hitbox](aim-point-not-hitbox.md): a throw drawn on the client needs an aim point; check how the game decides a hit before adding a part
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
 - [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating

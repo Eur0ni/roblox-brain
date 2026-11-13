@@ -1,0 +1,12 @@
+# The MCP can't do "Save to File": the person saves imported models
+
+**What happened:** Airplanes, 2026-11-13. A stand pack was imported and packed in Workspace, but not saved to an `.rbxm`.
+`SerializationService:SerializeInstancesAsync` works from the MCP (it gives the binary `.rbxm` in a buffer), but there's
+no way to get it onto the disk: `HttpService:PostAsync` to a localhost receiver is refused ("not in the Assistant HTTP
+allowlist"), and pasting kilobytes of base64 back through a file write is too error-prone.
+
+**Fix:** asked the person to right-click the folder → Save to File (one step). Don't try other routes around the block.
+
+**Rule:** Import 3D and Save to File are the person's steps. Give the exact path (`assets/<Folder>/<name>.rbxm`), then find
+the file (often in `Documents\MyRobloxGame\assets`, see [save-to-file-remembers-folder](save-to-file-remembers-folder.md))
+and move and commit it yourself. Check before testing art: an unsaved pack means the game still loads the old one.
