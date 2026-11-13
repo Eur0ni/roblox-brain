@@ -10,6 +10,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [rojo-new-files-need-restart](rojo-new-files-need-restart.md): new folders in the project file need a restart
 - [props-rbxm-empty-copy](props-rbxm-empty-copy.md): saving Props from Studio can save an empty copy
 - [binary-files-dont-merge](binary-files-dont-merge.md): one person per `.rbxm` at a time
+- [git-head-zeroed-by-crash](git-head-zeroed-by-crash.md): "not a git repository" after a crash: zeroed `HEAD`/refs, rewrite them from `logs/HEAD`
+- [loose-pack-may-be-unsaved](loose-pack-may-be-unsaved.md): a pack folder in Workspace may be the only copy of an import; compare with `Assets` before deleting
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
 - [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot
