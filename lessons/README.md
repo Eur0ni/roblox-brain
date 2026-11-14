@@ -28,6 +28,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
+- [mcp-compile-check](mcp-compile-check.md): in Edit mode, `loadstring(script.Source)` compiles a changed script without running it; do it before every playtest
+- [watching-effects-in-a-playtest](watching-effects-in-a-playtest.md): hold the camera with BindToRenderStep, fly a slow copy in a circle; see-through Neon reads as dull bricks, one see-through ball as a bubble
+- [import-leftovers-float-in-the-map](import-leftovers-float-in-the-map.md): after Save to File, delete the imported pack Folder from the Workspace or it floats in the game
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
 - [mcp-prompt-test-camera](mcp-prompt-test-camera.md): testing a prompt: stand close and turn the camera to it
 - [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
