@@ -10,6 +10,9 @@ description: Roblox projects only. Use when playtesting a Roblox game through th
    restart `rojo serve` and ask the user to reconnect.
 2. Check that the newest code is in Studio: read the Source of one script you changed and look
    for a line you just wrote. (If Rojo crashed, Studio silently runs old code.)
+2b. In Edit mode, compile every script you changed: `loadstring(script.Source, script.Name)` gives the function, or nil
+    and the mistake. Never call it. Lesson: `mcp-compile-check`. And `workspace:GetChildren()` should hold only the map
+    (imported packs left there float in the game: `import-leftovers-float-in-the-map`).
 3. Studio window in front (screenshots and RenderStepped effects stop when it's minimized).
 4. If the user is playing, don't stop their playtest: wait for Edit mode.
 5. Building in Edit mode: `require(game.ServerStorage.Tools.BuildWorld:Clone())` (always
@@ -43,6 +46,8 @@ description: Roblox projects only. Use when playtesting a Roblox game through th
 5. Read the Output: every error and warning since play started. Fix errors before anything else.
    Known harmless noise is listed in the game's DESIGN.md "known issues".
 6. Screenshots: only when a visual result matters, at most one per room, from player height.
+   In Play the screenshot tool ignores its camera position: hold the camera with `BindToRenderStep` on the Client side.
+   For fast effects, fly a slow copy in a circle. Lesson: `watching-effects-in-a-playtest`.
 7. Stop play when done.
 
 ## What one playtest can't check
