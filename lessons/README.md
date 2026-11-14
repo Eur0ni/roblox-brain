@@ -71,6 +71,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [hidden-pieces-for-hit-effects](hidden-pieces-for-hit-effects.md): cracks and rings as hidden pieces of the model, saved hidden; fit the reaction to how often hits come
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): Import 3D turns models 180° (.glb and .obj): turn them before import, or fix a saved .rbxm with rojo build
 - [blender-hex-colours-linear](blender-hex-colours-linear.md): convert hex to linear in Blender scripts, or every colour looks washed out
+- [blender5-compositor-and-resets](blender5-compositor-and-resets.md): Blender 5 has no `scene.node_tree` (the compositor is a node group, Glare options are inputs); clear cached materials after `read_factory_settings`
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
@@ -84,6 +85,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Offline tools
 - [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`; `gh --body-file`, not `--body`; `@(...)` round a one-item result
+- [studio-map-to-blender](studio-map-to-blender.md): get the real map into Blender by printing parts to the Studio log (820-char numbered lines) and rebuilding them; markers are boxes round their point
 
 ## Game design
 - [showpiece-first-pass-is-mid](showpiece-first-pass-is-mid.md): a stand or gate needs a tall silhouette, one centrepiece, accent colours, then layers of detail
@@ -96,6 +98,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
 - [reveal-spoilers](reveal-spoilers.md): don't update the screen behind an egg or box opening
 - [ui-rays-need-canvasgroup](ui-rays-need-canvasgroup.md): turned stripes in a rounded box go in a CanvasGroup (ClipsDescendants does not cut them)
+- [thumbnails-cartoon-not-renders](thumbnails-cartoon-not-renders.md): game-page thumbnails in the cartoon "+1" look (sunburst, huge subject, outlined words), not in-game renders; one sketch first, new items in each, nothing covering anything, avatars redone with an image AI
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end

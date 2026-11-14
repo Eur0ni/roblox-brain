@@ -46,6 +46,8 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
   make new ones with each big update, then leave them alone.
 - Icon: 512x512, must still read at 150x150. No A/B testing for icons.
 - **Do this:** 4-5 clearly different thumbnails at launch (the core action, a boss, a world, pets), personalization on.
+- **The look:** cartoon, like the popular simulator thumbnails, not in-game renders; see
+  [thumbnails-cartoon-not-renders](../lessons/thumbnails-cartoon-not-renders.md).
 
 ## 4. The game's page
 - Name: keep it stable (renaming loses search), no repeated words, at most 1-2 emoji.
