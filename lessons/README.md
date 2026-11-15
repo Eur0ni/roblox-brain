@@ -72,6 +72,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [held-models-grip-by-the-tail](held-models-grip-by-the-tail.md): a thick or flapping model can't sit in the fist (the hand ends up inside it): hold it by the tail, in front; look at it, don't trust weld numbers
 - [tiny-brick-shapes-read-as-crosses](tiny-brick-shapes-read-as-crosses.md): small brick diamonds, octagons and a pole on a wider layer read as crosses; use blocks and chips
 - [barrier-on-the-cliffs-tested-with-rays](barrier-on-the-cliffs-tested-with-rays.md): a map barrier is an invisible wall on top of the edge cliffs, cut into lengths (a part can't pass 2,048 studs) and proven with two ray tests
+- [count-triangles-before-placing-many](count-triangles-before-placing-many.md): the budget is triangles x how many times a model stands (257 scenery models, 680,000 triangles, lagged the published game); give decoration an off switch and test the published game
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
 - [voxel-creatures-shape-first](voxel-creatures-shape-first.md): outline first, the face decides the animal, lava in the seams; the person OKs a render before any import
 - [moving-pieces-need-undersides](moving-pieces-need-undersides.md): no `FLOOR_Z` on a model whose bottom moves; test mid-move from a low camera
