@@ -13,6 +13,12 @@ What we learned making Airplanes (a paper-plane throwing simulator, 2026-11). Ad
   The better items come only from bosses. Show an item's bonus ("+25% Wins") in the YOU GOT card, not on the wheel.
 - A DEV "Gift box" button that gives one spin makes the wheel quick to test.
 
+## Rebirths
+- **Keep the count small** (about 50 for the whole game, each a big jump: x13 → x16 … x801 → x847), not a thousand
+  presses of +1. Airplanes went from about 1,040 to 50 with the same pace and bonus: `lessons/fewer-rebirths-higher-peaks.md`
+  (a log curve over the old counts, max levels that keep the time, stages that need more Power).
+- The rebirth window says the jump ("x321 ➡ x351 Power") and the next unlock ("Next unlock: Target 2 at 41 rebirths").
+
 ## Eggs and Robux
 - Every egg has its own pets (no pet in two eggs), 3-4 each, chances adding to 100. Its model matches its world
   (misty eggs in a misty world).

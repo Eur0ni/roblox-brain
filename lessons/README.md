@@ -113,6 +113,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
 - [pacing-counts-pets](pacing-counts-pets.md): time the economy with pets, items and passes (no pets, typical, best); they multiply far more than you guess
+- [fewer-rebirths-higher-peaks](fewer-rebirths-higher-peaks.md): cutting 1,000 rebirths to 50 at the same pace: a log mapping, max levels that keep the time, stages that need more Power, saves converted once
 - [reveal-spoilers](reveal-spoilers.md): don't update the screen behind an egg or box opening
 - [ui-rays-need-canvasgroup](ui-rays-need-canvasgroup.md): turned stripes in a rounded box go in a CanvasGroup (ClipsDescendants does not cut them)
 - [thumbnails-cartoon-not-renders](thumbnails-cartoon-not-renders.md): game-page thumbnails in the cartoon "+1" look (sunburst, huge subject, outlined words), not in-game renders; one sketch first, new items in each, nothing covering anything, avatars redone with an image AI

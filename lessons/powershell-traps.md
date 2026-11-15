@@ -15,6 +15,11 @@ in a string is a parse error (drive syntax), write `"${var}:"`. Test number outp
 Czech/German Windows: `-join` and `Format-Table` print decimal commas, but `ConvertTo-Json` and
 `[double]::Parse(..., InvariantCulture)` don't.
 
+**Also (2026-11-15, Airplanes balancing):** the case trap again, three times in one model: a loop counter `$k` wiped a
+table `$K`, a `$boosts` list clobbered the script's `[string]$Boosts` parameter (the list became the text "1 1.2 1.35"),
+and then `$number *= $boosts[0]` multiplied by the CHARACTER '1', whose code is 49: every max level jumped ~85 levels.
+Prefix a tool's own variables (`$rbScale`, `$capFactors`) and grep the script for the name in any case first.
+
 **Also (2026-11-09, `tools/catch-up-main`):** a function that returns a list with one item hands
 back the item itself, not a list. `(Get-Lines)[0]` on one path gave `C`, the path's first letter.
 Wrap the call: `@(Get-Lines)[0]`, `@(Get-Lines).Count`.
