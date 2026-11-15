@@ -21,3 +21,11 @@ few rebirths, and the step to the Rift (always about 3 rebirths after the last s
   faster than with one flat number.
 - Make a long world slower at the start (weaker first targets), not at the end, and give the last target a bigger jump.
 - A steeper stage ratio makes the Rift step longer too. Check the longest stage step, not just the world's total.
+
+**How far apart can rebirth unlocks be? (same day: "targets 25 rebirths apart"):** work out what one rebirth costs
+compared with the one before. Airplanes' max level rose 10 per rebirth, with each level 1.03x the last, so each rebirth
+cost 1.03^10 = 1.34x more, and 25 rebirths cost 1.34^25, about 1,500x more. No target can make up for that. Raising the
+max level by 3 per rebirth made it about 1.1x per rebirth (25 rebirths: about 10x). There were then about 3x more
+rebirths, and targets 25 apart worked with a x2-x5 jump each. Keep the first rebirth's level the same, so the
+"first rebirth" moment of the funnel doesn't move. Then put the early unlocks at whatever rebirth counts land on the
+same minutes as before.
