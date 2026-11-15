@@ -22,3 +22,5 @@ Wrap the call: `@(Get-Lines)[0]`, `@(Get-Lines).Count`.
 **Also (2026-11-09, Airplanes):** `gh pr create --body $body` with a here-string that has `"quotes"`
 inside breaks into "unknown arguments": Windows PowerShell 5.1 passes quotes to native programs
 wrongly. Write the text to a file and use `--body-file` (`git commit -F` for commits).
+Worse with commits (2026-11-15): when `git commit -m @'...'@` fails like this, its files stay staged, and the next
+`git add x; git commit` in the same command takes them all under the wrong message. Use `-F` from the start.

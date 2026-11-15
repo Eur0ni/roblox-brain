@@ -13,3 +13,11 @@ x20). Then targets were nerfed to x1.5 per station, with more rebirths each. Als
 **Rule:** time the economy for three players: no pets, typical pets and items, and the best gear plus passes. Every
 multiplier that stacks goes into the check, with real numbers from the config, never a guess. Leave Robux-only things out
 of anything the simulated player buys with the soft currency.
+
+**Long worlds drag at the end (same day, making World 3 take 3 hours):** each rebirth costs about 1.34x the one before
+(the level curve), while targets and planes only partly keep up. Late in a world the player owns every plane, so the last
+few rebirths, and the step to the Rift (always about 3 rebirths after the last stage), took over an hour. What fixed it:
+- Let the simulated pets grow through the world ("10-40"): players buy the world's better eggs as they go, so the end is
+  faster than with one flat number.
+- Make a long world slower at the start (weaker first targets), not at the end, and give the last target a bigger jump.
+- A steeper stage ratio makes the Rift step longer too. Check the longest stage step, not just the world's total.
