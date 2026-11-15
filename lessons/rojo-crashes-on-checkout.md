@@ -23,3 +23,9 @@ way) would take dozens of steps. Conflicts are fixed in the scratch folder, neve
 When you write files in place yourself (Python, PowerShell), open the existing file and truncate
 it: Python `open(path, "wb")`, PowerShell `[IO.File]::WriteAllBytes`. `open(path, "r+b")` plus
 `write` without `truncate()` leaves the old file's tail behind when the new text is shorter.
+
+**`gh pr merge --delete-branch` is a checkout too** (Airplanes, 2026-11-15): run from the PR's own branch, it deletes
+the local branch, so it switches the folder to `main` and pulls. With `rojo serve` running, that swapped 88 files under
+Rojo, which then failed on a folder that was new on `main` (`src/first`) and had to be restarted. While Rojo runs, merge
+with `gh pr merge <number> --merge` (no `--delete-branch`: nothing local changes), delete the branch on GitHub with
+`git push origin --delete <branch>`, and switch folders only after stopping Rojo.
