@@ -71,6 +71,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
 - [held-models-grip-by-the-tail](held-models-grip-by-the-tail.md): a thick or flapping model can't sit in the fist (the hand ends up inside it): hold it by the tail, in front; look at it, don't trust weld numbers
 - [tiny-brick-shapes-read-as-crosses](tiny-brick-shapes-read-as-crosses.md): small brick diamonds, octagons and a pole on a wider layer read as crosses; use blocks and chips
+- [barrier-on-the-cliffs-tested-with-rays](barrier-on-the-cliffs-tested-with-rays.md): a map barrier is an invisible wall on top of the edge cliffs, cut into lengths (a part can't pass 2,048 studs) and proven with two ray tests
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
 - [voxel-creatures-shape-first](voxel-creatures-shape-first.md): outline first, the face decides the animal, lava in the seams; the person OKs a render before any import
 - [moving-pieces-need-undersides](moving-pieces-need-undersides.md): no `FLOOR_Z` on a model whose bottom moves; test mid-move from a low camera
@@ -103,6 +104,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [robux-power-scales](robux-power-scales.md): anything sold for Robux that adds power is a % on top of the player's best, never a fixed top number; one rule for every number; the item follows the pass
 - [aim-point-not-hitbox](aim-point-not-hitbox.md): a throw drawn on the client needs an aim point; check how the game decides a hit before adding a part
 - [pay-over-time-stops-on-reset](pay-over-time-stops-on-reset.md): pay that comes bit by bit (a flight) must stop when a rebirth resets the stat it was priced with, or the reset starts with a free head start
+- [streaks-are-the-odds](streaks-are-the-odds.md): "we keep getting the same item" is usually the odds (a 60% item comes 3 times in a row once in 5 tries); roll it 1,000 times with a dev command before changing the roll
 - [most-ever-lives-in-player-data](most-ever-lives-in-player-data.md): a record ("most Power ever") needs its own saved field; working it out from the board's last write drops it on a rebirth
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
 - [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating
