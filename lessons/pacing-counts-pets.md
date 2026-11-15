@@ -29,3 +29,11 @@ max level by 3 per rebirth made it about 1.1x per rebirth (25 rebirths: about 10
 rebirths, and targets 25 apart worked with a x2-x5 jump each. Keep the first rebirth's level the same, so the
 "first rebirth" moment of the funnel doesn't move. Then put the early unlocks at whatever rebirth counts land on the
 same minutes as before.
+
+**Thousands of rebirths: make later presses give more, don't make rebirths tiny (same day, "500/750/1000/1250"):** when
+a rebirth resets the stat that sets your progress (Airplanes: Power = throw distance), there's a floor on how short a
+rebirth cycle can be. ~1,000 rebirths in a 3.5-hour world with +1 per press means a press every ~13 seconds and no long
+throws ever. The fix: one press gives +1, then +10 (from 30), then +25 (from 350), and the max level grows per press,
+not per rebirth. Presses keep a steady few-minutes rhythm, the counts reach the thousands, and the paid "skip a rebirth"
+item gives the same amount, so it keeps its value. Keep every rebirth unlock on a count the steps actually land on, and
+make the menu show the whole jump ("REBIRTH +25", what the jump unlocks), not just +1.
