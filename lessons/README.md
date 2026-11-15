@@ -15,6 +15,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
 - [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot
+- [rojo-check-source-before-playtest](rojo-check-source-before-playtest.md): "connected" is not "this change is in Studio": read the script's Source for a marker before a test
+- [heredoc-eats-backslashes](heredoc-eats-backslashes.md): a regex written through a Git Bash heredoc lost its backslashes; write files with the Write tool and look at the number
 
 ## Studio MCP and testing
 - [mcp-play-restart-and-clicks](mcp-play-restart-and-clicks.md): a start right after a stop can stay in Edit; HUD clicks can land on the wrong button, test from code
@@ -41,6 +43,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-capture-no-viewports](mcp-capture-no-viewports.md): `screen_capture` leaves ViewportFrames empty; check 3D UI pictures from code
 - [test-quality-level-restore](test-quality-level-restore.md): read Studio's QualityLevel before a low-graphics test and put that exact value back
 - [mcp-cant-save-to-file](mcp-cant-save-to-file.md): the MCP can serialize a model but not write it to disk (localhost HTTP is blocked); the person does Save to File
+- [mcp-capture-works-in-playtest](mcp-capture-works-in-playtest.md): `screen_capture` shows the running playtest without the window in front; never screenshot the person's desktop
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
@@ -59,6 +62,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [lighting-style-studio-only](lighting-style-studio-only.md): LightingStyle and Technology only from Studio (builder + save); warn in every pcall
 - [surfaceappearance-hides-color](surfaceappearance-hides-color.md): copy Color into SurfaceAppearance.Color; no pictures = only a light sheen
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
+- [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
 
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
@@ -102,6 +106,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [reveal-spoilers](reveal-spoilers.md): don't update the screen behind an egg or box opening
 - [ui-rays-need-canvasgroup](ui-rays-need-canvasgroup.md): turned stripes in a rounded box go in a CanvasGroup (ClipsDescendants does not cut them)
 - [thumbnails-cartoon-not-renders](thumbnails-cartoon-not-renders.md): game-page thumbnails in the cartoon "+1" look (sunburst, huge subject, outlined words), not in-game renders; one sketch first, new items in each, nothing covering anything, avatars redone with an image AI
+- [short-videos-from-studio](short-videos-from-studio.md): TikTok/Shorts/Reels filmed in Studio (sideways camera, slates, fake players), edited with ffmpeg, music on the beat with librosa
+- [buffer-api-needs-public-url](buffer-api-needs-public-url.md): Buffer's API takes a public address (GitHub Pages works), holds 10 waiting posts per channel on the free plan; made-for-kids is the owner's call
+- [roblox-description-filter](roblox-description-filter.md): a refused description: one tiny text that must pass, then one sentence at a time
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
