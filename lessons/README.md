@@ -51,7 +51,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [prompt-inside-prop](prompt-inside-prop.md): prompts inside props never show
 - [scaleto-is-relative](scaleto-is-relative.md): scale from `GetScale()`
 - [client-motion-drift](client-motion-drift.md): client motion from recorded rest offsets, not the pivot
-- [far-objects-in-fog](far-objects-in-fog.md): sky things go on the Sky
+- [far-objects-in-fog](far-objects-in-fog.md): sky things go on the Sky; in a thick fog nothing past about 100 studs shows (Neon and SurfaceGui pictures too), so a background needs a thinner fog
 - [duplicate-lighting](duplicate-lighting.md): the Baseplate template doubles Atmosphere and Bloom
 - [new-emoji-render-blank](new-emoji-render-blank.md): Unicode 12 emoji or older; arrow symbols (➤ ⬇) too: build arrows from Frames
 - [default-animations](default-animations.md): NPCs rely on Roblox's default animation ids
@@ -69,6 +69,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
 - [moving-groups-one-mesh-per-colour](moving-groups-one-mesh-per-colour.md): an exported moving piece is one mesh per colour; move the group by its name, not per part
 - [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
+- [held-models-grip-by-the-tail](held-models-grip-by-the-tail.md): a thick or flapping model can't sit in the fist (the hand ends up inside it): hold it by the tail, in front; look at it, don't trust weld numbers
+- [tiny-brick-shapes-read-as-crosses](tiny-brick-shapes-read-as-crosses.md): small brick diamonds, octagons and a pole on a wider layer read as crosses; use blocks and chips
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
 - [voxel-creatures-shape-first](voxel-creatures-shape-first.md): outline first, the face decides the animal, lava in the seams; the person OKs a render before any import
 - [moving-pieces-need-undersides](moving-pieces-need-undersides.md): no `FLOOR_Z` on a model whose bottom moves; test mid-move from a low camera
@@ -100,6 +102,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [showpiece-first-pass-is-mid](showpiece-first-pass-is-mid.md): a stand or gate needs a tall silhouette, one centrepiece, accent colours, then layers of detail
 - [robux-power-scales](robux-power-scales.md): anything sold for Robux that adds power is a % on top of the player's best, never a fixed top number; one rule for every number; the item follows the pass
 - [aim-point-not-hitbox](aim-point-not-hitbox.md): a throw drawn on the client needs an aim point; check how the game decides a hit before adding a part
+- [pay-over-time-stops-on-reset](pay-over-time-stops-on-reset.md): pay that comes bit by bit (a flight) must stop when a rebirth resets the stat it was priced with, or the reset starts with a free head start
+- [most-ever-lives-in-player-data](most-ever-lives-in-player-data.md): a record ("most Power ever") needs its own saved field; working it out from the board's last write drops it on a rebirth
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
 - [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating
 - [snapped-heights-sink-props](snapped-heights-sink-props.md): snapping builders change heights; plan in whole plates, place from one constant, measure the built part
