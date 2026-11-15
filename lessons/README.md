@@ -93,6 +93,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 ## Offline tools
 - [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`; `gh --body-file`, not `--body`; `@(...)` round a one-item result
 - [studio-map-to-blender](studio-map-to-blender.md): get the real map into Blender by printing parts to the Studio log (820-char numbered lines) and rebuilding them; markers are boxes round their point
+- [sharp-runs-in-its-own-order](sharp-runs-in-its-own-order.md): Node's `sharp` runs threshold before blur and keeps only the last blur; `removeAlpha` + `joinChannel` in one chain loses the alpha; one step per chain, and look at the picture
+- [creator-dashboard-uploads-by-browser](creator-dashboard-uploads-by-browser.md): the dashboard only takes a thumbnail after its Upload button was pressed (make the file picker harmless first); the game-page tab takes one file at a time, newest on top; read everything back
 
 ## Game design
 - [showpiece-first-pass-is-mid](showpiece-first-pass-is-mid.md): a stand or gate needs a tall silhouette, one centrepiece, accent colours, then layers of detail
@@ -109,7 +111,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [short-videos-from-studio](short-videos-from-studio.md): TikTok/Shorts/Reels filmed in Studio (sideways camera, slates, fake players), edited with ffmpeg, music on the beat with librosa
 - [buffer-api-needs-public-url](buffer-api-needs-public-url.md): Buffer's API takes a public address (GitHub Pages works), holds 10 waiting posts per channel on the free plan; made-for-kids is the owner's call
 - [roblox-description-filter](roblox-description-filter.md): a refused description: one tiny text that must pass, then one sentence at a time
+- [robux-steps-with-credit](robux-steps-with-credit.md): upgrades bought in order (x2, x4 ... x24): a purchase of any step but the next becomes Robux credit, so nothing is skipped cheaply and nothing is lost
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
 - [sounds-belong-to-the-uploader](sounds-belong-to-the-uploader.md): a teammate's uploaded sounds are silent in the owner's game; upload on the owner's account or share them
+- [after-a-crash-read-the-session-log](after-a-crash-read-the-session-log.md): after a crash, the cut-off session's `.jsonl` in `~/.claude/projects/` shows the task and the step it died on; push what survived first, keep checks light
