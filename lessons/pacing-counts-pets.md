@@ -30,10 +30,15 @@ rebirths, and targets 25 apart worked with a x2-x5 jump each. Keep the first reb
 "first rebirth" moment of the funnel doesn't move. Then put the early unlocks at whatever rebirth counts land on the
 same minutes as before.
 
-**Thousands of rebirths: make later presses give more, don't make rebirths tiny (same day, "500/750/1000/1250"):** when
-a rebirth resets the stat that sets your progress (Airplanes: Power = throw distance), there's a floor on how short a
-rebirth cycle can be. ~1,000 rebirths in a 3.5-hour world with +1 per press means a press every ~13 seconds and no long
-throws ever. The fix: one press gives +1, then +10 (from 30), then +25 (from 350), and the max level grows per press,
-not per rebirth. Presses keep a steady few-minutes rhythm, the counts reach the thousands, and the paid "skip a rebirth"
-item gives the same amount, so it keeps its value. Keep every rebirth unlock on a count the steps actually land on, and
-make the menu show the whole jump ("REBIRTH +25", what the jump unlocks), not just +1.
+**Hundreds of rebirths, one by one (same day):** when a rebirth resets the stat that sets your progress (Airplanes:
+Power = throw distance), every rebirth costs a climb back up, so:
+- **There's a floor on how fast rebirths can come:** one short throw after the reset (it flies nowhere), one real throw,
+  the press: about 19 seconds. Count it before promising rebirth numbers: ~935 rebirths can't fit in a 3.5-hour world;
+  ~650 can. Show the owner the trade-off (closer unlocks, a longer world, or several rebirths per press).
+- **Cheaper rebirths alone don't speed anything up:** the climb back is the cost, so raise income (targets) instead and
+  let the max level rise less per rebirth (Airplanes: 8 levels per rebirth in World 1, 0.82 in World 2, 0.42 in World 3).
+- **Never let one wasted throw pay a whole rebirth.** Each rebirth should need about two throws' worth. If the throw
+  from zero already fills the bar, a kid who presses Rebirth whenever it lights up never throws far again. Simulate the
+  player rebirthing as soon as it can, so this shows up as "never".
+- **Several rebirths per press** (+10, +25 later) also works, and keeps a paid "skip a rebirth" worth the same. Airplanes
+  tried it, then the owner chose one by one.
