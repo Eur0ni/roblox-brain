@@ -44,3 +44,5 @@ don't work from memory, Blender's and Roblox's animation tools both changed in 2
 ## When you learn something new
 Add it to `roblox-brain/animation/` (and a lesson if it cost time), most of all the first real FBX import through
 Studio's window and the first cutscene in a published game: neither was tested when this was written (2026-11-16).
+A first cutscene was made and played in a Studio playtest the same day: copy `Airplanes/prototypes/titan-intro/` and
+read "What the first real one taught us" in `animation/cutscenes.md`.

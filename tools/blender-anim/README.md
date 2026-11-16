@@ -21,7 +21,9 @@ import animkit
 | `overlap(obj, ["Hand", "Tail2"], 3)` | Those bones' keys 3 frames later: follow-through |
 | `loop_errors(obj, start, end)` | The channels whose last frame isn't their first. `[]` = a clean loop |
 | `close_loop(obj, start, end)` | Keys the last frame with the first frame's values |
-| `contact_sheet(path, count=10, columns=5, size=320, camera=None)` | Evenly spaced frames in one PNG, frame numbers on them. Workbench render, about a second a frame |
+| `contact_sheet(path, count=10, columns=5, size=320, camera=None)` | Evenly spaced frames in one PNG, frame numbers on them, in the scene's own shape (set the render size to 1280 x 720 for a cutscene). Workbench render, about a second a frame |
+| `set_vertical_fov(camera, degrees, frame=None)` | Roblox's kind of field of view (up and down) on a Blender camera, the same on any screen shape; `frame` keys it, for a zoom |
+| `look_at(camera, target)` | Keeps a camera pointed at an Empty you can move; the horizon stays level |
 | `export_fbx(path, armature, meshes=(), start=None, end=None)` | One animation in one FBX with Roblox's settings; stops if a mesh and a bone share a name |
 | `export_tracks(path, tracks, start, end, origin, step, scale)` | Cameras, objects and bones as a Luau module |
 
@@ -42,6 +44,10 @@ animkit.export_tracks(
 - Other timeline markers become events: `Boom` or `Sound:roar` (name, value).
 - Scale and stretch are not written: only where a thing is and how it is turned.
 - It warns when the file nears the 200,000 characters Studio keeps in one script.
+
+## sheet.py: game pictures into one sheet
+For pictures captured in a playtest (the Studio MCP's `screen_capture` saves them as files):
+`blender --background --factory-startup --python sheet.py -- out.png <columns> <width of each> a.jpg b.jpg ...`
 
 ## Self-test (after a Blender update)
 `blender --background --factory-startup --python selftest.py -- <an empty folder>` builds a small scene and runs every

@@ -55,11 +55,14 @@ Tested on 2026-11-16 (Blender 5.2.3, Studio in Edit mode):
 - a Blender camera and a moving, spinning prop exported and read in Studio: screen positions within 0.0004 of the
   screen's height, the prop's place within 0.0001 studs;
 - `Cutscene.play`: events on time, the prop ends where Blender has it, a skip to the end, a loop at double speed, hard
-  cuts between two cameras, the camera given back.
+  cuts between two cameras, the camera given back;
+- **a real cutscene in a real playtest** (Airplanes' Clockwork Titan entrance, a prototype): 4.01 s at 45 frames a
+  second, the camera exact on every frame, a skip, the camera and the HUD given back
+  ([cutscenes.md](cutscenes.md), "What the first real one taught us").
 
 Not tested yet (do it the first time one is needed, and write here what happened):
 - **an FBX through Studio's own import window.** It needs clicks in Studio. Roblox changed that window in August 2026
   and people reported broken imports of custom rigs for weeks after ([roblox.md](roblox.md) has the settings and
   the workaround);
-- the cutscene player in a published game and on a phone;
+- the cutscene player in a published game, on a phone and with several players;
 - an R15 character animated in Blender, start to finish.
