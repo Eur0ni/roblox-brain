@@ -88,6 +88,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [hidden-pieces-for-hit-effects](hidden-pieces-for-hit-effects.md): cracks and rings as hidden pieces of the model, saved hidden; fit the reaction to how often hits come
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): Import 3D turns models 180° (.glb and .obj): turn them before import, or fix a saved .rbxm with rojo build
 - [blender-hex-colours-linear](blender-hex-colours-linear.md): convert hex to linear in Blender scripts, or every colour looks washed out
+- [eevee-world-volume-goes-black](eevee-world-volume-goes-black.md): a Principled Volume on the World made every EEVEE render black; fake haze with the world colour
+- [prop-pose-as-data](prop-pose-as-data.md): a big Blender prop: joints as data, a block-out with a player and the game camera first, renders beside the concept; dark backs for holes, thick teeth, sparse ferns
 - [blender5-compositor-and-resets](blender5-compositor-and-resets.md): Blender 5 has no `scene.node_tree` (the compositor is a node group, Glare options are inputs); clear cached materials after `read_factory_settings`
 - [blender-action-needs-its-slot](blender-action-needs-its-slot.md): Blender 5 animation scripts: an action given without its slot moves nothing (no error), and `action.fcurves` is gone; use `tools/blender-anim` (`assign`, `fcurves`). All animation and cutscene know-how: [animation/](../animation/)
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
