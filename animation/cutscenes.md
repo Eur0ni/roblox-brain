@@ -1,0 +1,85 @@
+# Cutscenes
+
+A cutscene is a camera that moves by itself, usually with things moving in front of it. Roblox has no cutscene
+tool of its own (checked 2026-11-16: only community plugins), and no way to import a camera move. We make the scene in
+Blender and play it with our own small player.
+
+## Think first: does the game need it?
+- Roblox ranks games by how many new players leave in the first 1 to 3 minutes ([platform](../platform/)). A cutscene
+  before the first throw is time the player isn't playing. **Never open the game with one.**
+- Good places: a boss arriving, a new world opening, a very rare reward. Moments the player earned.
+- **Under 8 to 10 seconds, always skippable**, and nothing the player needs is said only there.
+- Shown once per player per moment, not every time.
+
+## The simple kind: a few tweens
+For "look at the boss, then come back", don't open Blender:
+```lua
+camera.CameraType = Enum.CameraType.Scriptable
+TweenService:Create(camera, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), { CFrame = lookAt }):Play()
+-- later: camera.CameraType = Enum.CameraType.Custom
+```
+Airplanes' film tool (`src/client/Film`) has ready shots: orbit, move, chase, still.
+
+## The full kind: Blender to the game
+1. **Block the scene in Blender.** Add an **Empty named Origin** where a known part of the map is (a spawn, the middle
+   of an arena), its front at -Y. Everything is saved relative to it, so the same cutscene plays at any arena.
+   Put simple boxes where the big things in the map are, at the right size, so the camera has something to frame.
+2. **Animate** the camera (location, rotation, lens) and the props. Several cameras with cuts: bind each to a timeline
+   marker (Marker, Bind Camera to Markers). Other markers become events: `Boom`, `Sound:roar`.
+3. **Look at it:** `animkit.contact_sheet` through the camera.
+4. **Export:** `animkit.export_tracks("src/shared/Cutscenes/BossIntro.luau", {"Camera": animkit.SCENE_CAMERA,
+   "Gate": gate, "Claw": (rig, "Claw")}, origin=origin_empty, step=2, scale=...)`.
+   The file is a Luau table: Rojo syncs it like any module.
+5. **Play it** on each client with [modules/Cutscene](../modules/Cutscene/):
+   ```lua
+   local handle = Cutscene.play(require(Shared.Cutscenes.BossIntro), {
+       origin = arena.Center.CFrame,
+       targets = { Gate = arena.Gate, Claw = boss.Claw },
+       onEvent = function(name, value) ... end, -- sounds, flashes, shakes
+       onDone = function(skipped) ... end, -- bring the HUD back
+   })
+   skipButton.Activated:Once(function() handle:stop(true) end) -- jump to the end
+   ```
+
+What the player takes care of: the camera is taken (Scriptable) and given back, it runs on the clock (so it keeps
+time with sounds and AnimationTracks started with it), it doesn't blend across a cut, and a skip leaves the world as
+if the whole cutscene had played.
+
+## Things in the scene
+- **Props and pieces** (a gate, a claw, a plane): a track each. A prop keeps the place and facing it has in the map;
+  only the motion comes from Blender. So the prop must stand where frame 1 has it.
+- **Characters with bones** (an avatar, a skinned boss): an Animation asset, started the moment the cutscene starts.
+  Both run on the clock, so they stay together. For exact moments use an event marker in each.
+- **Many rigs acting together:** animate them in one Blender file around the same Origin, export one animation per
+  rig, and in the game stand each rig at its place from the Origin before playing.
+- **The player's own character** in the scene: stand it on a mark first (`PivotTo`), stop its walking
+  (`Humanoid.WalkSpeed = 0`, or anchor the root), give it back after.
+
+## Around the cutscene (the part people forget)
+- **Hide the HUD** and bring it back in `onDone`, however it ends.
+- **Stop the player's input** for the length of it, and give it back however it ends.
+- **A Skip button**, big, bottom right, from the first frame. Skipping must leave everything where the full cutscene
+  would: `handle:stop(true)` does that for the tracks; do the same for what your events set off.
+- **Black bars** top and bottom say "watch now" without words. Draw them in a full-screen layer
+  (`edge-effects-need-a-full-screen-layer`).
+- **Everyone, or just me?** A boss entrance is for everyone: the server sends one remote with the start time
+  (`workspace:GetServerTimeNow()`), each client plays. A reward reveal is for one player: only that client plays.
+- **Someone joins halfway:** skip it for them, or start it at the right time. Never leave them with a frozen camera.
+- **The player dies or leaves mid-scene:** `onDone` still has to run. Stop the cutscene when the character is removed.
+- **Sounds:** start them from events, not from `task.wait`, so they keep time when a frame is slow.
+- **Phones:** no fast spins, nothing important near the edges, and try it on the smallest phone preview.
+- With StreamingEnabled on, far parts may not be loaded where the camera flies. (Airplanes has it off.)
+
+## How much text is a cutscene?
+One track is about 55 characters per sample. Studio keeps about 200,000 characters in one script. At `step=2` (15
+samples a second, blended in between) a camera and four props for 10 seconds is about 41,000 characters. A long scene:
+use a bigger step, or split it into shots.
+
+## Other ways people do it (forum)
+- A Blender add-on that writes the camera as JSON and plays it one frame at a time with tweens ("Blender to Roblox
+  Camera Cutscene Addon", 2025). It hit Roblox's text length limit on long scenes and later switched to setting the
+  camera every frame. Its axis turn is Blender's default one, so things face the other way from ours.
+- Moon Animator's camera tracks, exported as a list of camera positions and stepped through in the game.
+- Camera plugins that work inside Studio: CineCam, Cutscenify, Cinematic Scenes. By hand only.
+- A common complaint: camera and character animations drift apart when one counts frames and the other counts time.
+  Ours both count time.

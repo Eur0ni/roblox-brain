@@ -87,6 +87,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): Import 3D turns models 180° (.glb and .obj): turn them before import, or fix a saved .rbxm with rojo build
 - [blender-hex-colours-linear](blender-hex-colours-linear.md): convert hex to linear in Blender scripts, or every colour looks washed out
 - [blender5-compositor-and-resets](blender5-compositor-and-resets.md): Blender 5 has no `scene.node_tree` (the compositor is a node group, Glare options are inputs); clear cached materials after `read_factory_settings`
+- [blender-action-needs-its-slot](blender-action-needs-its-slot.md): Blender 5 animation scripts: an action given without its slot moves nothing (no error), and `action.fcurves` is gone; use `tools/blender-anim` (`assign`, `fcurves`). All animation and cutscene know-how: [animation/](../animation/)
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams

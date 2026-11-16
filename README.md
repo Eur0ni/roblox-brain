@@ -16,6 +16,8 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 | Models never to use | [assets/blocked.md](assets/blocked.md) |
 | Vetted props, ready to insert | [assets/props/](assets/props/) (`.rbxm`, see [assets/README.md](assets/README.md)) |
 | What works in a genre | [genres/README.md](genres/README.md) (tycoon so far) |
+| Animations and cutscenes, Blender to Roblox: which route, how to make motion look good, the Blender 5 script API, FBX export, import and playing, when it won't play | [animation/README.md](animation/README.md) |
+| Animating in Blender from a script: loop check, a contact sheet to look at, Roblox's FBX settings, cameras and props as a Luau table | [tools/blender-anim](tools/blender-anim/) |
 | Starter files for a new game | [templates/](templates/) (project, game CLAUDE.md, DESIGN.md) |
 | Slimming our own .glb models | [tools/slim-glb](tools/slim-glb/) |
 | Brick .glb models into Studio with their colours (keeps the studs, PowerShell) | [tools/prep-glb](tools/prep-glb/) |
@@ -34,6 +36,7 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 - **roblox-monetization**: passes, products, safe ProcessReceipt, paid random items rules.
 - **roblox-polish-pass**: facing, floating, collisions, duplicates, lighting, walkability.
 - **roblox-playtest**: playtesting through the Studio MCP with DevTools.
+- **roblox-animation**: animations and cutscenes made in Blender: the route, the craft, the checks, export, import.
 
 ## Install and update
 `powershell -ExecutionPolicy Bypass -File .\install.ps1` copies the skills to

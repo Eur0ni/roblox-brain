@@ -22,6 +22,7 @@ to use them.
 | [Leaderboards](Leaderboards/) | "The most X ever" boards, the same in every server (OrderedDataStores, a logarithm for huge numbers), this server's players mixed in live; Airplanes' own files, not made general yet | `src/server/`, `src/client/` |
 | [DeviceLayout](DeviceLayout/) | Phone / tablet / PC / console (TV safe area, controller support): a phone HUD layout (top row in the top bar's band, side grids, bottom corners free, windows that fit), measured gaps, and a DEV phone preview on the PC | `src/client/Ui/` |
 | [LimbRig](LimbRig/) | Moves the limbs of an anchored model made of separate pieces, on each screen: joints from attachments, your poses, smoothed | `src/client/` |
+| [Cutscene](Cutscene/) | Plays a camera (field of view, hard cuts), props and bones exported from Blender by `tools/blender-anim`, with events, skip and loop; no Animation asset to upload | `src/client/` + `src/shared/Cutscenes/` |
 
 Dependencies: Purchases and DevTools need PlayerData. PlayerData needs ProfileStore (Wally).
 RarityItems needs PlayerData, Remotes, RateLimit and DevTools. SlotKit's menu needs Remotes.
