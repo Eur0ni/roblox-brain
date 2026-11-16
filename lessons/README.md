@@ -134,6 +134,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [roblox-description-filter](roblox-description-filter.md): a refused description: one tiny text that must pass, then one sentence at a time
 - [robux-steps-with-credit](robux-steps-with-credit.md): upgrades bought in order (x2, x4 ... x24): a purchase of any step but the next becomes Robux credit, so nothing is skipped cheaply and nothing is lost
 - [pets-one-band-per-world](pets-one-band-per-world.md): every pet of a dearer egg beats every pet of every cheaper egg, or rich players roll the cheap egg for its rare; test the best cheaper pet against the worst dearer one, not averages
+- [gifting-a-game-pass](gifting-a-game-pass.md): a gift is a developer product per pass; the receipt saves a spare gift with the buyer first, then hands it over; a given pass needs its own record or the Roblox ownership check switches it off
+- [game-length-play-it-dont-guess](game-length-play-it-dont-guess.md): "how long is the game": play made-up players through the real eggs, boss drops and planes instead of guessing a multiplier (the guess said 7h 51m, the play said 5h 47m; boss items were the surprise); check the copy against the old script
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end

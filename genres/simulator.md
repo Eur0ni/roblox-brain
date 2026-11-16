@@ -3,6 +3,13 @@
 What we learned making Airplanes (a paper-plane throwing simulator, 2026-11). Add to it with the next simulator.
 
 ## Rewards
+- **Admin events ("admin abuse")** (Jakub, 2026-11-16): the owners' DEV menu has its own ADMIN tab whose buttons give
+  something to **everyone in the server**, with a message that says who did it: x2 Wins, x2 Power or both for 5 more
+  minutes (every press adds time, the same boost the wheel gives, capped at an hour), a wheel spin, "Wins rain" and
+  "Power rain" sized to each player (so many throws in their own best stage), the boss now. Reuse the existing boost
+  and reward code: then the HUD timers, the saving and the multipliers already work. Keep the owner's own shortcuts in
+  a separate, short DEV tab; anything rarely used stays a typed command.
+- **Gifts:** players give Robux items to friends in the server (`lessons/gifting-a-game-pass.md`).
 - **A reward wheel beats a plain box.** Time rewards give a few *gift boxes* (2 per 2-hour cycle); a box opens a
   12-slice wheel. The server picks the slice by chance and pays it; the client only spins to it (about 4 s, ease-out,
   a tick per slice) and then shows a "YOU GOT!" card with the prize's picture, what it is and its chance. Each slice
