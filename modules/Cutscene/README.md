@@ -34,11 +34,32 @@ end)
 | `exact = { Gate = true }` | Put that thing exactly on Blender's pose (its front at -Z, the same pivot). Without it a thing keeps the place and facing it has in the map and only the motion is used, which is what you want nearly always |
 | `camera` | The camera's track name. Default `"Camera"` when the file has one; `false` = leave the camera alone |
 | `holdCamera` | Stay on the last frame; give the camera back yourself with `handle:release()` |
+| `cameraOffset = function(time) return CFrame end` | Added to the camera every frame, in the camera's own space. For a shake: small `CFrame.Angles` from `math.noise`, fading out after a "Shake" event (the README's example below) |
 | `speed`, `loop` | 1 = as made; a loop fires its events every round |
 | `onEvent`, `onDone` | Markers; the end (`skipped` is true after `stop`) |
 
 `handle:stop()` stops where it is. `handle:stop(true)` jumps to the end first. `handle:time()` is the seconds
 played. `Cutscene.sample(data, "Gate", seconds)` gives one track's pose at any time, for your own use.
+
+## A camera shake
+```lua
+local shakes = {} -- { at = cutscene time, amp = strength }
+Cutscene.play(data, {
+	cameraOffset = function(t)
+		local amount = 0
+		for _, shake in shakes do
+			local since = t - shake.at
+			if since >= 0 then amount += shake.amp * math.exp(-since * 1.5) end -- fades over about 2 s
+		end
+		if amount < 0.01 then return CFrame.identity end
+		local angle = math.rad(3) * amount -- 3 degrees at full strength: clear, not sickening
+		return CFrame.Angles(angle * math.noise(t * 14, 1.7), angle * math.noise(t * 14, 9.3), angle * 0.5 * math.noise(t * 11, 4.4))
+	end,
+	onEvent = function(name, value, at) -- a Blender marker "Shake:1" or "Shake:0.35"
+		if name == "Shake" then table.insert(shakes, { at = at, amp = tonumber(value) or 1 }) end
+	end,
+})
+```
 
 ## Good to know
 - It runs on the clock, not on frames, so it keeps time with sounds and AnimationTracks started with it.

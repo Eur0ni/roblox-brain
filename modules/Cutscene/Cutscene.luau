@@ -19,10 +19,11 @@ export type Options = {
 	targets: { [string]: PVInstance }?, -- track name -> the part or model it moves
 	exact: { [string]: boolean }?, -- true: put the thing exactly on the Blender pose (its front at -Z, same pivot)
 	camera: string | boolean?, -- the track that drives the camera. Default "Camera" when there is one; false = none
+	cameraOffset: ((time: number) -> CFrame)?, -- added to the camera each frame, in its own space: a shake
 	holdCamera: boolean?, -- true: leave the camera on its last frame (you give it back yourself with handle.release)
 	speed: number?, -- 1 = as made
 	loop: boolean?,
-	onEvent: ((name: string, value: string) -> ())?, -- timeline markers from Blender
+	onEvent: ((name: string, value: string, time: number) -> ())?, -- timeline markers from Blender, and their time
 	onDone: ((skipped: boolean) -> ())?,
 }
 export type Handle = {
@@ -117,6 +118,9 @@ function Cutscene.play(data: Data, options: Options?): Handle
 		if cameraTrack and camera then
 			local pose, fov = Cutscene.sample(data, cameraTrack, time)
 			local world = origin * pose
+			if opts.cameraOffset then
+				world *= opts.cameraOffset(time)
+			end
 			camera.CFrame = world
 			camera.Focus = world * CFrame.new(0, 0, -20) -- Roblox keeps things near the Focus detailed
 			if fov then
@@ -130,7 +134,7 @@ function Cutscene.play(data: Data, options: Options?): Handle
 			local event = events[nextEvent]
 			nextEvent += 1
 			if opts.onEvent then
-				task.spawn(opts.onEvent, event.name, event.value)
+				task.spawn(opts.onEvent, event.name, event.value, event.time)
 			end
 		end
 	end
