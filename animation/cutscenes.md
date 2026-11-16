@@ -187,6 +187,34 @@ file to copy). Two shots: low at its feet rising and looking up, then a cut to a
   configured"): big test data still has to be pasted. Paste the module and the data in one call, the test code
   in a second, and keep both in `_G`.
 
+**A second and a third one** (Airplanes: the Fire Gorilla and the Storm Cloud, `prototypes/gorilla-intro/`,
+`prototypes/storm-intro/`; about an hour each once the first existed)
+- **One skeleton, a different story each:** a landmark of its own arena (a clock tower, a lava gorilla mountain,
+  a storm temple), how it arrives (it wakes, it drops in, it sinks down), its own signature move (found in its
+  moves file: a roar, a chest beat, a grumble), then the wide shot with its name in its own colour.
+- **Look at the arena before writing the shots.** Hold a camera view on the client for 9 seconds and grab the
+  screen (a 5-second hold was over before the grab had started). That is how the landmarks were found.
+- **To bring a boss in, move the whole model on the client** (`PivotTo` every frame, from the `cameraOffset`
+  callback since it runs each frame). A limb rig that works from the model's pivot follows by itself. Put it back
+  in `onDone` and check by number that it is 0.00 studs from its place.
+- **Hide it above the picture, not "behind" something.** Work out the top of the first shot's view at the boss's
+  distance. The cloud "inside the storm front" 60 studs up was in the picture from frame 1 and stood in front of
+  the lightning bolt; 100 was right.
+- **A fall must be seen.** From 140 studs with a squared ease-in the gorilla was a blink. Start the fall just
+  above the picture at that moment and ease less (`1 - s^1.5`): about 5 frames in view before it lands.
+- **The first take always shows something** (a close-up too close, a thing in the way): make the sheet of 12
+  frames from the recording before cutting any video.
+- **Blender eases a move between two keys exactly like smoothstep** (`3s² - 2s³`). So the camera table can be
+  built in Luau from the shot numbers (from, to, look-at from, look-at to) instead of pasting 7,000 characters:
+  check three samples against the exported file (ours matched to 4 decimals). It also lets you change one shot in
+  a running playtest; then put the same numbers in the Blender script and export again.
+- **Arm the test before the fight starts:** a thread that waits for the boss to appear, then lines the cutscene
+  up with the boss's own move. One server call then starts the fight and the recording catches it all.
+- In an arena that flashes (far lightning), the scene-change finder reports many false cuts: pick the ones with
+  the cutscene's own spacing.
+- **Say which sounds are the game's own** (a chest thump, a grumble). If the person dislikes one, the fix is in
+  the game, not in the cutscene.
+
 **Before it goes into the game**
 - Praise for a video is not the yes. Jakub answered version 2 with "Tuff tuff"; Claude started wiring it in and
   was stopped: "I didnt want u to do that yet". He still had a worry (fairness) and wanted it better first. Wait
