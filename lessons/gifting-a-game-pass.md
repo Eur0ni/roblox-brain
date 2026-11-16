@@ -3,7 +3,14 @@
 **What happened:** Airplanes, 2026-11-16. Jakub: "we wanna add gifting so I can give like a plane to my friend". The
 Robux planes and Auto Throw are game passes, and Roblox has no way to buy a game pass for somebody else.
 
-**How it is built** (`Airplanes/src/server/Gifting.luau`, `PassService.luau`, `Ui/GiftsMenu.luau`):
+**Ask first who may give.** The same evening Jakub said "i only want the gift to be owner thing": he meant a tool
+for the owners (give a friend a plane for free), not a Robux feature for every player. The Robux version below was
+built, tested with made-up receipts and taken out again. "Gifting" can mean either: ask "for every player, with
+Robux, or only for you?" before building. What Airplanes has now: an owner picks a player in the server and an item
+in a window opened from the DEV menu's ADMIN tab; the server checks the owner; points 3, 4 and 5 below still hold.
+The Robux flow (points 1, 2, 6) was never run with a real purchase.
+
+**How the Robux version was built** (Airplanes, commit `ad349e2`; now `src/server/Gifting.luau` is the owners' tool):
 
 1. **One developer product per giftable pass** (`gift_<pass key>`, the pass's price). A product can be bought again
    and again, a pass can't, so the gift has to be a product.
