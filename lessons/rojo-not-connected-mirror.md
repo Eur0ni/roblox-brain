@@ -19,3 +19,6 @@ Connect, mirror byte-for-byte and check the lengths. Never change only Studio; s
 script) was blocked as an unwanted action, and so was running a downloaded Luau analyser. Don't try other ways round it:
 read the code through, check data with small scripts (Node), open the PR as "not playtested", and list exactly what the
 person must press (Plugins → Rojo → Connect) and test.
+
+**Better since 2026-11-16:** the Connect button can be pressed after all, with a desktop click: see
+`rojo-connect-with-a-desktop-click`. Mirror by hand only if that is not possible.
