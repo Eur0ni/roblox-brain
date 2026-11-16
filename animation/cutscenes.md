@@ -9,7 +9,7 @@ Blender and play it with our own small player.
   before the first throw is time the player isn't playing. **Never open the game with one.**
 - Good places: a boss arriving, a new world opening, a very rare reward. Moments the player earned.
 - **Under 8 to 10 seconds, always skippable**, and nothing the player needs is said only there.
-- Shown once per player per moment, not every time.
+- Shown once per player per moment, not every time (a new world's tour: the first arrival only, a saved flag).
 
 ## The simple kind: a few tweens
 For "look at the boss, then come back", don't open Blender:
@@ -223,6 +223,39 @@ file to copy). Two shots: low at its feet rising and looking up, then a cut to a
 - Three loud sounds on one moment ran the video's mix into the limiter (peak -0.3 dB): turn the whole mix down.
 - **Say which sounds are the game's own** (a chest thump, a grumble). If the person dislikes one, the fix is in
   the game, not in the cutscene.
+
+**A tour of a place, without Blender** (Airplanes' new-world tour, `prototypes/world-intro/`: the lane's stages,
+the eggs, the targets, the Robux plane's stand, 9.9 s; World 2 and World 3 from the same code in about two hours)
+- **When every shot is a straight move and the places are in the game's config, write a shot list, not a Blender
+  file** (`modules/Cutscene/Shots.luau`): from, to, look-at from, look-at to, field of view, an ease. The table is
+  built when it plays, from the world's own numbers, so the next world gets its tour by itself. Blender is for
+  curved paths, props that act, and anything that needs a blockout to be judged.
+- **One shot per thing, each with one word on screen and one small thing happening:** the stage's name as its gate
+  goes by, bricks popping out of each egg, a plane hitting each target as the camera passes it. Time those with
+  `Shots.passes` (the second the camera is level with a spot), not by hand.
+- **Fire the game's own remote from the test's server call** to get the real effect instead of a copy:
+  `Remotes.TargetHit:FireClient(player, player, index, 0, worldId)` made the real planes fly and the real targets
+  react. Schedule it from the moment the server starts the scene, minus how long the game's effect takes to land.
+- **Arm the test on the game's own remote:** the MCP's client code can listen to `Remotes.X.OnClientEvent` too
+  (the remote is an Instance), so the scene starts exactly when the game says "arrived".
+- **The MCP can `require` a module that is only data** (the game's config) and gets its own copy: the test then
+  reads the same numbers the game uses. Modules that hold state still cannot be reached.
+- **The player's camera keeps its old direction through a teleport.** The tour ended with a half turn back into
+  it. Put the player's own camera where you want it (behind them) before the scene starts: set `camera.CFrame`,
+  wait two frames, read it back. The last shot then always ends in the same view.
+- **A thing that circles** (a statue flying round its stand): look at the middle of its circle and back off until
+  the whole circle is in the picture. Looking at where it was when you measured framed empty sky.
+- **A close shot of a row needs the tallest thing plus its label between the bars:** 27 studs from 20-stud targets
+  cut their tops off; 32 studs and a look-at point 3 studs higher fitted.
+- **Skip fires every event still to come, at once.** The first skip test played four sounds together. The
+  module now tells `onEvent` (4th argument `skipped`): play nothing then.
+- **Hide the mouse arrow** (`UserInputService.MouseIconEnabled = false`, and put it back): it is the game's own
+  and showed in the recording.
+- **Soft sounds: measure the video's mix part by part** (`ffmpeg -ss a -to b -af volumedetect`). A chime at the
+  same volume number as the wind was 17 dB under it: some library files are simply quiet.
+- **Several library sounds have almost the same length.** Take the cached file whose length rounds to the
+  `TimeLength` you read (`find_cached_sounds.js` now says which).
+- Ask the map for a few named things, never for every child of a map folder: one such call came back 600 lines.
 
 **Before it goes into the game**
 - Praise for a video is not the yes. Jakub answered version 2 with "Tuff tuff"; Claude started wiring it in and

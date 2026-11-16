@@ -23,7 +23,9 @@ export type Options = {
 	holdCamera: boolean?, -- true: leave the camera on its last frame (you give it back yourself with handle.release)
 	speed: number?, -- 1 = as made
 	loop: boolean?,
-	onEvent: ((name: string, value: string, time: number) -> ())?, -- timeline markers from Blender, and their time
+	-- Timeline markers from Blender, and their time. skipped = true: stop(true) is firing everything still to come at
+	-- once, so set what the event leaves behind (a gate open, a boss in place) but play no sound and no effect.
+	onEvent: ((name: string, value: string, time: number, skipped: boolean) -> ())?,
 	onDone: ((skipped: boolean) -> ())?,
 }
 export type Handle = {
@@ -129,12 +131,12 @@ function Cutscene.play(data: Data, options: Options?): Handle
 		end
 	end
 
-	local function fire(upTo: number)
+	local function fire(upTo: number, skipped: boolean?)
 		while nextEvent <= #events and events[nextEvent].time <= upTo do
 			local event = events[nextEvent]
 			nextEvent += 1
 			if opts.onEvent then
-				task.spawn(opts.onEvent, event.name, event.value, event.time)
+				task.spawn(opts.onEvent, event.name, event.value, event.time, skipped == true)
 			end
 		end
 	end
@@ -184,7 +186,7 @@ function Cutscene.play(data: Data, options: Options?): Handle
 		end
 		if toEnd then
 			show(data.length) -- the world ends as if the cutscene had played
-			fire(math.huge)
+			fire(math.huge, true)
 		end
 		finish(true)
 	end
