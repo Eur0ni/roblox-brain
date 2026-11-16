@@ -265,6 +265,17 @@ the eggs, the targets, the Robux plane's stand, 9.9 s; World 2 and World 3 from 
   cutscene exactly as long as the music**. Turn the game's own music down for it and bring it back after.
 - **Claude cannot hear music: send the same video with two or three tracks** and let the person pick. Choose the
   candidates by name, length and wave picture (full from the start, or a build), and say that is how.
+- **Music fits the place, not the game:** Jakub took the bright piece for the colourful world and asked for "more
+  mysterious" in the foggy one. One piece per world, kept in a table by world; a piece longer than the cutscene
+  fades over about 1.8 s from the moment the bars leave.
+- **Music out of Studio's cache: `tools/cutscene-video/find_cached_music.js`.** APM's newer pieces (ids starting
+  90...) are MP3, not Ogg, with their tags kept: title, album, the library's mood words and a description. Find a
+  piece by its title (two 15-second cuts were 19 ms apart, so length does not tell them apart), and read the mood
+  words: one "mysterious" sting was tagged "Disturbing, Scary" and was left out of a kids' game. Older pieces
+  (ids starting 18...) are Ogg without tags: `find_cached_sounds.js` by length.
+- A Sound can be loaded in Edit mode (`PreloadAsync`, then `TimeLength`), which also downloads it into the cache,
+  but it cannot be played there (`PlaybackLoudness` stays 0). No playtest is needed just to fetch music.
+- A quiet piece (peak -8.5 dB where the others had -2) needs its own volume: measure each file first.
 - The store search answers a mood in words badly (a search for "magical wonder" returned funk, sport rock and
   Christmas jingles) and its results are long: ask for 15 at most and read the names.
 
