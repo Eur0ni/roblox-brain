@@ -143,7 +143,9 @@ def contact_sheet(path, start=None, end=None, count=10, columns=5, size=320, cam
         render.engine = engine
     except TypeError:
         pass  # keeps the scene's own engine
-    render.resolution_x = render.resolution_y = size
+    # The pictures keep the scene's own shape (16:9 for a cutscene), `size` wide.
+    height = max(8, round(size * keep[2] / keep[1]))
+    render.resolution_x, render.resolution_y = size, height
     render.resolution_percentage = 100
     render.image_settings.file_format = "PNG"
     render.use_stamp = True
@@ -157,7 +159,7 @@ def contact_sheet(path, start=None, end=None, count=10, columns=5, size=320, cam
         scene.camera = camera
 
     rows = math.ceil(len(frames) / columns)
-    sheet = numpy.zeros((rows * size, columns * size, 4), dtype=numpy.float32)
+    sheet = numpy.zeros((rows * height, columns * size, 4), dtype=numpy.float32)
     sheet[..., 3] = 1
     folder = tempfile.mkdtemp(prefix="animkit_")
     for index, frame in enumerate(frames):
@@ -165,14 +167,14 @@ def contact_sheet(path, start=None, end=None, count=10, columns=5, size=320, cam
         render.filepath = os.path.join(folder, f"f{frame:05d}.png")
         bpy.ops.render.render(write_still=True)
         image = bpy.data.images.load(render.filepath)
-        pixels = numpy.empty(size * size * 4, dtype=numpy.float32)
+        pixels = numpy.empty(size * height * 4, dtype=numpy.float32)
         image.pixels.foreach_get(pixels)
         bpy.data.images.remove(image)
         row, column = divmod(index, columns)
-        top = (rows - 1 - row) * size  # image rows run bottom to top
-        sheet[top:top + size, column * size:(column + 1) * size] = pixels.reshape(size, size, 4)
+        top = (rows - 1 - row) * height  # image rows run bottom to top
+        sheet[top:top + height, column * size:(column + 1) * size] = pixels.reshape(height, size, 4)
 
-    out = bpy.data.images.new("animkit_sheet", columns * size, rows * size, alpha=True)
+    out = bpy.data.images.new("animkit_sheet", columns * size, rows * height, alpha=True)
     out.pixels.foreach_set(sheet.ravel())
     out.filepath_raw = path
     out.file_format = "PNG"
@@ -183,6 +185,28 @@ def contact_sheet(path, start=None, end=None, count=10, columns=5, size=320, cam
      render.image_settings.file_format, render.use_stamp, scene.camera) = keep[:8]
     scene.frame_set(keep[8])
     return frames
+
+
+# ---------------------------------------------------------------- cameras
+
+def set_vertical_fov(camera, degrees, frame=None):
+    """Give a camera Roblox's kind of field of view: the up-and-down angle (Roblox's FieldOfView, 1 to 120).
+    The camera is set to fit by height, so the angle stays the same on a wide screen and on a tall phone, as it does
+    in Roblox. `frame`: also key it there (for a zoom)."""
+    data = camera.data
+    data.sensor_fit = "VERTICAL"
+    data.lens = data.sensor_height / 2 / math.tan(math.radians(degrees) / 2)
+    if frame is not None:
+        data.keyframe_insert("lens", frame=frame)
+
+
+def look_at(camera, target):
+    """Keep a camera pointed at an object (an Empty you can animate), its top up. The export bakes it."""
+    constraint = camera.constraints.new("TRACK_TO")
+    constraint.target = target
+    constraint.track_axis = "TRACK_NEGATIVE_Z"
+    constraint.up_axis = "UP_Y"
+    return constraint
 
 
 # ---------------------------------------------------------------- FBX for Roblox's Animation Editor

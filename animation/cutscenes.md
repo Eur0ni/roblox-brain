@@ -70,6 +70,45 @@ if the whole cutscene had played.
 - **Phones:** no fast spins, nothing important near the edges, and try it on the smallest phone preview.
 - With StreamingEnabled on, far parts may not be loaded where the camera flies. (Airplanes has it off.)
 
+## What the first real one taught us
+Airplanes, 2026-11-16: a 4-second entrance for the Clockwork Titan (`Airplanes/prototypes/titan-intro/`, a good
+file to copy). Two shots: low at its feet rising and looking up, then a cut to a flight over the players' heads.
+
+**Building it**
+- **Write the scene in the game's own numbers.** The script holds every point in studs from the arena's middle,
+  in Roblox's directions, and one helper turns a Roblox point into Blender's: `R(x, y, z) = (-x, z, y)`. The
+  numbers come from the game's config (where the boss stands, where players stand), so there is nothing to measure.
+- **The boxes only need the right size and place.** A rough picture from Blender is enough to check the framing;
+  the real look comes from the game.
+- **Delete Blender's start-up cube, light and camera**, or a cube sits in the middle of the arena.
+- **`animkit.set_vertical_fov(camera, degrees)`**: gives the camera Roblox's kind of field of view (up and down) and
+  makes it fit by height, so the picture is the same on a wide screen and a phone. Key it for a zoom.
+- **`animkit.look_at(camera, empty)`**: move the camera and a point it looks at, never the rotation by hand. The
+  horizon stays level by itself.
+- **Low and close with a wide angle (80) makes a thing huge;** far with a narrow one (55 to 44) and something small
+  in front (the players) shows how big the place is.
+- **Start the action just before the cut** (the roar at 1.4 s, the cut at 1.6 s): the cut lands on movement.
+- **End looking the way the player's own camera looks**, so giving the camera back isn't a jolt.
+- **Use what the model can already do.** The boss had a roar move in code. The cutscene only needs an event
+  ("Roar") at the right time; nothing new was animated.
+
+**Testing it without touching the game's code**
+- Paste the Cutscene module and the exported table into one MCP call on the **client**, keep them in `_G`, and call
+  `play` from later calls. Nothing is added to `src/`, so a prototype can be tried before anyone says yes.
+- The MCP can't call the game's own modules (it is a separate VM). To have the boss act in the test, line the
+  cutscene up with something the game does by itself (the boss roared every 9 seconds), or use a DEV command.
+- **Check the camera every frame** at the very end of the frame (`BindToRenderStep` at `Last`): how far it is from
+  `Cutscene.sample` at that time. 0.00 studs means nothing else moves the camera after us.
+- After it, check three things by number: `CameraType` is `Custom` again, the field of view is back, and the same
+  count of HUD layers is on. Do it again after a skip.
+
+**Pictures for the person**
+- Hold one moment on screen: set the camera from `Cutscene.sample(data, "Camera", t)` every frame, hide the HUD,
+  and put a small clock in a corner so the picture says which moment it is. Then `screen_capture`.
+- A moment that needs the boss mid-move: one MCP call waits until 0.1 to 0.2 s before the moment, the capture is the
+  very next call. It landed within 0.1 s.
+- Put the pictures in one sheet: `tools/blender-anim/sheet.py`.
+
 ## How much text is a cutscene?
 One track is about 55 characters per sample. Studio keeps about 200,000 characters in one script. At `step=2` (15
 samples a second, blended in between) a camera and four props for 10 seconds is about 41,000 characters. A long scene:

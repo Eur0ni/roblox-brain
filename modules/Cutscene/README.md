@@ -50,4 +50,6 @@ played. `Cutscene.sample(data, "Gate", seconds)` gives one track's pose at any t
 
 ## Tested
 In Studio (Edit mode), 2026-11-16: events on time, a prop back on its start after a full play, a skip to the end, a
-loop at double speed, a hard cut with no sweep, the camera given back. Not yet in a published game or on a phone.
+loop at double speed, a hard cut with no sweep, the camera given back. And in a real playtest (Airplanes' Titan
+entrance, a 4-second camera with one cut): 45 frames a second, the camera exact on every frame, a skip, the camera
+and the HUD back. Not yet in a published game, on a phone or with several players.
