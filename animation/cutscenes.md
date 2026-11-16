@@ -109,6 +109,26 @@ file to copy). Two shots: low at its feet rising and looking up, then a cut to a
   very next call. It landed within 0.1 s.
 - Put the pictures in one sheet: `tools/blender-anim/sheet.py`.
 
+**Making it richer** (version 2, after "a very very simple cutscene but a good start")
+- **Give it a small story:** asleep, it wakes, it roars. Three beats read better than one, and each beat gets its
+  own shot: a slow creep, a close-up of the change, the big action from below, then the wide shot.
+- **Look for states the game already has.** The boss had a "wound down" state (slumped, dim, still) and a
+  wind-up move. Played in the other order they are "asleep" and "waking". Nothing new was animated.
+- **Measure the real model before placing a close shot.** The first try used guessed box sizes and two shots sat
+  inside the boss's chest. In a playtest read the model's bounding box and its attachments (the core, the head,
+  the mouth) from the arena's middle, and build the stand-in boxes from those numbers.
+- **Black bars** (11.5% of the height, top and bottom, sliding in over 0.35 s) say "watch". They also crop the
+  picture: frame every shot for the space between them.
+- **The name card:** the boss's name in the game's font, fading in with a small settle and a line growing under
+  it, 1.5 s after the wide shot starts, on screen for 2 seconds. No stamp or slam.
+- **A shake** on the big moment: the module's `cameraOffset` and a "Shake:1" marker (the module's README has the
+  code). 3 degrees at most, fading over 2 seconds.
+- **Take the name and the bars away before the end** (an "Out" marker 0.45 s before it), or they sit on top of
+  the HUD for a moment when it comes back.
+- **Markers carry a value:** "Shake:0.35", "Sound:roar". One handler per name in the game.
+- Time numbers in the script, not frames: `F(seconds)` gives the frame. Keep every cut on an odd frame when the
+  export uses `step=2`, so a cut is always a sample.
+
 **A video for the person** (Jakub, 2026-11-16: pictures were not enough, "show me like a video")
 - A cutscene is motion: send a video, not only pictures. Record the Studio window while it plays in a playtest:
   1. Studio in front (`tools/desk-click/screen.ps1 front <title>`); a desktop picture shows where the game's
