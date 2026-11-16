@@ -109,6 +109,21 @@ file to copy). Two shots: low at its feet rising and looking up, then a cut to a
   very next call. It landed within 0.1 s.
 - Put the pictures in one sheet: `tools/blender-anim/sheet.py`.
 
+**A video for the person** (Jakub, 2026-11-16: pictures were not enough, "show me like a video")
+- A cutscene is motion: send a video, not only pictures. Record the Studio window while it plays in a playtest:
+  1. Studio in front (`tools/desk-click/screen.ps1 front <title>`); a desktop picture shows where the game's
+     picture is on the screen.
+  2. Start the recorder in the background, for longer than needed:
+     `ffmpeg -f gdigrab -framerate 30 -draw_mouse 0 -offset_x X -offset_y Y -video_size WxH -i desktop -t 24 -c:v libx264 -preset ultrafast -crf 16 raw.mkv`
+  3. Play the cutscene, with a few seconds of the normal view before and after.
+  4. Find the cuts: `ffmpeg -i raw.mkv -vf "select='gt(scene,0.25)',showinfo" -f null -` prints their times (the
+     start of the cutscene, each cut, the return). They also prove the timing: ours were 1.63 s and 4.03 s apart.
+  5. Cut 1.5 s before to 1.8 s after, crop the window's border off, scale to 1280 wide, H.264 MP4. 7 seconds
+     came to 2.9 MB.
+- No sound is recorded this way: say so.
+- Roblox's own round button in the top left corner stays on screen; `SetCoreGuiEnabled(All, false)` doesn't hide it.
+- Sending a big picture to be shown inline did not reach him; an attachment (a JPG, an MP4) did.
+
 ## How much text is a cutscene?
 One track is about 55 characters per sample. Studio keeps about 200,000 characters in one script. At `step=2` (15
 samples a second, blended in between) a camera and four props for 10 seconds is about 41,000 characters. A long scene:
