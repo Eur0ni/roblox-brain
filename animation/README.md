@@ -20,7 +20,7 @@ How we make things move: characters, pets, bosses, props and the camera. Started
 | A player's avatar or an R15 NPC (bones, a Humanoid) | **Animation asset**: animate Roblox's own rig in Blender, FBX, Studio's Animation Editor, publish, play with the Animator | Blends with walking and jumping, has priorities, shows for other players by itself |
 | A skinned creature (one mesh bent by bones) | **Animation asset** too (rig type Custom) | Only an Animator can bend a skinned mesh |
 | A model of separate pieces (our planes, pets, bosses, targets, doors, lids) | **Code-driven**: poses or keys as data, a small player in code ([LimbRig](../modules/LimbRig/), `flap-clips-for-welded-meshes`, or [Cutscene](../modules/Cutscene/) with one track per piece) | No upload, no owner problems, tried side by side with the old motion, runs on each screen for free |
-| The camera | **Code-driven**: [Cutscene](../modules/Cutscene/) from a Blender camera, or a few tweens for a simple move | Roblox has no camera animation asset |
+| The camera | **Code-driven**: [Cutscene](../modules/Cutscene/) from a Blender camera, from a shot list of numbers (`Shots.luau`: a tour of straight moves built from the game's config), or a few tweens for a simple move | Roblox has no camera animation asset |
 | A short one-off (a button pop, a door swing) | `TweenService` in code | Not worth Blender |
 
 An Animation asset needs clicks in Studio (the import window and Publish) and must belong to whoever owns the game.

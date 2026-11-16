@@ -4,8 +4,10 @@
 //
 // 1. In the playtest, load each sound and read `Sound.TimeLength` to 3 decimals (`string.format("%.3f", ...)`).
 // 2. node find_cached_sounds.js <out folder> Bell=18.002 Boom=4.301 Tick=2.549 ...
-// 3. Each match is written as <out folder>/<Name>.ogg (a second match as <Name>_2.ogg, and so on) with its own
-//    exact length printed. Keep the one whose length rounds to your number; if two do, tell them apart by ear or
+// 3. The match closest to your number is written as <out folder>/<Name>.ogg, the others as <Name>_2.ogg and so on,
+//    each with its exact length printed and "ROUNDS TO IT" when its length rounds to your number at 3 decimals.
+//    Roblox's library has families of sounds a few milliseconds apart ("Whoosh 1" to "Whoosh 9"): five files
+//    came back for one 1.256 s whoosh, and only one rounded to it. If two round to it, tell them apart by ear or
 //    by channel count, or use the team's own file (sounds the team uploaded are in the game's repo).
 //
 // How the cache is laid out (Studio, November 2026): %LOCALAPPDATA%\Roblox\rbx-storage\<2 hex>\<hash>, each file an
@@ -28,7 +30,7 @@ const root = path.join(process.env.LOCALAPPDATA, 'Roblox', 'rbx-storage');
 fs.mkdirSync(outDir, { recursive: true });
 const probe = path.join(outDir, '_probe.ogg');
 const head = Buffer.alloc(1024);
-const hits = {};
+const hits = {}; // name -> [{ seconds, body }]
 let files = 0, sounds = 0;
 
 for (const dir of fs.readdirSync(root)) {
@@ -51,10 +53,7 @@ for (const dir of fs.readdirSync(root)) {
         ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', probe], { encoding: 'utf8' }));
       for (const item of want) {
         if (Math.abs(seconds - item.seconds) < TOLERANCE) {
-          const count = (hits[item.name] = (hits[item.name] || 0) + 1);
-          const file = `${item.name}${count > 1 ? '_' + count : ''}.ogg`;
-          fs.writeFileSync(path.join(outDir, file), body);
-          console.log(`${file}  ${seconds.toFixed(6)} s  (wanted ${item.seconds})  ${body.length} bytes`);
+          (hits[item.name] = hits[item.name] || []).push({ seconds, body });
         }
       }
     } catch { /* a locked file, or not a sound ffprobe can read */ } finally {
@@ -64,6 +63,15 @@ for (const dir of fs.readdirSync(root)) {
 }
 try { fs.unlinkSync(probe); } catch { /* nothing to remove */ }
 console.log(`looked at ${files} files, ${sounds} of them sounds`);
+for (const item of want) {
+  const found = (hits[item.name] || []).sort((a, b) => Math.abs(a.seconds - item.seconds) - Math.abs(b.seconds - item.seconds));
+  found.forEach((hit, index) => {
+    const file = `${item.name}${index > 0 ? '_' + (index + 1) : ''}.ogg`;
+    fs.writeFileSync(path.join(outDir, file), hit.body);
+    const rounds = hit.seconds.toFixed(3) === item.seconds.toFixed(3) ? '  ROUNDS TO IT' : '';
+    console.log(`${file}  ${hit.seconds.toFixed(6)} s  (wanted ${item.seconds})  ${hit.body.length} bytes${rounds}`);
+  });
+}
 for (const item of want) {
   if (!hits[item.name]) console.log(`NOT FOUND: ${item.name} (${item.seconds} s). Play it once in Studio first, so it is downloaded.`);
 }
