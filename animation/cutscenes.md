@@ -64,6 +64,10 @@ if the whole cutscene had played.
   (`edge-effects-need-a-full-screen-layer`).
 - **Everyone, or just me?** A boss entrance is for everyone: the server sends one remote with the start time
   (`workspace:GetServerTimeNow()`), each client plays. A reward reveal is for one player: only that client plays.
+- **Nobody at a disadvantage** (Jakub, 2026-11-16: "there is a big difference if someone sees a 6 second cutscene
+  or not"). A cutscene at the start of something players compete or fight in plays BEFORE it officially starts:
+  an "arrival" step where everyone is in place, nobody can act or be hurt and the clock has not started. Then it
+  starts for everyone at the same moment. Skip only gives your own camera back early, never a head start.
 - **Someone joins halfway:** skip it for them, or start it at the right time. Never leave them with a frozen camera.
 - **The player dies or leaves mid-scene:** `onDone` still has to run. Stop the cutscene when the character is removed.
 - **Sounds:** start them from events, not from `task.wait`, so they keep time when a frame is slow.
@@ -140,9 +144,53 @@ file to copy). Two shots: low at its feet rising and looking up, then a cut to a
      start of the cutscene, each cut, the return). They also prove the timing: ours were 1.63 s and 4.03 s apart.
   5. Cut 1.5 s before to 1.8 s after, crop the window's border off, scale to 1280 wide, H.264 MP4. 7 seconds
      came to 2.9 MB.
-- No sound is recorded this way: say so.
+- No sound is recorded this way: say so, or put it on afterwards ("A video with sound" below).
 - Roblox's own round button in the top left corner stays on screen; `SetCoreGuiEnabled(All, false)` doesn't hide it.
 - Sending a big picture to be shown inline did not reach him; an attachment (a JPG, an MP4) did.
+
+**Sound, and a notch better** (version 3, after "we could make it a notch better tho do some sounds, too")
+- **Open on a landmark of the place, then tilt down onto the subject.** The arena had a huge glowing clock tower
+  behind the boss: the shot starts on the clock face with the boss a dark shape under it, and the look-at point
+  travels from the clock to the boss while the camera creeps in. Find the landmark in Edit mode
+  (`GetBoundingBox` of the scenery models, from the place's middle) and add it to the Blender stand-ins.
+- **Sounds are markers too:** "Sound:Bell", "Sound:Tick". The game has one table: name -> sound, pitch, volume.
+  Timing is then set in the Blender script next to the shots, and a re-export keeps picture and sound together.
+- **Silence is a sound.** Ticks that come later and later (0.9, 1.35, 1.95 s) and then nothing for 0.6 s make the
+  wake-up land harder than any loud sound before it.
+- **Layer the big moment:** the model's own sound (a steam whistle) + a low growl (an animal roar at half speed)
+  + a deep boom, with the shake and a burst of the game's own particles on the same marker.
+- **Look at a sound file before timing it** (`ffmpeg -i x.ogg -filter_complex showwavespic -frames:v 1 x.png`).
+  A "wood knock" had half a second of nothing before the knock; a "bell" was 13 tolls in 18 seconds. Start a
+  sound where its hit is (`Sound.TimePosition`) and fade a long tail (tween `Volume`).
+- Use sounds the game already has first (its `Sounds` list), pitched down or up: seven of the eight were. Say
+  which id is new.
+- **Claude cannot hear.** It can check that every sound loaded (`IsLoaded`, `TimeLength`), that each started on
+  time, and how loud the mix is (`ffmpeg -af volumedetect`). Whether it sounds good is the person's call: say so.
+- **Keep the test code as a file in the prototype folder** (`TestHarness.luau`), not only in an MCP call: it was
+  lost once and had to be dug out of the session log.
+
+**A video with sound**
+- Try to record the sound first: `ffmpeg -f dshow -i audio="Stereo Mix (Realtek(R) Audio)"` next to the screen
+  recording. Check it with `volumedetect`: on Jakub's laptop it was silence (-90 dB), because the sound goes to
+  another device. Don't change the person's sound device to fix that.
+- Then put the sound on afterwards, from the same files:
+  1. In the playtest read each sound's `TimeLength` to 3 decimals.
+  2. `node tools/cutscene-video/find_cached_sounds.js <folder> Bell=18.002 Tick=2.549 ...` copies them out of
+     Studio's download cache by that length. Sounds the team uploaded are in the game's repo (`art/sounds`).
+  3. Mix them onto the video at the markers' times: for each one `asetrate=<rate x PlaybackSpeed>,aresample=48000`
+     (Roblox's PlaybackSpeed changes pitch and length together, like this), `volume`, `adelay`, then `amix`
+     with `normalize=0`. A script to copy: `Airplanes/prototypes/titan-intro/mix_preview.js`.
+  4. Add the sounds the game plays by itself in that moment (read its code for their times), and say what is
+     missing (the music was not in the cache as Ogg).
+- Tell the person the sound was added afterwards and is not a recording.
+- Studio's MCP code cannot fetch from the web or from this computer ("Assistant HTTP permissions are not
+  configured"): big test data still has to be pasted. Paste the module and the data in one call, the test code
+  in a second, and keep both in `_G`.
+
+**Before it goes into the game**
+- Praise for a video is not the yes. Jakub answered version 2 with "Tuff tuff"; Claude started wiring it in and
+  was stopped: "I didnt want u to do that yet". He still had a worry (fairness) and wanted it better first. Wait
+  for words that say to put it in the game, and until then keep working on the prototype.
 
 ## How much text is a cutscene?
 One track is about 55 characters per sample. Studio keeps about 200,000 characters in one script. At `step=2` (15
