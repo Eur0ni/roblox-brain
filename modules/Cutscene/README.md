@@ -38,6 +38,7 @@ end)
 | `holdCamera` | Stay on the last frame; give the camera back yourself with `handle:release()` |
 | `cameraOffset = function(time) return CFrame end` | Added to the camera every frame, in the camera's own space. For a shake: small `CFrame.Angles` from `math.noise`, fading out after a "Shake" event (the README's example below) |
 | `speed`, `loop` | 1 = as made; a loop fires its events every round |
+| `offset` | Start this many seconds in: for a scene everyone plays from a moment the server named (`Workspace:GetServerTimeNow()`), pass `now - startedAt`. Events before it fire at once |
 | `onEvent`, `onDone` | Markers; the end (`skipped` is true after `stop`). `onEvent`'s 4th argument is true for the events `stop(true)` fires at once: set what they leave behind (a gate open), but play no sound and no effect. Without that check a skip played four sounds on top of each other |
 
 `handle:stop()` stops where it is. `handle:stop(true)` jumps to the end first. `handle:time()` is the seconds

@@ -22,6 +22,7 @@ export type Options = {
 	cameraOffset: ((time: number) -> CFrame)?, -- added to the camera each frame, in its own space: a shake
 	holdCamera: boolean?, -- true: leave the camera on its last frame (you give it back yourself with handle.release)
 	speed: number?, -- 1 = as made
+	offset: number?, -- start this many seconds in (the server said when it started; a screen that hears it late joins in step)
 	loop: boolean?,
 	-- Timeline markers from Blender, and their time. skipped = true: stop(true) is firing everything still to come at
 	-- once, so set what the event leaves behind (a gate open, a boss in place) but play no sound and no effect.
@@ -106,7 +107,7 @@ function Cutscene.play(data: Data, options: Options?): Handle
 		camera.FieldOfViewMode = Enum.FieldOfViewMode.Vertical
 	end
 
-	local started = os.clock()
+	local started = os.clock() - math.max(opts.offset or 0, 0) / speed
 	local nextEvent = 1
 	local connection: RBXScriptConnection? = nil
 	local bound: string? = nil
@@ -210,7 +211,7 @@ function Cutscene.play(data: Data, options: Options?): Handle
 		fire(time)
 	end
 
-	show(0)
+	show(math.min((os.clock() - started) * speed, data.length))
 	if RunService:IsClient() then
 		-- After Roblox's own camera step, so nothing moves the camera after us this frame.
 		counter += 1

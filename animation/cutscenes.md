@@ -284,6 +284,56 @@ the eggs, the targets, the Robux plane's stand, 9.9 s; World 2 and World 3 from 
   was stopped: "I didnt want u to do that yet". He still had a worry (fairness) and wanted it better first. Wait
   for words that say to put it in the game, and until then keep working on the prototype.
 
+## Putting cutscenes into the game (Airplanes, 2026-11-16: three boss entrances and a new-world tour)
+Jakub's yes came as "Yeah do your answer to the boss cutscene and obviously implement world cutscenes". A good
+file set to copy: `Airplanes/src/client/Cutscenes/` and `Airplanes/docs/CUTSCENES.md`.
+
+**A scene everyone plays together (a boss's entrance)**
+- **Give the fight a phase of its own** ("arriving") between "everyone is in" and "fighting". The server sets it,
+  notes the start (`IntroAt`, server time) and waits the scene's length plus a little. Everything that lets a
+  player act or be hurt already asked "is the phase fighting?", so nothing else had to change. Check that list
+  first (grep the phase's name): throws, attacks, the throw bar, the leave button, the clock.
+- **Run the events on the server's clock, not on the camera's.** The camera is one thing (`Cutscene.play` with
+  `offset = now - IntroAt`, and no events in its data); the events are a small loop of their own that fires what
+  is due by `now - IntroAt`. Then:
+  - **Skip = the camera and the HUD come back, the show goes on.** The boss still drops in or wakes on time while
+    the player finds their spot, and the fight starts for everyone at the same moment. Nothing to fast-forward.
+  - a screen that starts a moment late is in step, and events it missed fire at once, in order.
+- **Hook the game's own moves instead of copying them:** one small function each (`BossRig.holdBeat(at)`: its next
+  roar comes at that moment; `TitanFx.sleep(until)`: its wound-down state without the sign). Both can be called
+  before the model has arrived, because the model replicates a moment after the phase.
+- **Cut short:** the player resets, leaves, or the fight is called off. The event loop checks the phase and "am I
+  still a fighter" every frame and gives everything back. With nobody left in the arriving phase the server calls
+  the fight off without a result.
+
+**The frame round any cutscene (`Stage.luau` in Airplanes)**: one module that takes and gives back, so nothing is
+forgotten however it ends: every ScreenGui that was on (remember which), Roblox's own buttons (`GetCoreGuiEnabled`
+for each type, then put back only those that were on: setting `All` to true switches on things the game had off),
+the controls (`PlayerModule:GetControls():Disable()`), `GuiService.TouchControlsEnabled`, the bars in a full-screen
+layer, the words and Skip in a safe-area layer, B on a controller. **Leave the mouse arrow on**: Skip needs it.
+Only one stage at a time: opening another closes the one before (a boss fight pulling a player out of a tour).
+
+**A scene for one player, shown once (a new world's tour)**
+- The server decides and remembers (a saved table by world, set when it starts), and tells the client with the
+  remote it already sends on arrival. Also skip it for someone who had played there before the feature existed
+  (a best distance there).
+- Fetch its music soon after joining (`ContentProvider:PreloadAsync`), not when it starts, or it begins late.
+- Music in the game: play it in the Music sound group and tell the background music to go quiet (one counter and a
+  refresh function in the sound module); a piece longer than the scene fades from the moment the bars leave.
+
+**Testing it through the Studio MCP**
+- An observer in the MCP's client code that logs, 20 times a second, the phase, the boss's height, whether the
+  bars and the HUD are on and the music's volume: one read of the log shows the whole run.
+- **Press a button with `user_mouse_input`**: a `wait` of 3800 ms, then `mouseButtonClick` with `instance_path`
+  `LocalPlayer.PlayerGui.CutsceneWords.Skip`. `VirtualInputManager` is not allowed there.
+- The server call can test fairness: try the DEV throw during the scene and compare the boss's health.
+- The observer read `CameraType` as Custom all the way through although the picture showed the cutscene's camera:
+  check the camera with a recording or a screenshot, not with that property.
+- One player only: two players, a phone and the published game still need a person.
+
+**Git:** the cutscene branch was built on top of another open pull request's branch (switching branches was not
+allowed while Rojo ran), so merging it merged that one too. Say so in the pull request and to the person.
+
 ## How much text is a cutscene?
 One track is about 55 characters per sample. Studio keeps about 200,000 characters in one script. At `step=2` (15
 samples a second, blended in between) a camera and four props for 10 seconds is about 41,000 characters. A long scene:
