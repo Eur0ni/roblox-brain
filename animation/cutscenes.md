@@ -212,6 +212,15 @@ file to copy). Two shots: low at its feet rising and looking up, then a cut to a
   up with the boss's own move. One server call then starts the fight and the recording catches it all.
 - In an arena that flashes (far lightning), the scene-change finder reports many false cuts: pick the ones with
   the cutscene's own spacing.
+- **An entrance shows off what that boss can do.** The Storm Cloud's first version had one bolt and the cloud
+  sinking down. Jakub: "Storm intro is weak we could use his lightnings more and the black clouds more he is
+  dry". Bringing the boss in is not enough: before writing shots, list what is special about it in the game (its
+  attacks' effects, its weather, its glow) and build the entrance out of those. Version 2: its black storm front
+  rolling in and lighting up from inside, six bolts, it comes down out of the dark, lightning charges it.
+- **Copy the game's own effects into the test with their real numbers** (read the effect module: sizes, colours,
+  timings). The MCP cannot call the game's modules, but a faithful copy shows the person the true look, and in
+  the game the cutscene then calls the real ones. Count what the copy left behind in the world afterwards: 0.
+- Three loud sounds on one moment ran the video's mix into the limiter (peak -0.3 dB): turn the whole mix down.
 - **Say which sounds are the game's own** (a chest thump, a grumble). If the person dislikes one, the fix is in
   the game, not in the cutscene.
 
