@@ -256,6 +256,17 @@ the eggs, the targets, the Robux plane's stand, 9.9 s; World 2 and World 3 from 
 - **Several library sounds have almost the same length.** Take the cached file whose length rounds to the
   `TimeLength` you read (`find_cached_sounds.js` now says which).
 - Ask the map for a few named things, never for every child of a map folder: one such call came back 600 lines.
+- **A tour needs time on each thing.** Version 1 gave each stage 0.4 s and each egg 0.4 s; Jakub: "flight and eggs
+  are too fast". 0.6 s and more per thing in version 2. When a tour shows many things, make it longer (15 s, shown
+  once) before making it faster.
+- **Music for "wow, a new place"** (Jakub asked for it): one piece as long as the cutscene carries it better than
+  a sound per shot, so drop the chimes when music comes in. Roblox's free APM library has 15- and 30-second cuts
+  that end cleanly ("(a 15)", "sting"): search Audio with `audioMinDuration`/`audioMaxDuration`, then **make the
+  cutscene exactly as long as the music**. Turn the game's own music down for it and bring it back after.
+- **Claude cannot hear music: send the same video with two or three tracks** and let the person pick. Choose the
+  candidates by name, length and wave picture (full from the start, or a build), and say that is how.
+- The store search answers a mood in words badly (a search for "magical wonder" returned funk, sport rock and
+  Christmas jingles) and its results are long: ask for 15 at most and read the names.
 
 **Before it goes into the game**
 - Praise for a video is not the yes. Jakub answered version 2 with "Tuff tuff"; Claude started wiring it in and
