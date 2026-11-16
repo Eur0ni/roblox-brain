@@ -17,6 +17,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot
 - [rojo-check-source-before-playtest](rojo-check-source-before-playtest.md): "connected" is not "this change is in Studio": read the script's Source for a marker before a test
 - [heredoc-eats-backslashes](heredoc-eats-backslashes.md): a regex written through a Git Bash heredoc lost its backslashes; write files with the Write tool and look at the number
+- [crash-mid-git-blanks-files](crash-mid-git-blanks-files.md): a crash during checkout or pull leaves the index, the branch ref and working files as zeros; the six repair steps, and push before switching branches
+- [rojo-connect-with-a-desktop-click](rojo-connect-with-a-desktop-click.md): the person is away: open the place, start Rojo, and press Connect and Accept with `tools/desk-click/screen.ps1` (a screen picture and a click)
 
 ## Studio MCP and testing
 - [mcp-play-restart-and-clicks](mcp-play-restart-and-clicks.md): a start right after a stop can stay in Edit; HUD clicks can land on the wrong button, test from code
@@ -44,6 +46,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [test-quality-level-restore](test-quality-level-restore.md): read Studio's QualityLevel before a low-graphics test and put that exact value back
 - [mcp-cant-save-to-file](mcp-cant-save-to-file.md): the MCP can serialize a model but not write it to disk (localhost HTTP is blocked); the person does Save to File
 - [mcp-capture-works-in-playtest](mcp-capture-works-in-playtest.md): `screen_capture` shows the running playtest without the window in front; never screenshot the person's desktop
+- [mcp-mouse-y-and-kept-globals](mcp-mouse-y-and-kept-globals.md): the MCP mouse's y starts under the top bar (capture y - 58); `_G` survives between execute_luau calls; RenderStepped beats BindToRenderStep, so slow the game for a picture instead
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
@@ -63,6 +66,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [surfaceappearance-hides-color](surfaceappearance-hides-color.md): copy Color into SurfaceAppearance.Color; no pictures = only a light sheen
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
 - [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
+- [edge-effects-need-a-full-screen-layer](edge-effects-need-a-full-screen-layer.md): edge glows and flashes need `ScreenInsets = None` or they stop short of the glass on a notched phone; guide bubbles need their own scale by screen; an overlap check for the phone previews
 
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
@@ -121,6 +125,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [buffer-api-needs-public-url](buffer-api-needs-public-url.md): Buffer's API takes a public address (GitHub Pages works), holds 10 waiting posts per channel on the free plan; made-for-kids is the owner's call
 - [roblox-description-filter](roblox-description-filter.md): a refused description: one tiny text that must pass, then one sentence at a time
 - [robux-steps-with-credit](robux-steps-with-credit.md): upgrades bought in order (x2, x4 ... x24): a purchase of any step but the next becomes Robux credit, so nothing is skipped cheaply and nothing is lost
+- [pets-one-band-per-world](pets-one-band-per-world.md): every pet of a later world beats every pet of the world before, or players farm the old cheap eggs; pull tops down and bottoms up, keep prices and chances, check with a script
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
