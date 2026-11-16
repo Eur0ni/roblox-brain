@@ -125,7 +125,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [buffer-api-needs-public-url](buffer-api-needs-public-url.md): Buffer's API takes a public address (GitHub Pages works), holds 10 waiting posts per channel on the free plan; made-for-kids is the owner's call
 - [roblox-description-filter](roblox-description-filter.md): a refused description: one tiny text that must pass, then one sentence at a time
 - [robux-steps-with-credit](robux-steps-with-credit.md): upgrades bought in order (x2, x4 ... x24): a purchase of any step but the next becomes Robux credit, so nothing is skipped cheaply and nothing is lost
-- [pets-one-band-per-world](pets-one-band-per-world.md): every pet of a later world beats every pet of the world before, or players farm the old cheap eggs; pull tops down and bottoms up, keep prices and chances, check with a script
+- [pets-one-band-per-world](pets-one-band-per-world.md): every pet of a dearer egg beats every pet of every cheaper egg, or rich players roll the cheap egg for its rare; test the best cheaper pet against the worst dearer one, not averages
 
 ## Working together
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
