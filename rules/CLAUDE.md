@@ -12,6 +12,7 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   at the start of every new game, and before building a system, check for a module to copy.
 - New game: use the `roblox-new-project` skill. Models: `roblox-model-hunting`. Robux:
   `roblox-monetization`. Map review: `roblox-polish-pass`. Testing: `roblox-playtest`.
+  Animations and cutscenes (Blender to Roblox): `roblox-animation`, with the know-how in `roblox-brain/animation/`.
 
 ## Code
 - Game code is **Luau** only (Roblox's typed Lua). No JavaScript, TypeScript, Python or plain
