@@ -26,8 +26,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [measure-ui-overlaps-in-code](measure-ui-overlaps-in-code.md): layout numbers lie (shadows, depth, pictures sticking up); measure every box's real gap in code
 - [dev-menu-owners-only](dev-menu-owners-only.md): DEV menu by UserId from one shared config, server-checked on every dev remote, never on touch screens
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
-- [require-cache-clone](require-cache-clone.md): `require(module:Clone())`
-- [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front; one capture at a time, they can hang
+- [require-cache-clone](require-cache-clone.md): `require(module:Clone())`; the MCP caches too: parent the renamed clone next to the original
+- [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front; one capture at a time, they can hang; count `RenderStepped` for a second: 0 = Studio isn't drawing, test the logic from code
 - [play-capture-stale-frame](play-capture-stale-frame.md): in Play the capture can ignore the camera and show an old frame; prove it from code
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
@@ -67,6 +67,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
 - [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
 - [edge-effects-need-a-full-screen-layer](edge-effects-need-a-full-screen-layer.md): edge glows and flashes need `ScreenInsets = None` or they stop short of the glass on a notched phone; guide bubbles need their own scale by screen; an overlap check for the phone previews
+- [clocktime-dusk-goes-black](clocktime-dusk-goes-black.md): `ClockTime` just past 18 is a black night; dusk and sunset at about 17.6-17.8
+- [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
@@ -93,6 +95,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
 - [threejs-glb-quirks](threejs-glb-quirks.md): three.js .glb files hide a scale (0.008), move pieces, use marker nodes, and import into `AuxScene`; pick `-Scale` from the height you want
 - [ui-pictures-from-screenshots](ui-pictures-from-screenshots.md): cut screenshot UI art along its frame (`tools/cut-card`), check the corners before uploading: upload ids never change
+- [palette-names-lie](palette-names-lie.md): read a palette's values, not its names ("Rock" was lavender-blue, "Bark" plum); add a new colour instead of one that only sounds right
 
 - [sounds-process-cc0](sounds-process-cc0.md): store sounds are loud and often ripped; measure and process CC0 files with ffmpeg
 - [music-from-apm](music-from-apm.md): music only from `APMOfficial`; our lo-fi and boss picks; crossfade to boss music on the fight attribute
@@ -113,6 +116,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [pay-over-time-stops-on-reset](pay-over-time-stops-on-reset.md): pay that comes bit by bit (a flight) must stop when a rebirth resets the stat it was priced with, or the reset starts with a free head start
 - [streaks-are-the-odds](streaks-are-the-odds.md): "we keep getting the same item" is usually the odds (a 60% item comes 3 times in a row once in 5 tries); roll it 1,000 times with a dev command before changing the roll
 - [most-ever-lives-in-player-data](most-ever-lives-in-player-data.md): a record ("most Power ever") needs its own saved field; working it out from the board's last write drops it on a rebirth
+- [spread-prices-keep-cycles](spread-prices-keep-cycles.md): moving when items are bought changes rebirth cycles (they follow what you own); fix cycles with item prices, stage and Rift times with stage Power; run the cycle report too
 - [pad-buys-itself](pad-buys-itself.md): touch triggers need an arm delay
 - [build-order-nothing-floats](build-order-nothing-floats.md): requirements keep things from floating
 - [snapped-heights-sink-props](snapped-heights-sink-props.md): snapping builders change heights; plan in whole plates, place from one constant, measure the built part
