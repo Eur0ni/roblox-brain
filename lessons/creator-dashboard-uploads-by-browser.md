@@ -23,5 +23,15 @@ sessions. The game window was also in front of Chrome, so every screenshot of th
   compare the colours. That found a duplicate left by the first try.
 - Deleting a thumbnail asks "permanently delete?". That is the owner's click: leave it and tell them.
 
+**Making a game pass (2026-11-17, Airplanes' two slot passes), which went faster:**
+- The **Create a Pass** page (`.../experiences/<universeId>/passes/create`) takes the picture straight into its hidden
+  file box: no picker trick needed there.
+- Putting the picture in **fills the Name field with the file name**, in front of anything already typed
+  ("pet_slot.png+1 Pet Slot"). Upload the picture first, then replace the whole name, and zoom in to check it.
+- **Ctrl+A through the browser tools typed a letter "a"** into the Sales page's price box ("a200": invalid). Clear a box
+  with End and Backspace instead.
+- A new pass starts **Offsale**. Sales page (`.../passes/<id>/sales`): the "Item for sale" switch, the price, Save
+  Changes ("Pass updated successfully"). The ids are in the Passes list's Pass ID column: read them there, zoomed.
+
 **The rule:** when a web page ignores a file, look at what its own button does before the picker opens. And read back
 everything you made on a dashboard before saying it is done.
