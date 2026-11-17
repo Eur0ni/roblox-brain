@@ -143,6 +143,11 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [game-length-play-it-dont-guess](game-length-play-it-dont-guess.md): "how long is the game": play made-up players through the real eggs, boss drops and planes instead of guessing a multiplier (the guess said 7h 51m, the play said 5h 47m; boss items were the surprise); check the copy against the old script
 
 ## Working together
+- [zero-spend-on-dashboards](zero-spend-on-dashboards.md): never spend money or Robux on the Creator Dashboard or in Studio; what's free, what's his
+- [commit-only-your-paths](commit-only-your-paths.md): several sessions in one folder: `git commit -- <paths>`, never `-a` or `add -A`
+- [edit-through-script-files](edit-through-script-files.md): bigger edits on Windows go through a Node script file; CRLF files; no Python
+- [icons-and-thumbnails-taste](icons-and-thumbnails-taste.md): icons speak for themselves; thumbnails illustrated like the "+1" games; let him do avatar likeness
+- [jakubs-laptop](jakubs-laptop.md): it crashes and runs short of memory; Rojo in its own window; Studio fps on the second screen; where files land
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
 - [sounds-belong-to-the-uploader](sounds-belong-to-the-uploader.md): a teammate's uploaded sounds are silent in the owner's game; upload on the owner's account or share them
 - [after-a-crash-read-the-session-log](after-a-crash-read-the-session-log.md): after a crash, the cut-off session's `.jsonl` in `~/.claude/projects/` shows the task and the step it died on; push what survived first, keep checks light

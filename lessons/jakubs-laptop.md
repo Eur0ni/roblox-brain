@@ -1,0 +1,19 @@
+# Jakub's laptop
+
+An HP Pavilion 15 (Ryzen 5 4600H, GTX 1650, 16 GB), Windows 11, Git Bash. What it means for the work:
+
+- **It crashes**: about one unexpected restart a day since September 2026 (sometimes several in an hour), with mixed
+  blue-screen codes, even with only a browser open. RAM, heat and the charger were tested; drivers and the ASUS
+  software were changed in November without a fix. So: commit and push early, and after a crash read the session log
+  (`after-a-crash-read-the-session-log.md`) and check the repo (`crash-mid-git-blanks-files.md`,
+  `git-head-zeroed-by-crash.md`).
+- **Memory runs short.** A Claude Code background `rojo serve` gets stopped for it. When he asks to start Rojo, start it
+  in its own window: `Start-Process rojo.exe -ArgumentList serve -WorkingDirectory <project> -WindowStyle Minimized`.
+  Don't start or restart it unasked. A big place file (2.4 GB in memory) can take the free memory down to 260 MB.
+- **Studio's frame rate:** about 30 fps on the laptop's own panel and 15 in the background, about 55 on the second
+  screen (x = -1920) in front. Before judging frame rate or recording, move Studio there; the game's scripts are about
+  1 ms a frame, so don't blame the code first.
+- **Files:** Studio's Save to File lands in `Documents\MyRobloxGame\assets` (`save-to-file-remembers-folder.md`): copy
+  the file into the repo yourself. His reference pictures live in `Documents\MyRobloxGame\References` too.
+- **When he's at the laptop** he may be playing full screen or on a call: take one desktop picture before clicking
+  anything; if both screens are busy, don't click, ask him for the one click.
