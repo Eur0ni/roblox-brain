@@ -49,6 +49,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-cant-save-to-file](mcp-cant-save-to-file.md): the MCP can serialize a model but not write it to disk (localhost HTTP is blocked); the person does Save to File
 - [mcp-capture-works-in-playtest](mcp-capture-works-in-playtest.md): `screen_capture` shows the running playtest without the window in front; never screenshot the person's desktop
 - [mcp-mouse-y-and-kept-globals](mcp-mouse-y-and-kept-globals.md): the MCP mouse's y starts under the top bar (capture y - 58); `_G` survives between execute_luau calls; RenderStepped beats BindToRenderStep, so slow the game for a picture instead
+- [effect-picture-from-static-parts](effect-picture-from-static-parts.md): the MCP resets the playtest camera after each call; to see an effect's shape, draw one moment of it as parts in Edit mode with its own math, capture, delete
+- [builder-pressed-twice-mixes](builder-pressed-twice-mixes.md): a builder that yields, pressed twice, builds half the world twice; refuse a second press with an `os.time()` mark on the map
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
