@@ -85,6 +85,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [count-triangles-before-placing-many](count-triangles-before-placing-many.md): the budget is triangles x how many times a model stands (257 scenery models, 680,000 triangles, lagged the published game); give decoration an off switch and test the published game
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
 - [voxel-creatures-shape-first](voxel-creatures-shape-first.md): outline first, the face decides the animal, lava in the seams; the person OKs a render before any import
+- [concept-sheets-to-brick-models](concept-sheets-to-brick-models.md): an image tool's concept is for the outline, pose and colours; ask for a game render with our own render as the example; fix head sizes and turns with a stamped piece; warm the colours; single-brick lines eat the triangles
 - [moving-pieces-need-undersides](moving-pieces-need-undersides.md): no `FLOOR_Z` on a model whose bottom moves; test mid-move from a low camera
 - [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses, a lone knot loop as a noose, a red double-bar gate as a shrine gate, a ball on a pole as a cross, clock hands at ten to two as a face
 - [flicker-coplanar-tops](flicker-coplanar-tops.md): flat effects 0.02 over the floor, and overlapping ring pieces with tops at one height, flicker as the camera moves
