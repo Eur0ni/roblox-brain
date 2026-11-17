@@ -21,6 +21,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [rojo-connect-with-a-desktop-click](rojo-connect-with-a-desktop-click.md): the person is away: open the place, start Rojo, and press Connect and Accept with `tools/desk-click/screen.ps1` (a screen picture and a click)
 
 ## Studio MCP and testing
+- [mcp-capture-one-at-a-time](mcp-capture-one-at-a-time.md): parallel `screen_capture` calls hang; take Studio pictures one call after another
 - [mcp-play-restart-and-clicks](mcp-play-restart-and-clicks.md): a start right after a stop can stay in Edit; HUD clicks can land on the wrong button, test from code
 - [phone-layout-and-preview](phone-layout-and-preview.md): give phones their own HUD layout (stats in the top bar's row, side grids up top, bottom corners and middle free; [DeviceLayout](../modules/DeviceLayout/)) and check it with a DEV phone preview
 - [measure-ui-overlaps-in-code](measure-ui-overlaps-in-code.md): layout numbers lie (shadows, depth, pictures sticking up); measure every box's real gap in code
@@ -73,12 +74,13 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [judge-props-as-a-stage-scene](judge-props-as-a-stage-scene.md): match the best level's density (5-7 kinds a stage plus fill), show props as a whole stage scene with the world's own trees and lamps, pastels on a same-colour ground, landmarks once
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
 - [moving-groups-one-mesh-per-colour](moving-groups-one-mesh-per-colour.md): an exported moving piece is one mesh per colour; move the group by its name, not per part
 - [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
 - [held-models-grip-by-the-tail](held-models-grip-by-the-tail.md): a thick or flapping model can't sit in the fist (the hand ends up inside it): hold it by the tail, in front; look at it, don't trust weld numbers
-- [tiny-brick-shapes-read-as-crosses](tiny-brick-shapes-read-as-crosses.md): small brick diamonds, octagons and a pole on a wider layer read as crosses; use blocks and chips
+- [tiny-brick-shapes-read-as-crosses](tiny-brick-shapes-read-as-crosses.md): small brick diamonds, octagons and a pole on a wider layer read as crosses; use blocks and chips (small brick balls too: loosen the ball test for small radii)
 - [barrier-on-the-cliffs-tested-with-rays](barrier-on-the-cliffs-tested-with-rays.md): a map barrier is an invisible wall on top of the edge cliffs, cut into lengths (a part can't pass 2,048 studs) and proven with two ray tests
 - [count-triangles-before-placing-many](count-triangles-before-placing-many.md): the budget is triangles x how many times a model stands (257 scenery models, 680,000 triangles, lagged the published game); give decoration an off switch and test the published game
 - [one-piece-meshes-cant-animate](one-piece-meshes-cant-animate.md): moving parts need separate pieces
