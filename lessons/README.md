@@ -26,6 +26,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [measure-ui-overlaps-in-code](measure-ui-overlaps-in-code.md): layout numbers lie (shadows, depth, pictures sticking up); measure every box's real gap in code
 - [dev-menu-owners-only](dev-menu-owners-only.md): DEV menu by UserId from one shared config, server-checked on every dev remote, never on touch screens
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
+- [contact-sheet-of-an-avatar-pose](contact-sheet-of-an-avatar-pose.md): see a code-driven avatar move: plain avatar, one anchored clone per frame, a Fixed camera set every frame, plus measured hand and feet
 - [require-cache-clone](require-cache-clone.md): `require(module:Clone())`; the MCP caches too: parent the renamed clone next to the original
 - [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front; one capture at a time, they can hang; count `RenderStepped` for a second: 0 = Studio isn't drawing, test the logic from code
 - [play-capture-stale-frame](play-capture-stale-frame.md): in Play the capture can ignore the camera and show an old frame; prove it from code
@@ -59,7 +60,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [new-emoji-render-blank](new-emoji-render-blank.md): Unicode 12 emoji or older; arrow symbols (➤ ⬇) too: build arrows from Frames
 - [default-animations](default-animations.md): NPCs rely on Roblox's default animation ids
 - [part-count](part-count.md): streaming, non-colliding decor, merged parts
-- [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment
+- [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment; every R15 joint's axes; a joint no track drives keeps YOUR last Transform (blend from identity then)
+- [held-item-aim-during-a-pose](held-item-aim-during-a-pose.md): a held item points where the forearm points; aim the hold weld's C0 in world space while the move plays
 - [scrolling-canvas-in-pixels](scrolling-canvas-in-pixels.md): `CanvasPosition` is in real pixels; measure a real cell
 - [primarypart-pivot-beats-worldpivot](primarypart-pivot-beats-worldpivot.md): building a model in code: set `PivotOffset` on the PrimaryPart, not WorldPivot
 - [lighting-style-studio-only](lighting-style-studio-only.md): LightingStyle and Technology only from Studio (builder + save); warn in every pcall
