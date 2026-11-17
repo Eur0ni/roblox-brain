@@ -51,6 +51,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-mouse-y-and-kept-globals](mcp-mouse-y-and-kept-globals.md): the MCP mouse's y starts under the top bar (capture y - 58); `_G` survives between execute_luau calls; RenderStepped beats BindToRenderStep, so slow the game for a picture instead
 - [effect-picture-from-static-parts](effect-picture-from-static-parts.md): the MCP resets the playtest camera after each call; to see an effect's shape, draw one moment of it as parts in Edit mode with its own math, capture, delete
 - [builder-pressed-twice-mixes](builder-pressed-twice-mixes.md): a builder that yields, pressed twice, builds half the world twice; refuse a second press with an `os.time()` mark on the map
+- [effects-for-a-chase-camera](effects-for-a-chase-camera.md): round a fast plane, put events ahead (level or beside is out of view), make trails wider than the plane and reaching back to the camera, pools by distance not time, deep gold for Neon; check with flight-camera pictures, not part counts
 
 ## Luau and engine traps
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
