@@ -65,6 +65,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   touch screens.
 
 ## Git
+- Several sessions can work in one folder at once: commit only your own files,
+  `git commit -m "..." -- <paths>`, never `git add -A` or `git commit -a` (`lessons/commit-only-your-paths.md`).
 - `git pull` on `main` first. Work on a branch (`gameplay/x`, `ui/x`), never on `main`.
 - Small commits with clear messages. Merge only through a pull request (`gh pr create`), and
   merge only when the person says so.
@@ -72,7 +74,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   `.claude/settings.local.json`.
 
 ## Saving usage
-- Screenshots only when really needed (at most one per room per task).
+- Screenshots only when really needed (at most one per room per task), for your own checks: tell me in words what you
+  saw, don't send test shots. Review pictures I ask for (icons, UI) come at the end, several on one sheet.
 - Read only the files the task needs. Keep files small; split big scripts.
 - Before ending a session, write unfinished work into `docs/DESIGN.md` (its roadmap part).
 
@@ -80,6 +83,33 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
 - Explain things simply: short sentences, everyday words, and a one-line explanation for any
   technical word. When I must do something, say exactly what to click or type.
 - I like big batches: decide small details yourself, keep going, and report once at the end.
+
+## How I want the work done (Jakub)
+- **Never spend money or Robux** on the Creator Dashboard or in Studio: no ads, UGC, buying, billing, paid features.
+  Creating passes and products and setting prices is free. Payouts, DevEx and payment details are mine to touch. A
+  price, a Robux charge or a checkout on a page: stop and tell me (`lessons/zero-spend-on-dashboards.md`).
+- **Prototype first** for big visual work: a file in `prototypes/<feature>/` with a short README, then stop for my
+  answer. **Praise is not the yes** ("tuff", "nice"): only "put it in" / "add it" moves it into `src/`. Small fixes:
+  just do them and say what changed.
+- **Check the feel, not only that it runs**: watch it as a player before calling it done (`lessons/playtest-the-feel.md`).
+- **Show it in the game**: a change must be visible in the Studio I'm running (the branch Rojo serves), not only in a
+  DEV preview or on an unmerged branch.
+- **Change only what I named**: "the 2nd plane" is that one plane (count left to right), not every similar one.
+- **Test yourself** with the MCP and hand back only what truly needs me. Never stop a playtest I'm in. When I'm away
+  and say carry on, open Studio and Rojo yourself (`lessons/rojo-connect-with-a-desktop-click.md`).
+- **When I say I want to publish**: finish only that, commit, say it's ready, and leave Studio and `src/` alone until
+  I say it's published.
+- **No helper agents** (Agent/fork) for game work: one did a Blender prototype for about 900k tokens. Do it yourself,
+  one pass, then show me.
+- **Sounds**: no ticks or tension made of knocks or thuds; fewer sounds and real quiet. When I say a sound is wrong,
+  use the second of the video I name to find it.
+- **UI**: every menu its own opening animation, agreed in words first; no "!" badges that stay. Icons and thumbnails:
+  `lessons/icons-and-thumbnails-taste.md`.
+- **My laptop** crashes often and runs short of memory: push early, start Rojo in its own window only when I ask, and
+  check where Studio saved a file (`lessons/jakubs-laptop.md`).
+- **Edits on Windows**: bigger edits go through a small Node script file (Write it, then `node <file>`), never inline
+  quotes or heredocs; many files are CRLF; there is no Python (`lessons/edit-through-script-files.md`).
+- **Our team, ZAZR**: its logo, name and bio never show one game; videos go to TikTok, Shorts and Reels together.
 
 ## Make the brain grow
 - At the end of every big task or project, add what we learned to `roblox-brain` yourself: new
