@@ -10,6 +10,7 @@ Airplanes paper planes (`Airplanes/art/planes/scribble.py` is a single model,
 | `brickkit.py` | `build(cells, parent, collection, glow, tag="")`: `cells` is `{(x, y, z): "RRGGBB"}` (1 unit wide, z in plates). One mesh per colour named `C_<hex>` / `C_<hex>_glow` (plus `__<tag>` when given), studs only on open tops, a thin seam between bricks |
 | `stage.py` | Preview look (dark purple stage, soft key + fill light, 3/4 ortho camera), `trail_preview`, `face_roblox_front` (turns the model 180°), `export_glb` (only the model, no camera/lights) |
 | `planekit.py` | For batches: drawing helpers (`put` mirrors a cell to the other wing, `column` fills the steps of a steep V wing, `keel`, `hashed` fixed scatter), `preview(module, png)` renders one model alone, `export_pack(modules, glb)` puts a whole batch into one `.glb` |
+| `studkit.py` | Shapes in studs for big props and creatures (Airplanes World 4): a `Grid` with `ellipsoid`, `tube`/`path`, `cone`, `cylinder`, `box`, `line`, `fill`/`carve`/`paint`, toy `eye`s, and `stamp` (a piece built on its own, turned and scaled into the model); scenery: `base_plate`, `rock`, `fern`, `palm_crown`. See `lessons/concept-sheets-to-brick-models.md` |
 
 ## Use (one model)
 1. Copy the files into the game's `art/blender/`, write `art/<kind>/<id>.py` with `cells()` and
