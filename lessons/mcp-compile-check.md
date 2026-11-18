@@ -13,4 +13,13 @@ each `Source`, which also proves Rojo synced it. Never call `fn`: this is a synt
 (see `mcp-capability-blocks-tools`). It does not find type or runtime mistakes: the playtest still does that.
 The Edit side isn't there while a playtest runs, so do it before Play, or wait for the owner to stop.
 
+**When Rojo isn't running** (Airplanes, 2026-11-18: the owner starts Rojo himself, and a global Luau install was
+blocked), Studio still has the old `Source`. Serve the files read-only to Studio instead: a 10-line Node script in the
+scratchpad that answers `GET /src/...` and `/tools/...` from the repo, bound to `127.0.0.1`, exiting by itself after
+15 minutes, run in the background. In Edit mode, `HttpService:GetAsync("http://127.0.0.1:<port>/src/server/X.luau")`
+then `loadstring(text, path)` checks each file. The one exception to "never call `fn`": a module of pure maths that
+touches no Instance and changes nothing (a boss's poses) may run with a stub `script`/`require` (`setfenv`), called
+over its whole timeline to look for nil maths and NaN. It reaches nothing the sandbox guards, so it's a test, not a
+way round it.
+
 **Rule:** after editing Luau, compile-check the changed scripts in Edit mode before any playtest, yours or the owner's.
