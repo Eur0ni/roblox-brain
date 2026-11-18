@@ -19,6 +19,7 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 | Animations and cutscenes, Blender to Roblox: which route, how to make motion look good, the Blender 5 script API, FBX export, import and playing, when it won't play | [animation/README.md](animation/README.md) |
 | Animating in Blender from a script: loop check, a contact sheet to look at, Roblox's FBX settings, cameras and props as a Luau table | [tools/blender-anim](tools/blender-anim/) |
 | Starter files for a new game | [templates/](templates/) (project, game CLAUDE.md, DESIGN.md) |
+| A Gemini prompt for a cinematic "GFX action" thumbnail, with fills and how to test thumbnails | [templates/thumbnail-gfx-prompt.md](templates/thumbnail-gfx-prompt.md) |
 | Slimming our own .glb models | [tools/slim-glb](tools/slim-glb/) |
 | Brick .glb models into Studio with their colours (keeps the studs, PowerShell) | [tools/prep-glb](tools/prep-glb/) |
 | Toy-brick models from a Blender script | [tools/blender-brickkit](tools/blender-brickkit/) |

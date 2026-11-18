@@ -47,7 +47,9 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
 - Icon: 512x512, must still read at 150x150. No A/B testing for icons.
 - **Do this:** 4-5 clearly different thumbnails at launch (the core action, a boss, a world, pets), personalization on.
 - **The look:** cartoon, like the popular simulator thumbnails, not in-game renders; see
-  [thumbnails-cartoon-not-renders](../lessons/thumbnails-cartoon-not-renders.md).
+  [thumbnails-cartoon-not-renders](../lessons/thumbnails-cartoon-not-renders.md). A cinematic "GFX action" type to test
+  against them, with the testing routine (2-5 active, about 7 days between changes, keep the winner, mix types):
+  [templates/thumbnail-gfx-prompt.md](../templates/thumbnail-gfx-prompt.md).
 
 ## 4. The game's page
 - Name: keep it stable (renaming loses search), no repeated words, at most 1-2 emoji.

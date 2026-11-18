@@ -24,5 +24,7 @@ a change to "the 2nd plane" spread to every panel, and hand-built Roblox avatars
 - No made-up numbers or claims (a 2,700-stud lane is not "1,000,000"); no odds or paid-egg promises on pet pictures.
 - Avatars: build the scene and the pose with a stand-in, and let the person redo the character with an image AI
   (Jakub used Gemini). Our own copies of the classic bacon-hair avatar never looked like it.
+- A second type to test against these: the cinematic "GFX action" thumbnail, made from one Gemini prompt with
+  reference pictures: [templates/thumbnail-gfx-prompt.md](../templates/thumbnail-gfx-prompt.md).
 - The scripts to copy: `Airplanes/prototypes/marketing/` (`thumbs_cartoon.py` and `thumb_*.py`, `textkit.py` for
   the words, `outline.js`, `plusone.js`, `panels.js`; README there has every remake command).
