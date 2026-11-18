@@ -94,6 +94,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [blender-action-needs-its-slot](blender-action-needs-its-slot.md): Blender 5 animation scripts: an action given without its slot moves nothing (no error), and `action.fcurves` is gone; use `tools/blender-anim` (`assign`, `fcurves`). All animation and cutscene know-how: [animation/](../animation/)
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
+- [import-3d-remembers-the-file](import-3d-remembers-the-file.md): re-importing a rebuilt .glb from the same path brought back the old shapes; new name per rebuild, check one size in Studio, one importable file per thing, count `Scene` copies
+- [brick-grids-for-turned-copies](brick-grids-for-turned-copies.md): a kit that exports half a model needs a grid symmetric about the turn; small bricks on the big grid's faces; separately built meshes must not share a spot (priority + a cube check)
+- [two-dots-read-as-a-face](two-dots-read-as-a-face.md): two equal marks side by side on a round decoration look like eyes; vary size and height, look from the player's camera
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
 - [threejs-glb-quirks](threejs-glb-quirks.md): three.js .glb files hide a scale (0.008), move pieces, use marker nodes, and import into `AuxScene`; pick `-Scale` from the height you want
 - [ui-pictures-from-screenshots](ui-pictures-from-screenshots.md): cut screenshot UI art along its frame (`tools/cut-card`), check the corners before uploading: upload ids never change
