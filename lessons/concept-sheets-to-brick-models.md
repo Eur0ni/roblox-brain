@@ -26,6 +26,7 @@ enough to build from: what matters is the outline, the pose and the colours.
 - **Triangles go on single-brick lines**: ferns, leaflets and crowds cost the most; big plain shapes merge into cheap
   faces. When the faces alone use the budget, there is nothing left for studs: cut the fiddly bits first.
 
-**Rule:** a concept sheet is for the outline, the pose and the colours, never the brick style. Render our model from
+**Rule:** a concept sheet is for the outline, the pose and the colours, never the brick style (when the owner asks
+for the picture itself, copy it measured: `copy-the-reference-picture-measured.md`). Render our model from
 the concept's own views beside it, compare head size, limb thickness and what the side view shows, and fix with a
 turned or scaled piece before the details. The owner still OKs the pictures before any import.
