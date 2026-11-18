@@ -69,6 +69,35 @@ Describe the plane from its own render (`art/planes/<id>.png`): its colours, sha
 4. Redo the avatar by asking the AI again rather than painting it ourselves (our own copies of the bacon hair never
    looked right).
 
+## 3b. What came out (Airplanes, 2026-11-18)
+
+The first two Zrzy69 made with this prompt and Gemini (full size in Airplanes `References/Thumbnail_Kong.jpg` and
+`Thumbnail_W3.jpg`; copies here at 1280 px).
+
+**Fill A, the Fire Gorilla:** [airplanes-fire-gorilla.jpg](thumbnail-gfx-examples/airplanes-fire-gorilla.jpg)
+
+![Fire Gorilla GFX thumbnail](thumbnail-gfx-examples/airplanes-fire-gorilla.jpg)
+
+- Works: a huge, angry boss filling the right half, dark rock with lava cracks like the game's Fire Gorilla; the
+  bacon hair from behind mid-throw; one strong colour (orange); it reads at phone size.
+- Fix next time: Gemini still drew a **big swirling golden trail** from the hand to the plane, which the NEW line
+  forbids; say it twice, or ask for "no trail at all, only three thin straight speed lines". The plane is the
+  starter plane, white and fairly small against the bright sky.
+
+**Fill B, the dragon skull gate:** [airplanes-skull-gate.jpg](thumbnail-gfx-examples/airplanes-skull-gate.jpg)
+
+![Skull gate GFX thumbnail](thumbnail-gfx-examples/airplanes-skull-gate.jpg)
+
+- Works: the game's own skull gate (horns, glowing violet eyes, violet round the mouth, built into the lane), the
+  teal fog, lanterns along a brick lane, a full moon (Moonlit Marsh); the bacon hair big in the front; only a thin
+  speed line behind the plane, as asked.
+- Fix next time: the **nested neon square tunnel** inside the mouth is made up (in the game the mouth opens onto the
+  dinosaur's rib cage); a player won't find it, so ask for "the open jaws showing the rib cage inside" or retouch it.
+
+**Both:** the same white starter plane twice. Use a different, more striking plane in each (its render attached), so
+the set shows the planes too (the lesson's rule). Both keep the bottom fairly busy: check the player count doesn't
+cover the avatar's feet.
+
 ## 4. Testing thumbnails
 
 - Keep **2-5 thumbnails** active with thumbnail personalization on.
