@@ -34,7 +34,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
-- [mcp-compile-check](mcp-compile-check.md): in Edit mode, `loadstring(script.Source)` compiles a changed script without running it; do it before every playtest
+- [mcp-compile-check](mcp-compile-check.md): in Edit mode, `loadstring(script.Source)` compiles a changed script without running it; do it before every playtest (without Rojo: serve the files read-only on 127.0.0.1)
 - [watching-effects-in-a-playtest](watching-effects-in-a-playtest.md): hold the camera with BindToRenderStep, fly a slow copy in a circle; see-through Neon reads as dull bricks, one see-through ball as a bubble
 - [import-leftovers-float-in-the-map](import-leftovers-float-in-the-map.md): after Save to File, delete the imported pack Folder from the Workspace or it floats in the game
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
@@ -105,6 +105,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [import-3d-remembers-the-file](import-3d-remembers-the-file.md): re-importing a rebuilt .glb from the same path brought back the old shapes; new name per rebuild, check one size in Studio, one importable file per thing, count `Scene` copies
+- [floor-cut-along-a-diagonal](floor-cut-along-a-diagonal.md): line the tile grid up with the diagonal and cut its tiles into two wedges each; one shared function decides the sides for server, client and map
 - [brick-grids-for-turned-copies](brick-grids-for-turned-copies.md): a kit that exports half a model needs a grid symmetric about the turn; small bricks on the big grid's faces; separately built meshes must not share a spot (priority + a cube check)
 - [two-dots-read-as-a-face](two-dots-read-as-a-face.md): two equal marks side by side on a round decoration look like eyes; vary size and height, look from the player's camera
 - [glowing-rings-from-beams](glowing-rings-from-beams.md): smooth rings from two curved Beams
