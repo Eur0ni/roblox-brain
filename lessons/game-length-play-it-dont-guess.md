@@ -29,4 +29,9 @@ length. Label a test run as a test run, or don't show it.
 to 55 s. A new player buys planes first; eggs only get a share once an egg is within reach (or the tutorial sends them
 there).
 
+**When a rule changes who gets what, change the sim too** (2026-11-19): when each world got its own boss, the sim still
+gave every player every boss in turn, so World 1 players "won" World 3's best item. Fixed, it showed that the new rule
+had made World 1 about 34 minutes slower (1h 36m to 2h 10m), which nobody had noticed. After any change to where rewards
+come from (bosses, eggs, events), re-run the sim the same day.
+
 Script: `Airplanes/scripts/game-length.js`. Related: `pacing-counts-pets`, `pets-one-band-per-world`.
