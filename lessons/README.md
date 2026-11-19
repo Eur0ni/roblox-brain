@@ -151,6 +151,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [pets-one-band-per-world](pets-one-band-per-world.md): every pet of a dearer egg beats every pet of every cheaper egg, or rich players roll the cheap egg for its rare; test the best cheaper pet against the worst dearer one, not averages
 - [gifting-a-game-pass](gifting-a-game-pass.md): a gift is a developer product per pass; the receipt saves a spare gift with the buyer first, then hands it over; a given pass needs its own record or the Roblox ownership check switches it off
 - [game-length-play-it-dont-guess](game-length-play-it-dont-guess.md): "how long is the game": play made-up players through the real eggs, boss drops and planes instead of guessing a multiplier (the guess said 7h 51m, the play said 5h 47m; boss items were the surprise); check the copy against the old script; change the sim when a rule changes who gets which reward
+- [stud-budget-and-big-meshes](stud-budget-and-big-meshes.md): a brick model with `studs: 0` (the budget counts the bricks' triangles too; odd-coloured bricks break faces up) and a mesh over Roblox's 20,000 triangles (draw far models in 2-stud bricks); check `studs` and `biggest` after every export
 - [timed-moments-need-a-burst](timed-moments-need-a-burst.md): a 3-second cutscene shot is over before `screen_capture` returns: a background burst of desktop pictures named by Unix ms, and a client script that says when the moment began and ended
 
 ## Working together

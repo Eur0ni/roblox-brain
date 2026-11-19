@@ -28,3 +28,10 @@ no stem fixed it.
 symbol. Four make a cross, five made a five-pointed star outline (a pentagram) in the first render, six would be a
 six-pointed star. **Three** straight sails read as a propeller or a wind turbine. Never three bent or curling arms (a
 triskelion, which hate groups use too). The same goes for wheels, fans, flowers seen from the front and rotor blades.
+
+**More shapes that turned into symbols** (Airplanes, 2026-11-19, 45 lane props in one go; each caught in a picture):
+a lamp hanging from an arm off a wooden post reads as a gallows (put the lamp on top of the post); a round light
+between curved arms on a pole reads as a cross from the side (a boxed lantern instead); a small window drawn as glass
+in the middle of each side came out as a plus sign (a plain rectangle); a five-armed starfish lying flat is a star to
+a camera that looks down on the lane (seashells instead); big cap spots that run together left a cross-shaped gap on
+top (small round spots, spread evenly). Look at every new model from the front and from above before it ships.
