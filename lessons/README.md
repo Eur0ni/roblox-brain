@@ -24,6 +24,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-capture-one-at-a-time](mcp-capture-one-at-a-time.md): parallel `screen_capture` calls hang; take Studio pictures one call after another
 - [mcp-play-restart-and-clicks](mcp-play-restart-and-clicks.md): a start right after a stop can stay in Edit; HUD clicks can land on the wrong button, test from code
 - [phone-layout-and-preview](phone-layout-and-preview.md): give phones their own HUD layout (stats in the top bar's row, side grids up top, bottom corners and middle free; [DeviceLayout](../modules/DeviceLayout/)) and check it with a DEV phone preview
+- [overlap-check-misses-canquery-off](overlap-check-misses-canquery-off.md): `GetPartBoundsInBox` and raycasts skip parts with CanQuery off (decorations); walk the parts and compare boxes, in Edit mode and in a playtest
 - [measure-ui-overlaps-in-code](measure-ui-overlaps-in-code.md): layout numbers lie (shadows, depth, pictures sticking up); measure every box's real gap in code
 - [dev-menu-owners-only](dev-menu-owners-only.md): DEV menu by UserId from one shared config, server-checked on every dev remote, never on touch screens
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
