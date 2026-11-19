@@ -10,7 +10,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [rojo-new-files-need-restart](rojo-new-files-need-restart.md): new folders in the project file need a restart
 - [props-rbxm-empty-copy](props-rbxm-empty-copy.md): saving Props from Studio can save an empty copy
 - [binary-files-dont-merge](binary-files-dont-merge.md): one person per `.rbxm` at a time
-- [git-head-zeroed-by-crash](git-head-zeroed-by-crash.md): "not a git repository" after a crash: zeroed `HEAD`/refs, rewrite them from `logs/HEAD`
+- [git-head-zeroed-by-crash](git-head-zeroed-by-crash.md): "not a git repository" (or "bad config line 1") after a crash: zeroed `HEAD`/refs/config, rewrite them from `logs/HEAD` and `FETCH_HEAD`
 - [loose-pack-may-be-unsaved](loose-pack-may-be-unsaved.md): a pack folder in Workspace may be the only copy of an import; compare with `Assets` before deleting
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
@@ -92,7 +92,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [copy-the-reference-picture-measured](copy-the-reference-picture-measured.md): a picture from the owner is a measured plan: grid-crop it, one scale, the picture's proportions over the game's usual sizes (say the difference), a written detail list, render beside it in the same views; do it the first time
 - [concept-sheets-to-brick-models](concept-sheets-to-brick-models.md): an image tool's concept is for the outline, pose and colours; ask for a game render with our own render as the example; fix head sizes and turns with a stamped piece; warm the colours; single-brick lines eat the triangles
 - [moving-pieces-need-undersides](moving-pieces-need-undersides.md): no `FLOOR_Z` on a model whose bottom moves; test mid-move from a low camera
-- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses, a lone knot loop as a noose, a red double-bar gate as a shrine gate, a ball on a pole as a cross, clock hands at ten to two as a face
+- [moderation-safe-art](moderation-safe-art.md): no gore, pentagrams, nooses; brick arrows can read as crosses, a lone knot loop as a noose, a red double-bar gate as a shrine gate, a ball on a pole as a cross, clock hands at ten to two as a face, four or five spokes (sails, blades) as a cross or a star: use three
 - [flicker-coplanar-tops](flicker-coplanar-tops.md): flat effects 0.02 over the floor, and overlapping ring pieces with tops at one height, flicker as the camera moves
 - [playtest-the-feel](playtest-the-feel.md): check the timing against running speed and that a feature reads as what it is, not only that it runs
 - [hidden-pieces-for-hit-effects](hidden-pieces-for-hit-effects.md): cracks and rings as hidden pieces of the model, saved hidden; fit the reaction to how often hits come
@@ -150,7 +150,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [robux-steps-with-credit](robux-steps-with-credit.md): upgrades bought in order (x2, x4 ... x24): a purchase of any step but the next becomes Robux credit, so nothing is skipped cheaply and nothing is lost
 - [pets-one-band-per-world](pets-one-band-per-world.md): every pet of a dearer egg beats every pet of every cheaper egg, or rich players roll the cheap egg for its rare; test the best cheaper pet against the worst dearer one, not averages
 - [gifting-a-game-pass](gifting-a-game-pass.md): a gift is a developer product per pass; the receipt saves a spare gift with the buyer first, then hands it over; a given pass needs its own record or the Roblox ownership check switches it off
-- [game-length-play-it-dont-guess](game-length-play-it-dont-guess.md): "how long is the game": play made-up players through the real eggs, boss drops and planes instead of guessing a multiplier (the guess said 7h 51m, the play said 5h 47m; boss items were the surprise); check the copy against the old script
+- [game-length-play-it-dont-guess](game-length-play-it-dont-guess.md): "how long is the game": play made-up players through the real eggs, boss drops and planes instead of guessing a multiplier (the guess said 7h 51m, the play said 5h 47m; boss items were the surprise); check the copy against the old script; change the sim when a rule changes who gets which reward
+- [timed-moments-need-a-burst](timed-moments-need-a-burst.md): a 3-second cutscene shot is over before `screen_capture` returns: a background burst of desktop pictures named by Unix ms, and a client script that says when the moment began and ended
 
 ## Working together
 - [zero-spend-on-dashboards](zero-spend-on-dashboards.md): never spend money or Robux on the Creator Dashboard or in Studio; what's free, what's his

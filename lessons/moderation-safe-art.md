@@ -23,3 +23,8 @@ to misread: look at every decal-like pattern from the top and the front before c
 Check reference pictures too: a generated one can hide a small crown or symbol. It happens again and again: in Airplanes
 (2026-11-12) a little "paper plane" on a tower banner was drawn as a stem with a short bar across: a cross. A V chevron with
 no stem fixed it.
+
+**Spokes round a middle** (Airplanes, 2026-11-19, a windmill whose sails are paper planes): the number of sails makes a
+symbol. Four make a cross, five made a five-pointed star outline (a pentagram) in the first render, six would be a
+six-pointed star. **Three** straight sails read as a propeller or a wind turbine. Never three bent or curling arms (a
+triskelion, which hate groups use too). The same goes for wheels, fans, flowers seen from the front and rotor blades.

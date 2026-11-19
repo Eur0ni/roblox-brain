@@ -27,7 +27,7 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 | Toy-brick meshes without Blender (PowerShell, voxels → .obj) | [tools/voxels-to-obj](tools/voxels-to-obj/) |
 | Merging `main` into a branch while `rojo serve` runs (PowerShell) | [tools/catch-up-main](tools/catch-up-main/) |
 | Cutting the grey or white background off UI pictures (screenshots of a framed card), PowerShell | [tools/cut-card](tools/cut-card/) |
-| Pressing Studio's own buttons when the person is away (Rojo's Connect): a screen picture and a click, PowerShell; and a HUD overlap check to run in a playtest | [tools/desk-click](tools/desk-click/) |
+| Pressing Studio's own buttons when the person is away (Rojo's Connect): a screen picture and a click, PowerShell; a burst of timed pictures for moments shorter than a capture (`burst.ps1`); and a HUD overlap check to run in a playtest | [tools/desk-click](tools/desk-click/) |
 | The Claude skills (master copies) | [skills/](skills/) |
 
 ## The skills (Roblox only)
