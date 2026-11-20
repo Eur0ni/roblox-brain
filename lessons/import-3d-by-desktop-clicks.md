@@ -20,6 +20,20 @@ person's. With the desktop helper (`tools/desk-click/screen.ps1`, plus SendKeys 
 6. Rojo brings the file in. Delete the loose folder from the Workspace, clear the Explorer search, close the Import
    Queue panel (it makes the 3D view smaller), then run the builder and save the place.
 
+**More from 2026-11-20** (a background pack, the person at the laptop but hands off: "do yourself i wont touch anything"):
+- Two screens: the picture is both of them side by side, the second one at x = -1920. Crop to the main one before
+  reading it, and a point on a half-size picture is times 2 on the screen.
+- The Rojo panel remembers the port of the last place and a popup offers the other game's server. Dismiss the popup,
+  click the port box, Ctrl+A, type this folder's port, check it by picture, then Connect and Accept. Check a changed
+  script's `Source` afterwards: it took a few seconds after Accept.
+- The right-click and the typing are `screen.ps1 rclick x y` and `screen.ps1 type "..."`.
+- Save to File opened in the OTHER repo's `assets` folder: the full path in the File name box is what keeps the file
+  out of the live game. Then check the file's time and that the other repo has no new file.
+- "Save to Roblox" sits 22 pixels above "Save to File": read the submenu's picture and click the lower one.
+- Saving the place afterwards needs no click: the Studio connection has `save_place` (Ctrl+S, never a publish).
+- Before the import, delete an old loose folder of the same name from the Workspace (after comparing it with the
+  saved one), or there are two `backdrop4` folders to pick from.
+
 **Mind:** it takes the screen and uploads meshes to the person's account (free, the same as their own import). Only
 when they said to go on without them, say afterwards exactly what was clicked, and stop the moment they are back: a
 new model is then one picture for them first. A PowerShell `-File` call reads an argument like `-6` as a parameter
