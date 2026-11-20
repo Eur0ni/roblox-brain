@@ -57,6 +57,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [effects-for-a-chase-camera](effects-for-a-chase-camera.md): round a fast plane, put events ahead (level or beside is out of view), make trails wider than the plane and reaching back to the camera, pools by distance not time, deep gold for Neon; check with flight-camera pictures, not part counts
 
 ## Luau and engine traps
+- [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
 - [streaming-teleport](streaming-teleport.md): `RequestStreamAroundAsync` before teleports
 - [prompt-inside-prop](prompt-inside-prop.md): prompts inside props never show
