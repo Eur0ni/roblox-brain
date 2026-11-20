@@ -2,6 +2,8 @@
 #   screen.ps1 shot <out.png> [scale]        : a picture of the whole screen
 #   screen.ps1 front <window title part>     : bring that window to the front (and maximise it)
 #   screen.ps1 click <x> <y>                 : a left click at that screen point
+#   screen.ps1 rclick <x> <y>                : a right click there (the Explorer's menu: Save / Export)
+#   screen.ps1 type <SendKeys text>          : types into whatever has the keyboard ("^a" = Ctrl+A, "{ENTER}")
 #   screen.ps1 windows                       : every visible window's title and place
 param([string]$Action, [string]$A = '', [string]$B = '', [string]$C = '')
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms
@@ -54,6 +56,16 @@ switch ($Action) {
     Start-Sleep -Milliseconds 150
     [Win]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 60; [Win]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
     "clicked $A,$B"
+  }
+  'rclick' {
+    [Win]::SetCursorPos([int]$A, [int]$B) | Out-Null
+    Start-Sleep -Milliseconds 150
+    [Win]::mouse_event(8, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 60; [Win]::mouse_event(16, 0, 0, 0, [UIntPtr]::Zero)
+    "right-clicked $A,$B"
+  }
+  'type' {
+    [System.Windows.Forms.SendKeys]::SendWait($A)
+    "typed"
   }
   'windows' {
     Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object {

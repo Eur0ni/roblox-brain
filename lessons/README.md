@@ -109,7 +109,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [import-3d-remembers-the-file](import-3d-remembers-the-file.md): re-importing a rebuilt .glb from the same path brought back the old shapes; new name per rebuild, check one size in Studio, one importable file per thing, count `Scene` copies
-- [import-3d-by-desktop-clicks](import-3d-by-desktop-clicks.md): Import 3D and Save to File done with desktop clicks, step by step; only while the person is away, never Publish or Save to Roblox
+- [import-3d-by-desktop-clicks](import-3d-by-desktop-clicks.md): Import 3D and Save to File done with desktop clicks, step by step (two screens, the Rojo port, right-click and typing helpers); only while the person is away or says hands off, never Publish or Save to Roblox
 - [floor-cut-along-a-diagonal](floor-cut-along-a-diagonal.md): line the tile grid up with the diagonal and cut its tiles into two wedges each; one shared function decides the sides for server, client and map
 - [brick-grids-for-turned-copies](brick-grids-for-turned-copies.md): a kit that exports half a model needs a grid symmetric about the turn; small bricks on the big grid's faces; separately built meshes must not share a spot (priority + a cube check)
 - [two-dots-read-as-a-face](two-dots-read-as-a-face.md): two equal marks side by side on a round decoration look like eyes; vary size and height, look from the player's camera
@@ -164,7 +164,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [commit-only-your-paths](commit-only-your-paths.md): several sessions in one folder: `git commit -- <paths>`, never `-a` or `add -A`
 - [edit-through-script-files](edit-through-script-files.md): bigger edits on Windows go through a Node script file; CRLF files; no Python
 - [icons-and-thumbnails-taste](icons-and-thumbnails-taste.md): icons speak for themselves; thumbnails illustrated like the "+1" games; let him do avatar likeness
-- [jakubs-laptop](jakubs-laptop.md): it crashes and runs short of memory; Rojo in its own window; Studio fps on the second screen; where files land
+- [jakubs-laptop](jakubs-laptop.md): it crashes and runs short of memory; Rojo in its own window; Studio fps on the second screen; where files land; Blender renders crawl while a game runs
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
 - [sounds-belong-to-the-uploader](sounds-belong-to-the-uploader.md): a teammate's uploaded sounds are silent in the owner's game; upload on the owner's account or share them
 - [after-a-crash-read-the-session-log](after-a-crash-read-the-session-log.md): after a crash, the cut-off session's `.jsonl` in `~/.claude/projects/` shows the task and the step it died on; push what survived first, keep checks light

@@ -15,6 +15,13 @@ An HP Pavilion 15 (Ryzen 5 4600H, GTX 1650, 16 GB), Windows 11, Git Bash. What i
   1 ms a frame, so don't blame the code first.
 - **Files:** Studio's Save to File lands in `Documents\MyRobloxGame\assets` (`save-to-file-remembers-folder.md`): copy
   the file into the repo yourself. His reference pictures live in `Documents\MyRobloxGame\References` too.
+- **Blender renders crawl next to a running game** (2026-11-20). With Kingdom Come, Roblox and two Studios open the
+  graphics card was 95% busy and 3.5 of its 4 GB full (`nvidia-smi` says so): a background Blender
+  (`blender --background`) took 7 to 17 minutes for one small picture, and the picture's size or sample count hardly
+  mattered. In the Blender window he has open (the Blender connection) the same picture took 40 seconds with
+  `scene.eevee.taa_render_samples = 16`. So: check `nvidia-smi` before blaming the script, render in the open Blender
+  in steps of one picture per call (a call that runs over 2 minutes loses its answer, though the render carries on),
+  and never close his game to make room.
 - **Kingdom Come stays open.** He leaves that game running because the laptop seems not to crash while it is open:
   never close it, and say afterwards what you opened and left running.
 - **When he's at the laptop** he may be playing full screen or on a call: take one desktop picture before clicking
