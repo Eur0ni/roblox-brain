@@ -4,6 +4,7 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
+- [bring-a-copied-repo-back](bring-a-copied-repo-back.md): a side repo that began as an exact copy comes back with one `git diff --binary` applied on a branch; check the tree hashes match first
 - [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`; catch up with `main` with `tools/catch-up-main`
 - [rojo-parallel-edits](rojo-parallel-edits.md): several quick edits to one file at once crash `rojo serve`; edit the same file one at a time
 - [stale-pr-duplicate-code](stale-pr-duplicate-code.md): merging an old pull request can leave code in twice; read the diff after
@@ -133,6 +134,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [creator-dashboard-uploads-by-browser](creator-dashboard-uploads-by-browser.md): the dashboard only takes a thumbnail after its Upload button was pressed (make the file picker harmless first); the game-page tab takes one file at a time, newest on top; read everything back
 
 ## Game design
+- [bosses-walk-and-hunt](bosses-walk-and-hunt.md): a boss standing on its platform feels stiff; the server walks it after the fighters (attributes), clients follow smoothly with a walk cycle, attacks start where it stands
+- [new-boss-new-attack-shapes](new-boss-new-attack-shapes.md): music names on the Rex's sweep, rings and lanes were "the same attacks as dino"; list earlier bosses' shapes first, give the new one shapes none has
+- [stage-music-and-the-lobby](stage-music-and-the-lobby.md): a clamped lane distance made the spawn count as stage 1 (non-stop drums); the lobby keeps the calm lo-fi, every target its own sound, every world a tour track
 - [pass-items-sync-on-join](pass-items-sync-on-join.md): a thing that comes with a game pass (a Robux plane) must be given on every join, not only at the purchase: a pass bought on the website, a missed purchase event or a dev reset left "paid, but no plane"
 - [showpiece-first-pass-is-mid](showpiece-first-pass-is-mid.md): a stand or gate needs a tall silhouette, one centrepiece, accent colours, then layers of detail
 - [robux-power-scales](robux-power-scales.md): anything sold for Robux that adds power is a % on top of the player's best, never a fixed top number; one rule for every number; the item follows the pass
