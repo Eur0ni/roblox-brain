@@ -47,6 +47,11 @@ person's. With the desktop helper (`tools/desk-click/screen.ps1`, plus SendKeys 
   its PrimaryPart is picked again: load pack models through the game's loader (`AssetLoader`), never `:Clone()`
   straight from ReplicatedStorage (`rojo-rbxm-loses-primarypart`).
 
+- **Studio's right-click menu is not always the same length** (2026-11-21: Save / Export at y 541 one time, 498 the
+  next). A blind click at the wrong height can hit "Convert to Package", which uploads to Roblox. Check the saved file's
+  time after every Save to File; on a miss, take a picture of the menu before clicking again.
+- The person may be at the computer: say in one line before it takes the mouse, and wait if they turn it down.
+
 **Mind:** it takes the screen and uploads meshes to the person's account (free, the same as their own import). Only
 when they said to go on without them, say afterwards exactly what was clicked, and stop the moment they are back: a
 new model is then one picture for them first. A PowerShell `-File` call reads an argument like `-6` as a parameter

@@ -19,6 +19,13 @@ music: drums bounce, piano keys press in waves, mirror balls spin, about 780 mov
 - Each mover stays inside its own stage; flying events (things round the player's plane) clamp their Z to the stage's
   range, so nothing drifts into the next one.
 
+**Then the owner said:** "everything jumping all at once will be a problem". One shared beat made the whole lane hop
+together. Fix (GameConfig.Beat.Turns, WaveLength, Jitter in Airplanes): the movers are in 4 groups that take turns like a
+band's sections, 2 playing for 8 beats each, fading over 1.5 beats; a resting group stands still, which also halves the
+work. Each mover's beat starts a little later the further down the lane it stands (a wave you fly along), plus a small
+offset from a hash of its position, so every screen still agrees. Spins and flashes keep going. Check it by sampling
+the movers' positions twice a moment apart: about a third should move, never all.
+
 **Rule:** a world that moves: one shared clock, hinges on parts not WorldPivot, distance-gated and batched. Test that a
 mover really moves (sample a part's position over a second) before calling it done. Related:
 `primarypart-pivot-beats-worldpivot`, `rojo-rbxm-loses-primarypart`, `client-motion-drift`.
