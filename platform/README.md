@@ -10,6 +10,7 @@ add `.md` to its address, and `https://create.roblox.com/docs/llms.txt` lists th
 | [analytics.md](analytics.md) | adding funnels, economy and custom events; reading the dashboard and benchmarks; A/B tests |
 | [discovery-and-launch.md](discovery-and-launch.md) | before launch: how Roblox recommends games, the Kids/Select gate, thumbnails, ads, the questionnaire |
 | [earning-and-retention.md](earning-and-retention.md) | designing onboarding, rewards, Robux items, invites, notifications, events and updates |
+| [offers-and-starter-packs.md](offers-and-starter-packs.md) | a starter pack, an offer window (pop-up), a bundle, a sale or timer, a pass free trial; what makes a deal honest (read 2026-11-22) |
 
 **The five things that matter most** (for a kids' game):
 1. **A new game reaches only age-checked players 16+.** Reaching Kids (5-8) and Select (9-15) takes the owner's ID check

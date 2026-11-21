@@ -1,6 +1,6 @@
 ---
 name: roblox-monetization
-description: Roblox projects only. Use when adding or changing Robux purchases in a Roblox game - game passes, developer products, subscriptions, private servers, ProcessReceipt, shop design and pricing, or checking the paid random items rules. Not for non-Roblox projects or other payment systems.
+description: Roblox projects only. Use when adding or changing Robux purchases in a Roblox game - game passes, developer products, subscriptions, private servers, ProcessReceipt, shop design and pricing, starter packs, bundles, offer pop-ups, limited-time deals and sales, pass free trials, or checking the paid random items rules. Not for non-Roblox projects or other payment systems.
 ---
 
 # Robux purchases, done safely and fairly
@@ -38,6 +38,27 @@ Code to copy: `roblox-brain/modules/Purchases` (needs `modules/PlayerData`). Rea
   work during the check. On `PromptGamePassPurchaseFinished` with `purchased = true`, grant at
   once. Mirror as `Pass_<key>` attributes for the UI. Hide or mark owned passes in the shop.
 
+- **Free trials** (Roblox, from 2026-12-02; off unless switched on per pass in Creator Hub → Monetization → Shop →
+  Free Trials): the player has the pass for one session. During it `UserOwnsGamePassAsync` is true and
+  `PromptGamePassPurchaseFinished` fires with `true`. "Really bought" is only
+  `MarketplaceService:GetPassOwnershipAsync(player, passId).Owned`. Before switching a trial on, read
+  `roblox-brain/lessons/pass-free-trials-need-live-checks.md`: `modules/Purchases` saves ownership.
+
+## Offers: starter packs, pop-ups, deals
+Read `roblox-brain/platform/offers-and-starter-packs.md` first (Roblox's own recipe, the rules, a checklist). In short:
+- **Starter pack:** new players, one purchase, on a HUD button with a countdown from the first spawn, 24 hours to 3
+  days, 2-5 fixed things (currency, a boost, one exclusive cosmetic), 99-299 Robux, a big real discount.
+- **Nothing random in any pack:** one random item makes the whole pack a paid random item. A named pet, never an egg.
+- **Its own developer product, not Listed** (a pass or a Listed product can be bought for ever, so its timer would be
+  a lie). The server never prompts a bought or ended offer, and still grants any receipt that arrives.
+- **Honest:** one real end time per player that never restarts; the crossed-out price is the items' real prices read
+  from Roblox; "% off" is worked out, never typed into a picture.
+- **Windows that open by themselves:** one at a time through one queue, at a quiet moment (never in the first
+  minutes, a fight, a cutscene, or right after a loss), at most once a session, a big X, and the item list before
+  Roblox's prompt. The offer stays on its button.
+- Log seen, opened, prompt shown, bought (`lessons/count-every-robux-prompt.md`).
+- The owner decides the price and the contents. Big visual work (the window) gets a prototype first.
+
 ## Subscriptions and private servers
 - At most one subscription with fixed benefits; **tiered subscriptions (Bronze/Silver/Gold) are
   not allowed**, and benefits must be the same on every platform. Check status on the server with
@@ -71,4 +92,5 @@ Code to copy: `roblox-brain/modules/Purchases` (needs `modules/PlayerData`). Rea
 - [ ] No paid item changes random odds.
 - [ ] Every paid gameplay advantage has a free path.
 - [ ] Price and contents shown before the prompt.
+- [ ] An offer with a timer or a discount: the timer and the old price are real, and nothing in the pack is random.
 - [ ] Granted once, never lost (fake receipt test passed).

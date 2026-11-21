@@ -32,6 +32,14 @@ Game code checks a pass with `PassService.owns(player, "double_coins")`. The cli
 `Pass_<key>` attributes and prompts with `MarketplaceService:PromptGamePassPurchase` /
 `PromptProductPurchase` (hide anything with `assetId == 0`).
 
+## Before switching on a free trial for a pass
+Roblox's free trials (from 2026-12-02, switched on per pass in Creator Hub) give a player the pass for one session.
+`PassService` was written for "owned once = owned for ever": it saves `data.passes` and grants on
+`PromptGamePassPurchaseFinished`. With a trial on, that signal also fires when a trial starts, so `onGranted`
+callbacks run for a player who has not paid. The join check puts `data.passes` right again on the next visit, but
+anything a callback saved (an item, currency, an unlock) stays. Read
+`lessons/pass-free-trials-need-live-checks.md` and change the game first. Trials stay off until then.
+
 ## Test without Robux (DevTools)
 ```lua
 DevTools.register("buyProduct", function(player, key, purchaseId)
