@@ -36,6 +36,12 @@ Ready code: [modules/Analytics](../modules/Analytics/).
 - Changing steps: set the dashboard's dates to start after the change.
 - **Do this:** onboarding = Joined → first core action → first reward → first purchase with soft currency → first level
   → first rebirth or big goal. Log on the server, after the action really happened. Never rename or reorder steps.
+- **Because skipped steps count as done, each step's number means "this step or any later one".** Order the steps as a
+  new player really meets them (time a playtest), never add an early moment as a new last step (it fills in every step
+  before it: use a custom event), and read the drops in the game's real order
+  ([lessons/onboarding-funnel-counts-later-steps](../lessons/onboarding-funnel-counts-later-steps.md)).
+- **Count every Robux prompt** from the server's `PromptGamePassPurchaseFinished` / `PromptProductPurchaseFinished`
+  (they fire for LocalScript prompts too) ([lessons/count-every-robux-prompt](../lessons/count-every-robux-prompt.md)).
 
 ## Economy
 - `AnalyticsService:LogEconomyEvent(player, flowType, currencyType, amount, endingBalance, transactionType, itemSku?, customFields?)`
