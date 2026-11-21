@@ -175,3 +175,5 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
 - [sounds-belong-to-the-uploader](sounds-belong-to-the-uploader.md): a teammate's uploaded sounds are silent in the owner's game; upload on the owner's account or share them
 - [after-a-crash-read-the-session-log](after-a-crash-read-the-session-log.md): after a crash, the cut-off session's `.jsonl` in `~/.claude/projects/` shows the task and the step it died on; push what survived first, keep checks light
+- [first-value-is-not-a-change](first-value-is-not-a-change.md): a window that opens when a count goes up opened on every rejoin, because the saved count arrives after the screen is made; the first value only sets the count
+- [shorten-a-world-reprice-it](shorten-a-world-reprice-it.md): a world cut from 2 hours to 25 minutes pays 20x fewer Wins; reprice planes and eggs to about 2 minutes of income each and move unlocks inside it, with a timeline

@@ -15,3 +15,11 @@ gains a field or a rule: print how many planes, items, eggs and bosses it read, 
 (a playtest throw: distance, Wins, Power). When two runs that should agree don't, find out why before using either
 number. And when a world's pets or items change, re-time that world: its length can change several times over
 (World 4 went from 2h 39m to 12h 47m when its pets came down to the band rule).
+
+**Again, 2026-11-21 (Airplanes, the live folder):** the plane-lock fix above had gone into one folder's copy of the
+script only, and the lock then shipped in the live game: the live folder's script still let players buy locked planes
+and said World 1 took 1h 33m when it took 1h 57m. Two more quiet ones the same day: a comment put between two config
+fields made the pattern skip two eggs (the script printed 39 of the cheapest egg and none of the others), and the
+made-up player saved Wins for an egg from the first throw once that egg got cheap, so plane 2 came on the 6th throw
+instead of the 3rd. **Rule added:** when a rule ships, teach every copy of the script in the same change; keep config
+notes behind a value on its own line, not between fields; and compare the script's first minute with a hand playtest.
