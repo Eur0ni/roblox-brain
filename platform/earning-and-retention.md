@@ -35,7 +35,8 @@ referral-system, experience-notifications, share-links, experience-events).
   they dislike.
 - **Tourists** (try many games) want instant-effect items; **locals** (regulars) want long-term value (a season pass).
 - **Contextual offers:** the right item at the right moment, with time to finish the purchase screens; never stack
-  pop-ups; offer matching pairs together (x2 Power + x2 Wins).
+  pop-ups; offer matching pairs together (x2 Power + x2 Wins). **Starter packs, offer windows, bundles, timers and
+  honest discounts have their own page:** [offers-and-starter-packs.md](offers-and-starter-packs.md).
 - **Prices come from Roblox, never typed in code:** `GetProductInfoAsync(id, Enum.InfoType.GamePass / Product)`,
   `GetDeveloperProductsAsync`. Typed prices are wrong for Roblox Plus subscribers and regional prices. The Dynamic Price
   Check tool in Creator Hub finds hard-coded prices.
@@ -46,8 +47,14 @@ referral-system, experience-notifications, share-links, experience-events).
   featured on the Buy Robux page.
 - **Subscriptions:** from 49 Robux (or $2.99-14.99 local), you get 70% (local currency: 100% from month 2), one price
   change per 60 days, no tiers that exclude each other.
-- **Price optimization** (automatic price tests): only from ~60,000 transactions in 30 days. **Regional pricing**: on by
-  default for passes (30-100% of the base price); dev products need code-read prices first.
+- **Managed Pricing** (since 2026-06-15, Creator Hub → Monetization → Managed Pricing) joined price optimization and
+  regional pricing: new games and new items are in it by default (any item can be taken out). Price tests run by
+  themselves at least every 90 days, with a notice 7 days before, only from ~60,000 transactions in 30 days. Regional
+  prices are 30-100% of the base price; typed-in prices must be fixed first.
+- **Roblox's own discounts** (a test, widened to passes and products on 2026-09-09): Roblox offers some players a
+  discount on our items and pays the difference; we earn on the full price. Nothing to set up; the Shop button helps.
+- **Free trials for passes** (from 2026-12-02, off unless switched on per pass): one session with the pass, then "Buy".
+  Our pass code must not save anything permanent from ownership first (`lessons/pass-free-trials-need-live-checks.md`).
 
 ## 4. Paid random items (eggs, crates bought with Robux)
 - Show every outcome and its exact % before buying, adding up to 100%; a lone (i) icon isn't enough (needs a "Details"

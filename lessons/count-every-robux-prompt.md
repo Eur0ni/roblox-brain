@@ -15,4 +15,8 @@ visit from a fixed list the server checks.
 
 **Also:** an offer drawn grey with a lock reads as "locked", not "for sale" (`kid-clear-ui`): purple with its price.
 
-Related: `onboarding-funnel-counts-later-steps`, `modules/Analytics`.
+**Free trials (from 2026-12-02):** when a player starts a pass trial, `PromptGamePassPurchaseFinished` also fires
+with `purchased = true`. If any pass has a trial switched on, log "Bought" only when
+`MarketplaceService:GetPassOwnershipAsync(player, passId).Owned` is true (`pass-free-trials-need-live-checks`).
+
+Related: `onboarding-funnel-counts-later-steps`, `modules/Analytics`, `platform/offers-and-starter-packs.md`.

@@ -34,6 +34,9 @@ What we learned making Airplanes (a paper-plane throwing simulator, 2026-11). Ad
   world would have felt cheated. Paid random items: show every pet and its exact % before buying, block where
   PolicyService says so.
 - A Robux-only plane is a multiplier on top of your best plane (x1.25), never a skip of the whole game.
+- **A starter pack** suits a simulator well (the first purchase is the hard one): one offer for new players, once, on
+  a HUD button with a real countdown, 99-299 Robux, 2-5 fixed things that matter in the first hour (a timed x2, a
+  named pet, a trail). Never an egg in it. Everything about offers and pop-ups: `platform/offers-and-starter-packs.md`.
 
 ## Making features noticed
 - **Never remove the only thing that shows a feature exists.** The friend bonus pill shows "+0%" too, so players learn
