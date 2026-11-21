@@ -34,6 +34,19 @@ person's. With the desktop helper (`tools/desk-click/screen.ps1`, plus SendKeys 
 - Before the import, delete an old loose folder of the same name from the Workspace (after comparing it with the
   saved one), or there are two `backdrop4` folders to pick from.
 
+**More from 2026-11-21** (a whole world's packs imported overnight: lane props, targets, pets, eggs, planes, a stand):
+- **Wait for the file window before typing.** Studio's Import and Save to File windows sometimes open 2 to 4 seconds
+  after the click; text typed before that is lost or lands half-way (one save went to `assets/Props/argets5.rbxm`).
+  Wait about 4 s, click the File name box, Ctrl+A, type, wait, Enter, then check the file exists with its time.
+- **Stop any playtest first**: an import sent while Studio is in Play goes into the test and vanishes with it.
+- **A script per step** saves clicks: one for Import 3D (File, Import, path, File Geometry, Import), one for Save to
+  File (Explorer search, right-click, Save / Export, Save to File, path, Yes to replace).
+- `ModelImport.pack(...)` through the Studio connection often answers "Target is not reachable" though it ran: ask
+  again whether the folder is there instead of running it twice.
+- A pack saved from Blender's side-by-side layout keeps each model's pivot where Blender put it (60 studs apart) until
+  its PrimaryPart is picked again: load pack models through the game's loader (`AssetLoader`), never `:Clone()`
+  straight from ReplicatedStorage (`rojo-rbxm-loses-primarypart`).
+
 **Mind:** it takes the screen and uploads meshes to the person's account (free, the same as their own import). Only
 when they said to go on without them, say afterwards exactly what was clicked, and stop the moment they are back: a
 new model is then one picture for them first. A PowerShell `-File` call reads an argument like `-6` as a parameter
