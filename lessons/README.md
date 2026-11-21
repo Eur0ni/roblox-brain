@@ -56,6 +56,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [builder-pressed-twice-mixes](builder-pressed-twice-mixes.md): a builder that yields, pressed twice, builds half the world twice; refuse a second press with an `os.time()` mark on the map
 - [effects-for-a-chase-camera](effects-for-a-chase-camera.md): round a fast plane, put events ahead (level or beside is out of view), make trails wider than the plane and reaching back to the camera, pools by distance not time, deep gold for Neon; check with flight-camera pictures, not part counts
 - [test-as-a-new-player-not-an-owner](test-as-a-new-player-not-an-owner.md): an owner's account has free passes and the group pet; take them away with dev commands before timing a new player, and time with a script that fires the game's own remotes
+- [builder-assets-out-of-replicatedstorage](builder-assets-out-of-replicatedstorage.md): models only the map builder reads still reach every phone from ReplicatedStorage; move them to ServerStorage when the server starts, after checking no client reads them; count meshes not already in the map
 
 ## Luau and engine traps
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
