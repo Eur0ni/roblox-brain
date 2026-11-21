@@ -128,12 +128,13 @@ function Analytics.newSession(): string
 	return HttpService:GenerateGUID(false)
 end
 
-function Analytics.funnel(player: Player, funnelName: string, session: string, step: number, stepName: string)
+-- a, b, c: up to 3 custom fields (Roblox only uses them on step 1, for filtering; e.g. which Robux item was prompted).
+function Analytics.funnel(player: Player, funnelName: string, session: string, step: number, stepName: string, a: string?, b: string?, c: string?)
 	if not valid(player) then
 		return
 	end
-	send(`funnel {funnelName} {step} {stepName} ({player.Name})`, function()
-		AnalyticsService:LogFunnelStepEvent(player, funnelName, session, step, stepName)
+	send(`funnel {funnelName} {step} {stepName} {a or ""} {b or ""} ({player.Name})`, function()
+		AnalyticsService:LogFunnelStepEvent(player, funnelName, session, step, stepName, fields(a, b, c))
 	end)
 end
 

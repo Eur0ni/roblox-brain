@@ -55,6 +55,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [effect-picture-from-static-parts](effect-picture-from-static-parts.md): the MCP resets the playtest camera after each call; to see an effect's shape, draw one moment of it as parts in Edit mode with its own math, capture, delete
 - [builder-pressed-twice-mixes](builder-pressed-twice-mixes.md): a builder that yields, pressed twice, builds half the world twice; refuse a second press with an `os.time()` mark on the map
 - [effects-for-a-chase-camera](effects-for-a-chase-camera.md): round a fast plane, put events ahead (level or beside is out of view), make trails wider than the plane and reaching back to the camera, pools by distance not time, deep gold for Neon; check with flight-camera pictures, not part counts
+- [test-as-a-new-player-not-an-owner](test-as-a-new-player-not-an-owner.md): an owner's account has free passes and the group pet; take them away with dev commands before timing a new player, and time with a script that fires the game's own remotes
 
 ## Luau and engine traps
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
@@ -161,6 +162,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [one-model-many-colours](one-model-many-colours.md): TINT placeholder colours recoloured per placement, a few drawn lengths instead of stretching, brick fallback, gates carved clear, a contact sheet before importing
 - [studio-signed-out](studio-signed-out.md): "Authentication required to access Asset" on every mesh plus 401 saves = Studio signed out; Sign in, Continue in the already-signed-in browser, never a password
 - [timed-moments-need-a-burst](timed-moments-need-a-burst.md): a 3-second cutscene shot is over before `screen_capture` returns: a background burst of desktop pictures named by Unix ms, and a client script that says when the moment began and ended
+- [onboarding-funnel-counts-later-steps](onboarding-funnel-counts-later-steps.md): Roblox counts a skipped onboarding step as done, so each number is "this step or any later one"; order the steps as the game plays, read drops in the real order, add early moments as custom events
+- [count-every-robux-prompt](count-every-robux-prompt.md): the server hears every pass and product prompt close (also LocalScript ones): log "Prompt shown" there and "Bought" from the pass answer or the receipt; an offer in grey with a lock reads as locked
 
 ## Working together
 - [zero-spend-on-dashboards](zero-spend-on-dashboards.md): never spend money or Robux on the Creator Dashboard or in Studio; what's free, what's his
