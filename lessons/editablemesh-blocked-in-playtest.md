@@ -15,3 +15,14 @@ the import works: test that step separately, and still play the real meshes afte
 
 **Rule:** test effects before the import with stand-ins that keep the real piece names, and say clearly in the report
 what ran on stand-ins and what ran on real meshes.
+
+**But it worked in an unpublished place (Grass game, 2026-11-22):** in a local place file never published (made with
+`rojo build`), MCP code on the Client side of a playtest built an EditableMesh (`AssetService:CreateEditableMesh()`,
+`AddVertex`/`AddTriangle`/`SetFaceNormals`) and turned it into a MeshPart
+(`AssetService:CreateMeshPartAsync(Content.fromObject(mesh))`); clones share the one mesh. Airplanes is a published
+place with the Security setting off, which is likely the difference. That gave a real-triangle frame-rate test of a
+not-yet-imported grass tuft: the vertex list in a temporary StringValue in Edit mode (removed afterwards), the mesh
+built on the Client side, the MeshPart dropped where the game's loader looks (`ReplicatedStorage.Assets.GrassTuft`, a
+loader that looks again while it only has its fallback), then the game made to draw again. A one-piece mesh is a fair
+frame-rate test, unlike a stand-in of parts; still play the imported mesh afterwards (it gets automatic levels of
+detail, the preview doesn't).

@@ -20,6 +20,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [heredoc-eats-backslashes](heredoc-eats-backslashes.md): a regex written through a Git Bash heredoc lost its backslashes; write files with the Write tool and look at the number
 - [crash-mid-git-blanks-files](crash-mid-git-blanks-files.md): a crash during checkout or pull leaves the index, the branch ref and working files as zeros; the six repair steps, and push before switching branches
 - [rojo-connect-with-a-desktop-click](rojo-connect-with-a-desktop-click.md): the person is away: open the place, start Rojo, and press Connect and Accept with `tools/desk-click/screen.ps1` (a screen picture and a click)
+- [rojo-second-game-port](rojo-second-game-port.md): a new game starts from `rojo build -o place.rbxl`; Rojo offers the other game's port 34872: dismiss, type this game's port, read the project name before Accept
 
 ## Studio MCP and testing
 - [mcp-capture-one-at-a-time](mcp-capture-one-at-a-time.md): parallel `screen_capture` calls hang; take Studio pictures one call after another
@@ -44,7 +45,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
 - [icons-drawn-as-svg](icons-drawn-as-svg.md): draw matching icons as SVG in a Node script, upload them yourself with `open_cloud_invoke`; MCP PreloadAsync always fails
 - [tutorial-guides-3d](tutorial-guides-3d.md): tutorials show world places in 3D (chevrons, an arrow beside the player, a marker) and buttons with a screen arrow; never a screen arrow for a world place
-- [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play; test effects on plain-part stand-ins, never frame rates
+- [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play in a published place; test effects on plain-part stand-ins, never frame rates. In an unpublished place the MCP's Client side built one: a real-triangle FPS test before the import
+- [studio-fps-capped-in-background](studio-fps-capped-in-background.md): exactly 60 FPS (slowest frame ~50) is Studio's background cap; bring it to the front and compare with a sky view before blaming a model
+- [server-and-clients-from-the-mcp](server-and-clients-from-the-mcp.md): a 2-player test without the person: mode box → Server & Clients, type the count, play; each window is its own MCP id; stop with the edit window's red button, set the mode back to Test
 - [mcp-click-by-path](mcp-click-by-path.md): click by `instance_path` with plain names (no emoji); hold a playtest camera with BindToRenderStep
 - [mcp-capture-no-viewports](mcp-capture-no-viewports.md): `screen_capture` leaves ViewportFrames empty; check 3D UI pictures from code
 - [test-quality-level-restore](test-quality-level-restore.md): read Studio's QualityLevel before a low-graphics test and put that exact value back
@@ -78,6 +81,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [lighting-style-studio-only](lighting-style-studio-only.md): LightingStyle and Technology only from Studio (builder + save); warn in every pcall
 - [surfaceappearance-hides-color](surfaceappearance-hides-color.md): copy Color into SurfaceAppearance.Color; no pictures = only a light sheen
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
+- [thousands-of-moving-parts](thousands-of-moving-parts.md): one `BulkMoveTo` a frame for only the moving parts; a wave lets cells in when it reaches them; far parts jump; `BulkMoveMode` has no `FireNoEvents`
+- [gui-child-named-like-a-property](gui-child-named-like-a-property.md): a button named "Style" is shadowed by `Frame.Style`; never name a child like its parent's property
 - [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
 - [edge-effects-need-a-full-screen-layer](edge-effects-need-a-full-screen-layer.md): edge glows and flashes need `ScreenInsets = None` or they stop short of the glass on a notched phone; guide bubbles need their own scale by screen; an overlap check for the phone previews
 - [clocktime-dusk-goes-black](clocktime-dusk-goes-black.md): `ClockTime` just past 18 is a black night; dusk and sunset at about 17.6-17.8
