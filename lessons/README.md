@@ -61,6 +61,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [effects-for-a-chase-camera](effects-for-a-chase-camera.md): round a fast plane, put events ahead (level or beside is out of view), make trails wider than the plane and reaching back to the camera, pools by distance not time, deep gold for Neon; check with flight-camera pictures, not part counts
 - [test-as-a-new-player-not-an-owner](test-as-a-new-player-not-an-owner.md): an owner's account has free passes and the group pet; take them away with dev commands before timing a new player, and time with a script that fires the game's own remotes
 - [builder-assets-out-of-replicatedstorage](builder-assets-out-of-replicatedstorage.md): models only the map builder reads still reach every phone from ReplicatedStorage; move them to ServerStorage when the server starts, after checking no client reads them; count meshes not already in the map
+- [mcp-calls-run-one-at-a-time](mcp-calls-run-one-at-a-time.md): MCP calls sent together run one after the other; overlap work inside the game with `task.spawn` and read the result from an attribute; `PlayerAdded:Wait()` hangs when the player is already there
+- [time-the-first-minutes](time-the-first-minutes.md): a server pacing log + `resetPlayer` + scripted players (rows and wandering) holding the cut button; they are a best case, so estimate a newcomer at ~70% and confirm with a real one
+- [close-only-your-own-studio](close-only-your-own-studio.md): test in a throwaway copy of the place and close it by its window title, never every Studio process
 
 ## Luau and engine traps
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
@@ -83,7 +86,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
 - [thousands-of-moving-parts](thousands-of-moving-parts.md): one `BulkMoveTo` a frame for only the moving parts; a wave lets cells in when it reaches them; far parts jump; `BulkMoveMode` has no `FireNoEvents`
 - [gui-child-named-like-a-property](gui-child-named-like-a-property.md): a button named "Style" is shadowed by `Frame.Style`; never name a child like its parent's property
-- [first-person-mouse-locked](first-person-mouse-locked.md): first person locks the mouse, so buttons can't be clicked; a key toggles a hidden `Modal` button, and `MouseBehavior` still reads LockCenter while it's free
+- [first-person-mouse-locked](first-person-mouse-locked.md): first person locks the mouse, so buttons can't be clicked; a key toggles a hidden `Modal` button, and `MouseBehavior` still reads LockCenter while it's free; a menu's close button with Modal frees it while the menu is open; FredokaOne has no "✕"
+- [moveto-stops-after-8-seconds](moveto-stops-after-8-seconds.md): `Humanoid:MoveTo` gives up after 8 s, so long NPC walks need asking again; NPCs sharing a field split one list of rows, or lines stay uncut
 - [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
 - [edge-effects-need-a-full-screen-layer](edge-effects-need-a-full-screen-layer.md): edge glows and flashes need `ScreenInsets = None` or they stop short of the glass on a notched phone; guide bubbles need their own scale by screen; an overlap check for the phone previews
 - [clocktime-dusk-goes-black](clocktime-dusk-goes-black.md): `ClockTime` just past 18 is a black night; dusk and sunset at about 17.6-17.8
@@ -148,6 +152,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [showpiece-first-pass-is-mid](showpiece-first-pass-is-mid.md): a stand or gate needs a tall silhouette, one centrepiece, accent colours, then layers of detail
 - [robux-power-scales](robux-power-scales.md): anything sold for Robux that adds power is a % on top of the player's best, never a fixed top number; one rule for every number; the item follows the pass
 - [aim-point-not-hitbox](aim-point-not-hitbox.md): a throw drawn on the client needs an aim point; check how the game decides a hit before adding a part
+- [deposit-zone-empties-on-entry](deposit-zone-empties-on-entry.md): a zone that empties "whenever someone with a bag is in it" counted dozens of tiny bags; empty on walking in, or a full bag while inside
 - [pay-over-time-stops-on-reset](pay-over-time-stops-on-reset.md): pay that comes bit by bit (a flight) must stop when a rebirth resets the stat it was priced with, or the reset starts with a free head start
 - [streaks-are-the-odds](streaks-are-the-odds.md): "we keep getting the same item" is usually the odds (a 60% item comes 3 times in a row once in 5 tries); roll it 1,000 times with a dev command before changing the roll
 - [most-ever-lives-in-player-data](most-ever-lives-in-player-data.md): a record ("most Power ever") needs its own saved field; working it out from the board's last write drops it on a rebirth

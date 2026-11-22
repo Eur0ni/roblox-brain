@@ -17,5 +17,9 @@ or it keeps aiming at the middle of the screen.
 `instance_path` and click. Locked, the pointer snaps back to the middle and the click does not land; free, it does.
 The tool's x/y skip the top bar: `GetMouseLocation()` reads 58 pixels lower.
 
+**Menus (the same day, the upgrade shop):** give the menu's close button `Modal = true`. While the menu is open the
+mouse is free; when it closes the mouse locks again, with no key. Put that button over the window with a higher
+ZIndex, or it hides behind it. FredokaOne has no "✕": the button looked empty; write "X".
+
 **Rule:** every first-person game needs a way for mouse players to reach its buttons (a key, or Modal on while a menu
 is open). Related: `mcp-click-by-path`.
