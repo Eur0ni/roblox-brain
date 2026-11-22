@@ -4,5 +4,5 @@
 client owns its character's physics.
 
 **Rule:** for walk tests, move the character from the Client side of the playtest (or teleport it
-with `PivotTo`). MCP playtests have one player; features for two players need the user to run
-Test > Clients and Servers.
+with `PivotTo`). MCP playtests have one player; for two players, start Server & Clients with desktop
+clicks yourself (`server-and-clients-from-the-mcp`).
