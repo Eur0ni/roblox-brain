@@ -83,6 +83,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
 - [thousands-of-moving-parts](thousands-of-moving-parts.md): one `BulkMoveTo` a frame for only the moving parts; a wave lets cells in when it reaches them; far parts jump; `BulkMoveMode` has no `FireNoEvents`
 - [gui-child-named-like-a-property](gui-child-named-like-a-property.md): a button named "Style" is shadowed by `Frame.Style`; never name a child like its parent's property
+- [first-person-mouse-locked](first-person-mouse-locked.md): first person locks the mouse, so buttons can't be clicked; a key toggles a hidden `Modal` button, and `MouseBehavior` still reads LockCenter while it's free
 - [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
 - [edge-effects-need-a-full-screen-layer](edge-effects-need-a-full-screen-layer.md): edge glows and flashes need `ScreenInsets = None` or they stop short of the glass on a notched phone; guide bubbles need their own scale by screen; an overlap check for the phone previews
 - [clocktime-dusk-goes-black](clocktime-dusk-goes-black.md): `ClockTime` just past 18 is a black night; dusk and sunset at about 17.6-17.8
