@@ -12,6 +12,11 @@ A localhost web server for `upload_image` was blocked by Claude Code's auto mode
 (`assetType: "Image"`, creator = `StudioService:GetUserId()`) for each PNG and poll the operations for the ids.
 Most were "Approved" within seconds, one "Reviewing" for about a minute.
 
+**A game owned by a group (2026-11-22):** with the creator set to the user, the upload answered
+`403 "User not authenticated"`. With the group it went through at once:
+`"creationContext": { "creator": { "groupId": "<the group's id>" } }`. Check `game.CreatorType` first. `assetType`
+must be `"Image"` for an id an ImageLabel can show (a `"Decal"` gets a different id).
+
 **Testing traps:** `ContentProvider:PreloadAsync` from the MCP's Luau VM reports `Failure` for every image,
 even good ones. Read `ImageLabel.IsLoaded` instead, or look. Cards scrolled out of view stay blank
 (`IsLoaded = false`) until they are on screen for a moment: wait before calling an icon broken.

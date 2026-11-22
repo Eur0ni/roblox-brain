@@ -140,6 +140,28 @@ So for our games:
   price tests +4% earnings on average. A price test needs about 60,000 purchases in 30 days. Every price on screen
   must be read from Roblox: the tool finds typed-in prices and asks for them to be fixed first.
 
+## 6b. What building it taught us (Airplanes, 2026-11-22)
+The code to read: Airplanes `src/server/StarterPack.luau`, `src/server/OfferCards.luau`, `src/client/Ui/StarterPackMenu.luau`,
+`StarterPackButton.luau`, `OfferCard.luau`, `Quiet.luau`.
+- **The owners never see their own offer** if they own one of its things for free (a free pass for the team). Give the
+  offer a dev command that forces it on for one visit, and say so in the docs, or nobody on the team can look at it.
+- **A pet (or item) no egg gives breaks every "has a pet" rule:** the free first egg, the tutorial's egg tip, a balance
+  script's "this pet is in no egg". Ask "does it come from an egg?", not "is it the gift pet?".
+- **Pick the offer cards' moments by comparing the save every few seconds** (more pets than last time, more planes, a
+  rebirth), not with hooks in five systems. Joining is the first look, so it is never "something happened".
+- **The server sends an offer, the client waits for a quiet screen, and only an offer that really showed is counted**
+  (the client answers "shown"). Otherwise a card sent during a boss fight is used up unseen.
+- **One "is the screen quiet" check for everything that opens by itself:** no fight, flight, charge, cutscene (the
+  camera isn't the player's), window, or anything showing in the HUD's middle box. An empty see-through layer that is
+  always there (a confetti layer) must not count, or the screen is never quiet.
+- **Where a small card goes:** under the right-hand buttons when there is room, else beside the lowest of them. On a
+  touch screen it must end above the jump button (61% of the height). Make the **whole card** the button: on a phone
+  the brick inside it is tiny.
+- The time attribute for the client is the **server's clock** (`workspace:GetServerTimeNow()` plus the seconds left),
+  not `os.time()`: a phone's own clock can be wrong. The save keeps `os.time()`.
+- Roblox's advice is a discount of about 90%. With real prices ours came to 56% (three Store items worth 227 for 99):
+  say the real number.
+
 ## 7. Measuring an offer
 - Four steps for every offer: **seen** (the button or window was on screen), **opened**, **prompt shown**, **bought**
   (`lessons/count-every-robux-prompt.md`). "Nobody buys" means something different at each step.
