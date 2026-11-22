@@ -33,5 +33,16 @@ sessions. The game window was also in front of Chrome, so every screenshot of th
 - A new pass starts **Offsale**. Sales page (`.../passes/<id>/sales`): the "Item for sale" switch, the price, Save
   Changes ("Pass updated successfully"). The ids are in the Passes list's Pass ID column: read them there, zoomed.
 
+**Making a developer product (2026-11-22, Airplanes' Starter Pack):**
+- The Studio assistant's Open Cloud could **read** the products (`GET /developer-products/v2/universes/<id>/developer-products/creator`)
+  but not make one: the `developer-product:write` scope wasn't granted. The dashboard through the owner's Chrome did it.
+- The **Create Developer Product** page (`.../experiences/<universeId>/developer-products/create`) takes the picture
+  straight into its hidden file box, like the pass page. Then Name, Description, Price.
+- **"Managed pricing" is switched ON for a new product.** Switch it off there if the game shows one price everywhere
+  (or a "% off" worked out from prices): the regional table under it goes grey.
+- Save Changes goes back to the list: the new row has the **Product ID**. Read it back with the Open Cloud `GET`
+  (name, price, `isForSale`, `isManagedPricingEnabled`).
+- A new product is **Unlisted** (Monetization → Shop → Item catalog): good for a time-limited offer, which must stay so.
+
 **The rule:** when a web page ignores a file, look at what its own button does before the picker opens. And read back
 everything you made on a dashboard before saying it is done.
