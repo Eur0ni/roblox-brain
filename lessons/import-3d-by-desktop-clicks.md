@@ -50,6 +50,9 @@ person's. With the desktop helper (`tools/desk-click/screen.ps1`, plus SendKeys 
 - **Studio's right-click menu is not always the same length** (2026-11-21: Save / Export at y 541 one time, 498 the
   next). A blind click at the wrong height can hit "Convert to Package", which uploads to Roblox. Check the saved file's
   time after every Save to File; on a miss, take a picture of the menu before clicking again.
+- **Clear the Explorer search with its X button, then click the box and type** (2026-11-22): Ctrl+A there once failed,
+  and the name was added to the old search text while the other keys went to another window that had come to the front.
+  Run `screen.ps1 front` again before each step and look at the search box's picture before the right-click.
 - The person may be at the computer: say in one line before it takes the mouse, and wait if they turn it down.
 
 **Mind:** it takes the screen and uploads meshes to the person's account (free, the same as their own import). Only
