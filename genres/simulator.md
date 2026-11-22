@@ -1,4 +1,4 @@
-# Simulators (throw / train / rebirth games)
+# Simulators (throw / train / rebirth games, and bag loops)
 
 What we learned making Airplanes (a paper-plane throwing simulator, 2026-11). Add to it with the next simulator.
 
@@ -57,3 +57,23 @@ What we learned making Airplanes (a paper-plane throwing simulator, 2026-11). Ad
 ## Phones
 - See [DeviceLayout](../modules/DeviceLayout/) and the lesson [phone-layout-and-preview](../lessons/phone-layout-and-preview.md):
   simulators have lots of side buttons, and phones need their own layout from the start.
+
+## Bag loops (cut / rake / clean games)
+From the Grass game's step 2 (2026-11-22): cut grass → the bag fills → walk to a container → money per cell → upgrades.
+- **Numbers that hit the usual targets** (first full bag 20-30 s, first upgrade within 1-2 minutes, something new
+  every minute): a 300-cell first bag at about 19 cells a second (a 5-stud cut strip at walk speed 16), money 1 a
+  cell, the first Speed level 450 and the first Bag level 600. Scripted players: full bag 0:16, first money 0:19, first
+  upgrade 0:48, a bigger bag 1:46-2:16. Measure it: `lessons/time-the-first-minutes.md`.
+- **The server owns the bag.** It cuts only what fits and the device predicts the same cells in the same order. The
+  meter shows the server's count plus the device's own cuts of the last round trip, so it moves on every snip.
+- **Containers on every edge, placed from the field's size** (one per 64 studs of edge, none in front of the spawn),
+  each cutter going to the nearest: 10 bots never put more than 2 at one bin. A zone empties when you walk in, not
+  every check (`lessons/deposit-zone-empties-on-entry.md`). The server checks the zone itself; no remote.
+- **BAG FULL** big at the top, an arrow pill that turns toward the nearest container, and a soft light over it. The
+  same arrow and a purple light point at the shop when an upgrade becomes affordable, until the shop has been seen.
+- **Emptying should feel good:** bits of grass fly in arcs into the bin, the pile in the bin bumps, a rustle, then the
+  money counts up with a pop, a "+300" and a coin sound.
+- **Upgrades as data:** `Values` per level and `Costs`, plus one effect hook per id, so a new upgrade kind (tools) is
+  one entry and one hook. Keep all player data in one module with the save module's calls from day one.
+- **Watch the shared field:** many cutters clear a small field fast and the last scattered cells keep a round from
+  ending. Grow the field with the server, and end or point at the last patches.
