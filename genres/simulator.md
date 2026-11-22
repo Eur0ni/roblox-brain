@@ -77,3 +77,24 @@ From the Grass game's step 2 (2026-11-22): cut grass → the bag fills → walk 
   one entry and one hook. Keep all player data in one module with the save module's calls from day one.
 - **Watch the shared field:** many cutters clear a small field fast and the last scattered cells keep a round from
   ending. Grow the field with the server, and end or point at the last patches.
+
+## A shared round and a wheel (Grass game, step 3, 2026-11-22)
+- **Health per tuft, not only a bigger field:** the grid byte is each cell's health; each cut takes the tool's damage
+  off and is one unit in the bag. Give every cell a **cooldown** (0.35 s): without it overlapping cut capsules take 3-4
+  stages off in one walk-over and holding still strips a patch 10 times a second. With it, a walk over is one cut and
+  every player cuts about the same units a second on any field, so rarity changes the round's length and the
+  multiplier alone decides pay per minute.
+- **Field size from the number of cutters, in fine steps** (96 / 128 / 144 / 160 / 192 / 224 / 256 studs for 1, 2, 3,
+  4, 5-6, 7-8, 9+): three coarse steps put 1 and 4 cutters on the same field, 4x apart in time. Pick it only between
+  rounds. Rarer fields: more health on a smaller field (side x 0.82 / 0.75), so they last a little longer, not 3x.
+  Build the lawn and hedge for the largest field, so a smaller next field never leaves anyone off the map.
+- **The end of a round:** from 90% the last patches glow (a tint, soft lights over the biggest 16x16 blocks, the
+  arrow to the nearest); at 97% a sweep cuts the rest, every bag empties and pays by itself, then the completion reward
+  for everyone who cut a quarter of a new player's bag (scaled by their own bag and the rarity), the wheel, the next
+  field grows in: about 12 s in all. Test bots must chase the last grass too, or rounds look twice as long as they are.
+- **The wheel from Frames:** each slice filled with thin spokes (a see-through bar the wheel's width with its top
+  half coloured), white edge lines and pegs, radial labels that flip on the left half, a pointer that kicks per slice,
+  ease-out over 5 s and 5 turns. The server picks a slice (equal chances: the slices ARE the odds, 6/3/1 of 10) and
+  a start time in server time; every device spins to it from `GetServerTimeNow()`. The result big with confetti
+  (Frames with simple physics), a whoosh and a chime, then the field takes its new look. Code:
+  Grass-game `src/client/Wheel.luau`, `Confetti.luau`.

@@ -64,6 +64,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-calls-run-one-at-a-time](mcp-calls-run-one-at-a-time.md): MCP calls sent together run one after the other; overlap work inside the game with `task.spawn` and read the result from an attribute; `PlayerAdded:Wait()` hangs when the player is already there
 - [time-the-first-minutes](time-the-first-minutes.md): a server pacing log + `resetPlayer` + scripted players (rows and wandering) holding the cut button; they are a best case, so estimate a newcomer at ~70% and confirm with a real one
 - [close-only-your-own-studio](close-only-your-own-studio.md): test in a throwaway copy of the place and close it by its window title, never every Studio process
+- [mcp-test-loops-must-yield](mcp-test-loops-must-yield.md): MCP code has no script timeout: one loop path without a wait froze Studio for hours; wait on every pass, check long tests early, find hangs in Studio's log (HangMonitor)
+- [freeze-a-short-screen-for-a-picture](freeze-a-short-screen-for-a-picture.md): a 2.6 s result screen ends before an MCP capture; a spawned watcher clones the ScreenGui the moment it appears
 
 ## Luau and engine traps
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
@@ -87,6 +89,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [thousands-of-moving-parts](thousands-of-moving-parts.md): one `BulkMoveTo` a frame for only the moving parts; a wave lets cells in when it reaches them; far parts jump; `BulkMoveMode` has no `FireNoEvents`
 - [gui-child-named-like-a-property](gui-child-named-like-a-property.md): a button named "Style" is shadowed by `Frame.Style`; never name a child like its parent's property
 - [first-person-mouse-locked](first-person-mouse-locked.md): first person locks the mouse, so buttons can't be clicked; a key toggles a hidden `Modal` button, and `MouseBehavior` still reads LockCenter while it's free; a menu's close button with Modal frees it while the menu is open; FredokaOne has no "✕"
+- [attributes-arrive-in-any-order](attributes-arrive-in-any-order.md): attributes set together can reach a client in any order; the wheel read last spin's start time and skipped the spin; act only once the whole set belongs together
+- [texture-alpha-shows-pale-not-color](texture-alpha-shows-pale-not-color.md): a MeshPart texture's see-through pixels draw pale, not in the part's Color; paint real colours (an OBJ + MTL map_Kd does import its texture)
 - [moveto-stops-after-8-seconds](moveto-stops-after-8-seconds.md): `Humanoid:MoveTo` gives up after 8 s, so long NPC walks need asking again; NPCs sharing a field split one list of rows, or lines stay uncut
 - [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
 - [edge-effects-need-a-full-screen-layer](edge-effects-need-a-full-screen-layer.md): edge glows and flashes need `ScreenInsets = None` or they stop short of the glass on a notched phone; guide bubbles need their own scale by screen; an overlap check for the phone previews

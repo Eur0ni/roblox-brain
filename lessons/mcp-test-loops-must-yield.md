@@ -1,0 +1,18 @@
+# A test loop run through the MCP must wait on every pass, or Studio freezes for good
+
+**What happened:** Grass game, 2026-11-22. A script on a playtest's Client side (through the Studio MCP, in a
+`task.spawn`) walked the player round the field for a 45-minute test. One path through its loop never waited: with a
+full bag, standing on the spot it walks to for a container, `walkTo` returned at once, and so did the next step. The
+loop spun without yielding and Studio stopped answering ("Not Responding" in Task Manager; every MCP call timed out).
+Game scripts get Roblox's "Script timeout: exhausted allowed execution time" error and are stopped; code from the MCP
+has no such limit, so nothing stopped it. Hours of test time were lost before anyone looked.
+
+**Find it:** Studio writes a log per window in `%LOCALAPPDATA%\Roblox\logs` (`..._Studio_..._last.log`; search for the
+process id). `[FLog::HangMonitor]` / `Hang Detected` gives the time the hang started; the game's own lines
+(`[FLog::CreatorOutput]`) just before it say what the game was doing. No game error before it means the MCP's own code.
+
+**Fix:** a `task.wait()` at the top of every loop in MCP test code, not only inside the branches that walk. Any wait
+for a condition gets a time limit. Close a frozen test window by its title only (`close-only-your-own-studio`).
+
+**Rule:** every loop in code sent through the MCP yields on every pass. Check long tests within a few minutes of
+starting them (is the player moving, is the number going up?), not at the end. Related: `mcp-calls-run-one-at-a-time`.
