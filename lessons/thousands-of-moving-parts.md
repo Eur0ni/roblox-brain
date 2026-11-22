@@ -13,6 +13,10 @@ waiting tuft sat in the per-frame list, and every tuft animated, even 200 studs 
 - Parts far from the camera (over about 45 studs) jump to their end place in one move instead of animating.
   Result: 2.9 ms at the peak instead of 10.8, and it no longer grows with the field.
 
+**On a phone:** the same 4,096 tufts (320 triangles each, 1.31M in all, 10 bots cutting) ran at 120 FPS on Zrzyman's
+phone in a published test place, the phone's top rate, exactly the same as plain blocks. One cloned MeshPart per cell
+is fine for a field of this size; no EditableMesh or chunk meshes needed.
+
 **Rule:** for many anchored parts that move, keep a list of the moving ones, move them together once a frame, and only
 animate what the camera can see up close. Identical meshes are drawn together by the engine, so thousands of clones
 cost little to draw while they stand still. Related: `count-triangles-before-placing-many`.
