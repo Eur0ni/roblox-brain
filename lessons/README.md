@@ -141,7 +141,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 ## Game design
 - [bosses-walk-and-hunt](bosses-walk-and-hunt.md): a boss standing on its platform feels stiff; the server walks it after the fighters (attributes), clients follow smoothly with a walk cycle, attacks start where it stands
 - [new-boss-new-attack-shapes](new-boss-new-attack-shapes.md): music names on the Rex's sweep, rings and lanes were "the same attacks as dino"; list earlier bosses' shapes first, give the new one shapes none has
-- [stage-music-and-the-lobby](stage-music-and-the-lobby.md): a clamped lane distance made the spawn count as stage 1 (non-stop drums); the lobby keeps the calm lo-fi, every target its own sound, every world a tour track
+- [stage-music-and-the-lobby](stage-music-and-the-lobby.md): a clamped lane distance made the spawn count as stage 1 (non-stop drums); the lobby keeps the calm lo-fi, every target its own sound, every world a tour track; part 2: switch tracks fast and preload them all, or a flight only plays stage 1
+- [brick-grid-fill-gives-a-bigger-box](brick-grid-fill-gives-a-bigger-box.md): `Grid.fill` passes a margin round the box, so a hand-written colour function must bound x, y and z itself
 - [pass-items-sync-on-join](pass-items-sync-on-join.md): a thing that comes with a game pass (a Robux plane) must be given on every join, not only at the purchase: a pass bought on the website, a missed purchase event or a dev reset left "paid, but no plane"
 - [showpiece-first-pass-is-mid](showpiece-first-pass-is-mid.md): a stand or gate needs a tall silhouette, one centrepiece, accent colours, then layers of detail
 - [robux-power-scales](robux-power-scales.md): anything sold for Robux that adds power is a % on top of the player's best, never a fixed top number; one rule for every number; the item follows the pass
