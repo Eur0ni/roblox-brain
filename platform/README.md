@@ -13,6 +13,7 @@ add `.md` to its address, and `https://create.roblox.com/docs/llms.txt` lists th
 | [offers-and-starter-packs.md](offers-and-starter-packs.md) | a starter pack, an offer window (pop-up), a bundle, a sale or timer, a pass free trial; what makes a deal honest (read 2026-11-22) |
 | [ads-what-we-learned.md](ads-what-we-learned.md) | before and during any ad campaign: billing, pacing, the learning phase, reporting delays, Plays vs "Qualify for Kids & Select", the Kids/Select count, ad pictures, update titles (our own numbers, 2026-11-23) |
 | [ads-step-by-step.md](ads-step-by-step.md) | before paying for ads: $10 thumbnail tests (2%+ CTR, 4%+ for kids), then one daily-budget Plays campaign for 1-2 weeks; why ad players' numbers look bad (a developer's method from a video, 2026-11-23, not Roblox's docs) |
+| [the-market-in-late-2026.md](the-market-in-late-2026.md) | choosing a new game or an update's theme: half the big games are new, trends peak in weeks, pick by growth not size; three checks before ads (click, stay, come back); adults are the fastest-growing players (a developer's view from a video, 2026-11-24; his numbers unchecked) |
 
 **The five things that matter most** (for a kids' game):
 1. **A new game reaches only age-checked players 16+.** Reaching Kids (5-8) and Select (9-15) takes the owner's ID check

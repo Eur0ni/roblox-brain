@@ -54,6 +54,8 @@ once most players come from Home.
 ## 5. The game does the rest
 "The better your game is, the less you have to spend." The onboarding funnel shows where new players leave; fix the
 first minutes before the big campaign ([launch-measures-the-first-five-minutes](../lessons/launch-measures-the-first-five-minutes.md)).
+Another developer puts it as three checks before any ad money: do they click, do they stay, do they come back tomorrow
+([the-market-in-late-2026.md](the-market-in-late-2026.md)).
 
 ## Next to our own numbers (+1 Paper Planes, 2026-11-20 to 22)
 - 3,274 clicks from 120,739 views (Ads Manager, 2026-11-23): **2.7% clicked**, the best picture 2.9%. Over his 2% floor, under the 4-5% a kids' game can reach. A

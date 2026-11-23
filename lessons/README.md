@@ -195,6 +195,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [ship-a-small-loop-then-a-world-a-week](ship-a-small-loop-then-a-world-a-week.md): the leader is a tiny loop plus one short world a week with a "[W7]" title tag and new codes; we launched big and shipped two worlds at once to players who never saw World 2
 - [a-rivals-badges-are-its-funnel](a-rivals-badges-are-its-funnel.md): a rival's public badge counts (all time, past day) are its funnel: read them with `tools/rival-stats`; give our games Welcome, First Rebirth and per-world badges from day 1
 - An ad plan step by step ($10 thumbnail tests, then one long campaign; set against our launch's 2.4% CTR): [platform/ads-step-by-step](../platform/ads-step-by-step.md)
+- The market in late 2026 (half the big games are new, pick ideas by what's growing this week, three checks before ads, don't build only for 10-year-olds): [platform/the-market-in-late-2026](../platform/the-market-in-late-2026.md)
 - The whole story: [postmortems/plus-one-paper-planes](../postmortems/plus-one-paper-planes/)
 
 ## Working together
