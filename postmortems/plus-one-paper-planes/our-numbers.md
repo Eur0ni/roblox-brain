@@ -37,7 +37,7 @@ players who joined 7+ days ago, so on 2026-11-23 it is only the team: ignore it.
 
 **96% came from ads. Home never sent anyone.**
 
-## The ads (Roblox Sponsored Ads, 2026-11-20 to 22, both campaigns; from `Airplanes/docs/thumbnails/THUMBNAIL_BRIEF.md`)
+## The ads: the pictures (2026-11-20 to 22, both campaigns; from `Airplanes/docs/thumbnails/THUMBNAIL_BRIEF.md`)
 
 | Picture | Views | Click rate |
 |---|---:|---:|
@@ -49,9 +49,25 @@ players who joined 7+ days ago, so on 2026-11-23 it is only the team: ignore it.
 | "LEGENDARY PLANES! UNLOCK THEM!", four narrow panels | 1,050 | 1.3% |
 | **All six** | **85,667** | about 2.4% (about 2,090 clicks) |
 
-About 2,090 clicks gave 1,187 players who played: **about 57% of clicks became a play.** Only the winner had enough
-views to trust. Not written down anywhere: **which goal the campaigns used (Plays or Engagement) and what they cost.**
-Write both down next time.
+Only the winner had enough views to trust. That table was an earlier snapshot; Ads Manager's own numbers are below.
+
+## The ads: the campaigns (Ads Manager, viewing as ZAZR, read 2026-11-23; its reports covered only Nov 20-21)
+
+| Campaign | Goal | Budget and dates | Spent | Views | Clicks | Plays | Per play | Clicks > plays | Playtime a play |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Launch campaign | Plays, all players | $15 a day, 20.11 15:30 to 26.11; **still running** on 23.11 | $47.03 | 107,651 (2.8% clicked) | 3,010 | 591 | **$0.080** | 20% | 5.1 min |
+| Qualify for Kids and Select campaign | **Qualify for Kids & Select**, all players | $16 a day, 21.11 to 25.11; **paused** after one day | $14.65 | 13,088 (2.0%) | 264 | 127 | **$0.115** | **48%** | 5.2 min |
+| **Both** | | | **$61.68** | 120,739 | 3,274 | 718 | $0.086 | 22% | 5.1 min |
+
+- The gate's own goal cost **1.44x as much per play**, not many times more, and nearly half its clicks became plays.
+- The best picture in each: Plays $0.078 a play (544 plays), Kids & Select $0.094 (94 plays).
+- Ad players spent 30 Robux in all (10 and 20).
+- Roblox doesn't say which campaign the 31 counted players came from. **Money per counted player:** at most 31
+  counted for $61.68 or more means at least $2 each. Plays at about 1 counted in 40 (its best case: all 31 from its
+  players) is $3.20 a counted player; the Kids & Select goal at $0.115 a play is cheaper if more than 1 in 28 of its
+  players counts.
+- A free test: while only the Plays campaign runs (until 26.11), read the count on Manage audience each day. If it
+  hardly moves, Plays players almost never count.
 
 ## Who the players were (Demographics, monthly active users 698 on 2026-11-21)
 
@@ -158,7 +174,6 @@ The 50/50 payout couldn't be set yet: the group's payouts were "restricted" on 2
   free, a Roblox player open). Read them next: they say whether phones load too slowly and whether players see the
   Robux offers.
 - **The benchmark bands** (P50 to P90 of similar games): drawn only on the charts, not as text.
-- **The ad goal and spend:** in the Ads Manager, not in the experience's dashboard.
 
 ## How to read these again
 Creator Hub > Creations > the experience > Analytics: **Retention** (the cohort table), **Engagement** ("New user first
@@ -167,3 +182,5 @@ sources by new users with plays", the "New Users Funnel" table), **Demographics*
 **Funnels** (Onboarding, "Last 7 days"), Monetization > **Overview**, Custom dashboards > **Launch health**, and
 **Manage audience** (the Kids/Select steps). In the browser tool, read each page as text with a script after waiting
 about 30 seconds: screenshots of the Creator Hub time out on a busy laptop.
+The ads: Creator Hub > **Ads** (Ads Manager): click a campaign's name for its goal, budget, dates and pictures; never
+touch the Off/on switches.

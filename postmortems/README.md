@@ -5,7 +5,7 @@ we found out. Read them when starting a new game, before setting a release date 
 
 | Game | Launched | Result | Biggest lesson |
 |---|---|---|---|
-| [+1 Paper Planes](plus-one-paper-planes/) (Airplanes) | 2026-11-20 | 2,173 visits in 3 days, 96% from ads, 25% still playing at 5 min | Kids can't see a new game until 100 highly engaged players have played it. Ads are how to get them, but only 31 of 1,239 counted: use the Engagement goal and make the first minutes keep players, so each ad player counts |
+| [+1 Paper Planes](plus-one-paper-planes/) (Airplanes) | 2026-11-20 | 2,173 visits in 3 days, 96% from ads, 25% still playing at 5 min | Kids can't see a new game until 100 highly engaged players have played it. Ads are how to get them, but only 31 of 1,239 counted: use the "Qualify for Kids & Select" goal (only 1.44x a Plays ad per play) and make the first minutes keep players, so each ad player counts |
 
 ## How to write one
 1. **Our numbers**, with the date and the dashboard page each came from (`plus-one-paper-planes/our-numbers.md` is the

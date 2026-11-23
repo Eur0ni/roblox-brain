@@ -47,8 +47,9 @@ players any other way. But **only 31 of our 1,239 players counted.** A player co
 16+ account with real playtime and a purchase anywhere on Roblox in the last 60 days, and 3 of 4 of ours left within
 5 minutes. Meanwhile the game could only be shown to 16+ players: 73% of ours were 21 or older. A "+1" simulator with
 eggs and big numbers is made for kids 9-15, so most of them tried it and left, which explains much of the 5-minute
-drop and the 1-5% day-1 return. Not written down: whether the campaigns used the **Engagement** goal (it looks for
-exactly the players who count) or the Plays goal (anyone 16+, cheaper, far fewer count).
+drop and the 1-5% day-1 return. Two campaigns ran: a **Plays** one (from launch, $15 a day, still running on 23.11: $0.080 a
+play) and a **"Qualify for Kids & Select"** one (one day, 21.11, then paused: $0.115 a play). Roblox doesn't say which
+one brought the 31.
 **Lesson:** [ads-for-the-kids-gate](../../lessons/ads-for-the-kids-gate.md).
 
 ### 2. Three of four new players left within 5 minutes, before the first rebirth
@@ -119,9 +120,10 @@ update in 3 days.
 
 ## What to do now in this game (for the owners to decide)
 1. **Keep going for the 100 highly engaged players (31 now), with ads that find them.** "Highly engaged" = an
-   age-checked 16+ real account with real playtime and a purchase anywhere on Roblox in the last 60 days. Use the
-   **Engagement** goal (it looks for exactly those players; dearer per play, pause it at 100), not Plays, and do
-   step 2 alongside it: the longer players stay, the more of them count. Roblox also offers a refundable fee to speed
+   age-checked 16+ real account with real playtime and a purchase anywhere on Roblox in the last 60 days. The Plays
+   campaign is still running ($15 a day until 26.11) and brings mostly adults; the paused "Qualify for Kids & Select"
+   campaign cost only 1.44x as much per play. Switching from the first to the second is the owners' call. Do step 2
+   alongside it: the longer players stay, the more of them count. Roblox also offers a refundable fee to speed
    up the review: that's money, so it's only the owners' choice.
 2. **Make the first rebirth the end of the tutorial**, within about 90 seconds, guided step by step. Aim for 60%+ of
    players reaching it (the leader: 81%). Then World 2 for most players inside 10-15 minutes.
