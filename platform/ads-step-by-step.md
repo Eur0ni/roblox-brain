@@ -34,8 +34,9 @@ An ad doesn't make a game big. It brings the first plays that get the game into 
   starts recommending the game. A good game gets there sooner, a weak one later.
 - **A kids' game:** he splits it **half Plays, half Engagement** ("Qualify for Kids & Select") to open the game to
   under-16s, and thinks Plays alone reach the engaged-player count anyway. **Our launch says otherwise:** 1,187 ad
-  players gave 31 of the 100 ([ads-for-the-kids-gate](../lessons/ads-for-the-kids-gate.md)). For a kids' game, run the
-  gate's goal until the count is reached.
+  players, most of them from Plays, gave 31 of the 100 in three days. Whether the gate's own goal does better is not
+  proven yet: test the two goals one at a time, 2 days each, and write down how much the count rises
+  ([ads-for-the-kids-gate](../lessons/ads-for-the-kids-gate.md)).
 
 ## 3. Put the winners on the game's page
 The thumbnails that won the tests become the game's own thumbnails (personalization on, 2-5 of them): those are what
