@@ -21,8 +21,9 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
   `PolicyService` `ArePaidRandomItemsRestricted`. Retake it whenever an update changes an answer.
 - **Do this:** the owner does the ID check, 2FA and fee early; plan the first weeks around the 250 engaged players
   (an Ads Manager campaign with the "Engagement" goal counts toward it).
-- **Until the gate is passed, every ad reaches only 16+ players.** +1 Paper Planes ran ads at launch: 73% of its
-  players were 21+, 0.1% under 13, and a kids' simulator lost them in minutes (`lessons/kids-gate-before-ads.md`).
+- **Ads are how a new game reaches the gate, but only engaged players who stay count.** +1 Paper Planes ran ads at
+  launch for it: 1,239 players, 31 counted; 73% were 21+ and most left in minutes. Use the Engagement goal and fix the
+  first minutes before the ads (`lessons/ads-for-the-kids-gate.md`).
 
 ## 2. How Home recommends games
 - "Recommended for You" has two steps: **retrieval** (needs just a few plays from anywhere: ads, search, friends, links)
