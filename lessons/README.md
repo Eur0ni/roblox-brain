@@ -188,6 +188,13 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [pass-free-trials-need-live-checks](pass-free-trials-need-live-checks.md): Roblox's pass free trials (from 2026-12-02) look like ownership and like a purchase for one session; before switching one on, save nothing permanent from a pass and take "bought" only from `GetPassOwnershipAsync().Owned`
 - [count-every-robux-prompt](count-every-robux-prompt.md): the server hears every pass and product prompt close (also LocalScript ones): log "Prompt shown" there and "Bought" from the pass answer or the receipt; an offer in grey with a lock reads as locked
 
+## Launch and growth
+- [kids-gate-before-ads](kids-gate-before-ads.md): a new game reaches only players 16+ until "100 highly engaged players" (Manage audience); our ads bought adults (73% 21+) for a kids' simulator and they left; pass the gate first, Engagement-goal ads only until then
+- [launch-measures-the-first-five-minutes](launch-measures-the-first-five-minutes.md): "ready" meant features done, and 12 pull requests in the last 3 days went to feel and depth; 75% left in 5 minutes, 16% rebirthed (the leader: 81%); freeze content, play as a stranger on a phone, the first rebirth ends the tutorial, a weekend test first
+- [ship-a-small-loop-then-a-world-a-week](ship-a-small-loop-then-a-world-a-week.md): the leader is a tiny loop plus one short world a week with a "[W7]" title tag and new codes; we launched big and shipped two worlds at once to players who never saw World 2
+- [a-rivals-badges-are-its-funnel](a-rivals-badges-are-its-funnel.md): a rival's public badge counts (all time, past day) are its funnel: read them with `tools/rival-stats`; give our games Welcome, First Rebirth and per-world badges from day 1
+- The whole story: [postmortems/plus-one-paper-planes](../postmortems/plus-one-paper-planes/)
+
 ## Working together
 - [zero-spend-on-dashboards](zero-spend-on-dashboards.md): never spend money or Robux on the Creator Dashboard or in Studio; what's free, what's his
 - [commit-only-your-paths](commit-only-your-paths.md): several sessions in one folder: `git commit -- <paths>`, never `-a` or `add -A`

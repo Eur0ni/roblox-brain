@@ -14,11 +14,15 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
   4. An evaluation: **250 unique plays from "highly engaged" age-checked 16+ players within 60 days** (a real account,
      real playtime, a purchase anywhere on Roblox in the last 60 days), plus a safety review. Progress: the **Audience
      Reach** dashboard. A refundable 50,000 Robux expedited review exists.
+     **On the dashboard (Manage audience, 2026-11-23) the step read "Reach 100 highly engaged players"**, with "You
+     can pay a refundable fee to speed up the review". Trust that page's number over these notes.
 - Questionnaire tips: answer for the most extreme content. Creepy NPCs or ominous music = mild fear; bodies vanishing at
   0 health = mild violence. Declare paid random items (eggs, crates) and confirm the game respects
   `PolicyService` `ArePaidRandomItemsRestricted`. Retake it whenever an update changes an answer.
 - **Do this:** the owner does the ID check, 2FA and fee early; plan the first weeks around the 250 engaged players
   (an Ads Manager campaign with the "Engagement" goal counts toward it).
+- **Until the gate is passed, every ad reaches only 16+ players.** +1 Paper Planes ran ads at launch: 73% of its
+  players were 21+, 0.1% under 13, and a kids' simulator lost them in minutes (`lessons/kids-gate-before-ads.md`).
 
 ## 2. How Home recommends games
 - "Recommended for You" has two steps: **retrieval** (needs just a few plays from anywhere: ads, search, friends, links)
@@ -60,7 +64,8 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
 
 ## 5. Ads (Ads Manager)
 - Campaigns show on Home ("Sponsored") and in search. Goals: **Plays** (widest reach), **Engagement** (highly engaged
-  age-checked players: counts toward the Kids/Select 250, costs more per play, pause it when the 250 is reached),
+  age-checked players: counts toward the Kids/Select gate, costs more per play, pause it when the gate's number
+  is reached),
   Earnings (limited).
 - Bidding is automatic: set a daily or lifetime budget. Up to 10 thumbnails per campaign, compared for you.
 - Ad credits: by card (18+) or from Robux (13+). Review takes about 24 h, then a 24 h "Learning" phase; plays show within

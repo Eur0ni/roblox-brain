@@ -26,6 +26,7 @@ Then ask, if still unknown: a working name, and whether they work alone or with 
 Read `RG/roblox-brain/README.md`, then the files it points to that fit:
 - `genres/<genre>.md` if it exists.
 - `lessons/README.md` (titles), and every lesson that matters for this genre.
+- `postmortems/README.md`: how our earlier launches went; keep its launch checklist in the roadmap.
 - `modules/README.md`: pick the modules this game needs.
 - `assets/models.md`: models whose style fits the vibe.
 Tell the user in 3-5 short bullets what you found and will reuse.
@@ -53,6 +54,9 @@ Search the web for how the most successful Roblox games of this genre work (top 
 their core loop, pacing, retention features, monetization, what players complain about), and
 check Roblox's current monetization rules (paid random items, subscriptions). Use several
 searches in one go. Keep only findings that change the design, each with its source.
+Then run `RG/roblox-brain/tools/rival-stats/rival-stats.ps1 <placeId>` on the 2-3 biggest games of the genre: their
+badges are their funnel (how many reach the first rebirth, world 2...), plus passes and prices, group size, codes and
+how often they update. Put those numbers in the research table as the bar for our first 15 minutes.
 Also read `RG/roblox-brain/platform/` (what Roblox itself teaches: how Home ranks games, the
 Kids/Select gate for under-16s, onboarding, Creator Rewards, invites). The design's onboarding,
 retention and launch plan must follow it, and the technical plan includes `modules/Analytics`

@@ -27,7 +27,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
 - Analytics from the first published build: funnels, economy and custom events only through
   `modules/Analytics` (server only; nothing is sent from Studio). Before launch and when designing
   onboarding, rewards or Robux items, read `roblox-brain/platform/` (what Roblox itself teaches:
-  the Kids/Select gate, how Home ranks games, thumbnails, Creator Rewards, invites).
+  the Kids/Select gate, how Home ranks games, thumbnails, Creator Rewards, invites) and
+  `roblox-brain/postmortems/` (why our launches worked or didn't, and the launch checklist).
 
 ## Rojo and Studio
 - All code lives in `src/`. Rojo (`rojo serve`) copies files into Studio, one way. Never edit
