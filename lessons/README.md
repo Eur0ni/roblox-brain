@@ -193,6 +193,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [launch-measures-the-first-five-minutes](launch-measures-the-first-five-minutes.md): "ready" meant features done, and 12 pull requests in the last 3 days went to feel and depth; 75% left in 5 minutes, 16% rebirthed (the leader: 81%); freeze content, play as a stranger on a phone, the first rebirth ends the tutorial, a weekend test first
 - [ship-a-small-loop-then-a-world-a-week](ship-a-small-loop-then-a-world-a-week.md): the leader is a tiny loop plus one short world a week with a "[W7]" title tag and new codes; we launched big and shipped two worlds at once to players who never saw World 2
 - [a-rivals-badges-are-its-funnel](a-rivals-badges-are-its-funnel.md): a rival's public badge counts (all time, past day) are its funnel: read them with `tools/rival-stats`; give our games Welcome, First Rebirth and per-world badges from day 1
+- An ad plan step by step ($10 thumbnail tests, then one long campaign; set against our launch's 2.4% CTR): [platform/ads-step-by-step](../platform/ads-step-by-step.md)
 - The whole story: [postmortems/plus-one-paper-planes](../postmortems/plus-one-paper-planes/)
 
 ## Working together
@@ -202,6 +203,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [icons-and-thumbnails-taste](icons-and-thumbnails-taste.md): icons speak for themselves; thumbnails illustrated like the "+1" games; let him do avatar likeness
 - [jakubs-laptop](jakubs-laptop.md): it crashes and runs short of memory; Rojo in its own window; Studio fps on the second screen; where files land; Blender renders crawl while a game runs
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
+- [watch-videos-captions-first](watch-videos-captions-first.md): the video skill uses YouTube's captions and skips Gemini, so test the Gemini key on a local clip with no captions; analyze a long video first, then look only at the screens with numbers; a tutorial is one person's (often sponsored) view: check it against our numbers
 - [sounds-belong-to-the-uploader](sounds-belong-to-the-uploader.md): a teammate's uploaded sounds are silent in the owner's game; upload on the owner's account or share them
 - [after-a-crash-read-the-session-log](after-a-crash-read-the-session-log.md): after a crash, the cut-off session's `.jsonl` in `~/.claude/projects/` shows the task and the step it died on; push what survived first, keep checks light
 - [first-value-is-not-a-change](first-value-is-not-a-change.md): a window that opens when a count goes up opened on every rejoin, because the saved count arrives after the screen is made; the first value only sets the count

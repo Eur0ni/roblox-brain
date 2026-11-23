@@ -74,6 +74,8 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
 - Ad credits: by card (18+) or from Robux (13+). Review takes about 24 h, then a 24 h "Learning" phase; plays show within
   48 h. Watch impressions, CTR, plays, **cost per play**, playtime, earnings.
 - Ad links can carry launch data (`Player:GetJoinData()`) for a welcome reward.
+- **How to spend it, step by step** (test thumbnails with $10 ads first, then one long daily campaign):
+  [ads-step-by-step.md](ads-step-by-step.md).
 
 ## 6. Launch and updates
 - Before release: invite up to 10 testers. Then a **weekend public test** with "Exclude from recommendations" on, to
