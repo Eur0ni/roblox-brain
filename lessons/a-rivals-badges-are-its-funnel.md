@@ -2,8 +2,8 @@
 
 **What happened:** we wanted to compare +1 Paper Planes with the game that worked ("+1 Plane Throw"), but its analytics
 are private. Its badges aren't: Roblox's public badge data says how many players earned each one, all time and in the
-last day. Its badges are Welcome, First Rebirth and one per world, so they gave its funnel: of 8,162 new players on one
-day, 81% rebirthed and 41% reached World 2. Ours: 16% and 3.5%. Our game had **no badges at all**, so nobody could read
+last day. Its badges are Welcome, First Rebirth and one per world, so they gave its funnel: of the 2.39 million players with its
+Welcome badge, 85% got First Rebirth and 36% World 2 (those badges were made the same day, so the shares are fair). Ours: 16% and 3.5%. Our game had **no badges at all**, so nobody could read
 ours the same way, and players had no badge to chase.
 
 **Rule:**

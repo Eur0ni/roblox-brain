@@ -13,14 +13,14 @@ From `git log` of the live game (`Zrzy69/Airplanes`, folder `RobloxGames/Airplan
 - **Advised in our own docs and not done:** a weekend public test with "Exclude from recommendations" to measure D1 and
   session time first (`docs/ANALYTICS.md` part 4.7); D1 and session time at the middle of similar games before buying
   ads (part 3); plan the first weeks around the Kids/Select engaged players (part 4.1).
-- Every test so far had been played on the owners' accounts, which have Auto Throw for free and the group pet (+60%):
-  nobody had felt the first minutes as a stranger (`lessons/test-as-a-new-player-not-an-owner.md`).
+- The tests in the docs had been played on the owners' accounts, which have Auto Throw for free and the group pet
+  (+60%): as far as the docs show, nobody had felt the first minutes as a stranger (`lessons/test-as-a-new-player-not-an-owner.md`).
 
 ## The size of it
 - Live game: **36 pull requests, 131 commits**, 10,278 lines added and 753 removed in `src/` and `tools/`. The Luau in
   `src/` went from 219 files / 42,467 lines to 255 files / 50,530 lines.
 - Update folder: World 4 (Time Rift, the Chrono Rex, 12 pets, 4 eggs, 5 targets, planes 31-40, a clock tower, catapults),
-  World 5 (Music Land, the Maestro Mantis, planes 41-50), daily quests, the Thanksgiving event, 18 languages, worlds that
+  World 5 (Music Land, the Maestro Mantis, planes 41-50), daily quests, the Thanksgiving event, the game's own translations (18 languages), worlds that
   load on demand: about 25,000 more lines. Released 2026-11-23 13:00 CET.
 
 ## Day by day
@@ -86,7 +86,7 @@ Robux offers. **PAGE** = marketing, the page, update hype. **MEASURE** = analyti
 | live #204, #205, #206 | ADMIN events in every server, owner announcements with a [DEV] tag, admin x2 boosts as server events | OWNERS |
 | update | **World 4** (Time Rift, the Chrono Rex) and **World 5** (Music Land, the Maestro Mantis), new pets, eggs, targets and 20 planes, Robux planes 599 and 699 | LATER, MONEY |
 | update | **Daily quests** (3 a day) and a new free gift window; **the Thanksgiving event** (a quest: talk to the Turkey, beat any 3 bosses; the Turkey pet; World 1 in autumn) | NEW and LATER (the quest needs 3 boss wins) |
-| update | **18 languages**; worlds load on demand (less to download) | NEW |
+| update | **The game's own translations** for 18 languages (Roblox's automatic translation was already on); worlds load on demand (less to download) | NEW |
 | page | Renamed "[🦃 THANKSGIVING] +1 Paper Planes", a Thanksgiving thumbnail and icon | PAGE |
 
 ## The tally (the live game's 32 feature pull requests)
@@ -110,7 +110,7 @@ The update folder's work was almost all LATER: two worlds that 96.5% of players 
 - **The first-minute fixes came after real players showed the problem** (the free egg 5 hours after the publish, the 13
   fixes the next day). That routine was good. It would have been better before launch, from a weekend test.
 - **The 13 fixes didn't move the first rebirth** in the first mixed week (17.8% in the first 24 hours, 16.1% over 7
-  days), because the biggest cause wasn't in the game: 99.7% of the players were 16+ and 73% were adults.
+  days), probably because the biggest cause wasn't in the game: 99.7% of the players were 16+ and 73% were adults.
 - **On day 3 the biggest update went to the end of the game.** Worlds 4 and 5 took about 25,000 lines, for an audience
   where 3.5% reached World 2. The leader adds one small world a week.
 - **Owners' tools took as many pull requests as the first 10 minutes** (5 and 5). They're useful (gifts, admin

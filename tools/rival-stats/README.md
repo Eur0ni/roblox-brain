@@ -20,7 +20,7 @@ The place id is the number in the game's link: `roblox.com/games/<placeId>/...`.
   onboarding funnel we can see. Read the **past day** column: a badge made later has fewer all-time players.
 
 ## What it found the first time (2026-11-23)
-"+1 Plane Throw" (the leader of our genre): 81% of a day's new players rebirth, 41% reach World 2, x2 Power costs 3
+"+1 Plane Throw" (the leader of our genre): 85% of its players rebirth and 36% reach World 2 (all time), x2 Power costs 3
 Robux, 249,180 group members. Ours: 0 badges, so the same view needs the Creator Dashboard (16% rebirth, 3.5% World 2).
 The whole story: [postmortems/plus-one-paper-planes](../../postmortems/plus-one-paper-planes/).
 

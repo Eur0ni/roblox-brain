@@ -33,8 +33,8 @@ An ad doesn't make a game big. It brings the first plays that get the game into 
 - He usually spends **200-300 ad credits** on a game. A goal: about **10,000 visits from ads**; by then Home usually
   starts recommending the game. A good game gets there sooner, a weak one later.
 - **A kids' game:** he splits it **half Plays, half Engagement** ("Qualify for Kids & Select") to open the game to
-  under-16s, and thinks Plays alone reach the engaged-player count anyway. **Our launch says otherwise:** 1,187 ad
-  players, most of them from Plays, gave 31 of the 100 in three days. Whether the gate's own goal does better is not
+  under-16s, and thinks Plays alone reach the engaged-player count anyway. **Our launch can't settle it:** both goals
+  ran together, and 1,187 ad players gave 31 of the 100 in three days (about $2 of ads each). Whether the gate's own goal does better is not
   proven yet: test the two goals one at a time, 2 days each, and write down how much the count rises
   ([ads-for-the-kids-gate](../lessons/ads-for-the-kids-gate.md)).
 
@@ -56,7 +56,7 @@ once most players come from Home.
 first minutes before the big campaign ([launch-measures-the-first-five-minutes](../lessons/launch-measures-the-first-five-minutes.md)).
 
 ## Next to our own numbers (+1 Paper Planes, 2026-11-20 to 22)
-- About 2,090 clicks from 85,667 views: **2.4% CTR**. Over his 2% floor, under the 4-5% a kids' game can reach. A
+- 3,274 clicks from 120,739 views (Ads Manager, 2026-11-23): **2.7% clicked**, the best picture 2.9%. Over his 2% floor, under the 4-5% a kids' game can reach. A
   round of $10 thumbnail tests first could have bought more players for the same money.
 - 1,187 players from ads, and 3 of 4 left within 5 minutes: as he says, ad players' numbers look bad. Read our D1 and
   playtime by source before deciding the game is weak.

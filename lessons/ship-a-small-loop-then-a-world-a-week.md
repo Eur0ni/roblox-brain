@@ -1,9 +1,9 @@
 # Ship a small loop, then a world a week
 
 **What happened:** the leader of the "+1" plane genre ("+1 Plane Throw", made 2026-09-26) is train, throw, eggs, planes,
-worlds, rebirth and offline training: nothing else. It added a world about every 7 days (World 4 on 10-17, World 5 on
-10-24, World 6 on 10-30, Worlds 7-8 on 11-07, World 9 on 11-14, World 10 on 11-21), put the newest one in its title
-("[W5]", "[W7]", "[W10]"), and swapped its codes each time. 41% of a day's new players reach its World 2.
+worlds, rebirth and offline training: nothing else. It added a world about every 7 days (going by its badges: World 4 on
+10-17, World 5 on 10-24, World 6 on 10-30, Worlds 7-8 on 11-07, World 9 on 11-14, World 10 on 11-21), put the newest one in its title
+("[W5]", "[W7]", "[W10]"), and swapped its codes each time. About 36% of its players reach World 2 (41% in its last day).
 +1 Paper Planes launched with 3 long worlds, 3 bosses with arenas and cutscenes, items, a wheel, 4 leaderboards and a
 streak (about 50,000 lines), where 3.5% reached World 2. Three days later it shipped Worlds 4 and 5 at once (about
 25,000 more lines) to players who mostly never saw World 2.
