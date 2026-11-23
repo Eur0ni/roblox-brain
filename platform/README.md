@@ -16,8 +16,8 @@ add `.md` to its address, and `https://create.roblox.com/docs/llms.txt` lists th
 1. **A new game reaches only age-checked players 16+.** Reaching Kids (5-8) and Select (9-15) takes the owner's ID check
    and 2FA, the full Maturity & Compliance questionnaire, a refundable fee, and 250 plays from engaged 16+ players in 60
    days (the dashboard asked for 100 in November 2026). Plan the launch around it from day one
-   ([discovery-and-launch.md](discovery-and-launch.md)). Ads (the "Qualify for Kids & Select" goal) are how a new game gets there:
-   +1 Paper Planes' first 1,239 players gave only 31 ([the postmortem](../postmortems/plus-one-paper-planes/)).
+   ([discovery-and-launch.md](discovery-and-launch.md)). Ads are how a new game gets there: +1 Paper
+   Planes' plain Plays ads brought about 10 counted players a day, about $1.50 each ([the postmortem](../postmortems/plus-one-paper-planes/)).
 2. **Home recommendations rank on per-player averages:** play-through rate, first-play bounce (leaving in 1-3 min),
    come-back days (D1, D2-7, D8-28), playtime (capped at 60 min a day), days played with friends, spending.
 3. **Measure from the first published build:** the onboarding funnel shows where new players quit. Use

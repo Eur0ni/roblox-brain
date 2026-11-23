@@ -1,33 +1,46 @@
-# Ads for the Kids/Select gate: only engaged players who stay count
+# Ads for the Kids/Select gate: log the count, and plain Plays ads can do it
 
 **What happened:** Roblox shows a new game only to age-checked players **16+** until it reaches Kids (5-8) and Select
 (9-15). The last step is **"Reach 100 highly engaged players"** (Manage audience; 250 in Roblox's docs, 100 on the
-dashboard in November 2026). A new game can't find those players by itself, so +1 Paper Planes ran Sponsored Ads at
-launch (2026-11-20 to 22: 85,667 views, about 2,090 clicks, 1,187 players from ads, 1,239 players in all). That was the
-right plan. But on 2026-11-23 **only 31 of the 100 had counted.** A player counts only if they're an age-checked 16+
-account with real playtime and a purchase anywhere on Roblox in the last 60 days. Ours were 73% 21+, and 3 of 4 left
-within 5 minutes, so few played long enough to count. Two campaigns ran (Ads Manager, read 2026-11-23; its reports
-covered only Nov 20-21): **Plays** ($15 a day, still running until Nov 26: 591 plays at **$0.080** a play) and
-**"Qualify for Kids & Select"** ($16 a day, one day, then paused: 127 plays at **$0.115** a play). So the gate's own
-goal cost only 1.44x as much per play, and 48% of its clicks became plays (Plays: 20%). But its players played
-no longer (5.2 minutes a play, Plays 5.1), and Roblox doesn't say which campaign the 31 came from, so it is **not
-proven** that its players count more often. And while the gate stays shut, every ad keeps bringing 16+ players to a game made for
-kids 9-15.
+dashboard in November 2026). A highly engaged player is an age-checked 16+ account with real playtime and a purchase
+anywhere on Roblox in the last 60 days (Roblox's docs). A new game can't find them by itself, so +1 Paper Planes ran two
+campaigns from launch (2026-11-20):
+
+| Campaign | Goal | Budget | Ran | Per play (Ads Manager, Nov 20-21) |
+|---|---|---|---|---:|
+| Launch campaign | **Plays** | $15 a day | 20.11 15:30 to 26.11 | $0.080 (591 plays) |
+| Qualify for Kids and Select campaign | **Qualify for Kids & Select** | $16 a day | 21.11 00:30 to 22.11 about 11:00 | $0.115 (127 plays) |
+
+Roblox shows only the count, never who counted or which campaign brought them. Claude first guessed the Kids & Select
+goal would be cheaper per counted player (it's made for the gate, and 48% of its clicks became plays against 20%).
+**Zrzy69 had logged the count with the time, and it said the opposite:**
+
+| Reading | Count | Running |
+|---|---:|---|
+| Sat 21.11 9:00 | 9 | both |
+| Sun 22.11 7:00 | 15 | both |
+| Sun 22.11 12:00 | 19 | Plays only (Kids & Select paused about 11:00) |
+| Sun 22.11 18:00 | 26 | Plays only |
+| Mon 23.11 4:00 | 27 | Plays only |
+| Mon 23.11 18:00 | 31 | Plays only |
+
+Both running: +10 in 27 hours (8.9 a day). **Plays alone: +12 in 30 hours (9.6 a day), about $1.56 a counted player**
+at its $15 budget. Pausing Kids & Select didn't slow the count, so it added nothing we could see, and its players
+played no longer either (5.2 against 5.1 minutes a play). Nights were slow (+1 from 18:00 to 4:00 Prague time).
+Careful: small numbers, and Roblox may add a player to the count some hours after they played.
 
 **Rule:**
 - Do the owner's steps (ID check, 2-step verification, questionnaire, fee) in the first week of the project, so the
-  gate is only waiting for players at launch.
-- **Ads are how to get the 100.** Judge a goal by **counted players per dollar** (how much the Manage audience count
-  rises), not by views or players per dollar. Plays brings more players per dollar (12.6 against 8.7); the goal made
-  for the gate, **"Qualify for Kids & Select"** (older docs call it Engagement), should bring more of the right ones.
-  Plays at $0.08 and at best 1 counted in 40 is $3.20 a counted player; Kids & Select at $0.115 wins if more than
-  1 in 28 of its players counts. **Test it: one goal at a time, 2 days each, the count written down every day.**
-  Write down each campaign's goal, budget and dates. Pause at the target.
+  gate only waits for players at launch.
+- **Ads are how to get the 100, and plain Plays ads can do it.** Ours brought about 10 counted players a day for $15
+  (about $1.50 each), as many as with the Kids & Select campaign on top. Don't pay more per play for a goal unless a
+  count log shows it moves the count faster.
+- **Log the Manage audience count with the date and time, 2-3 times a day, and which campaigns ran.** That log is the
+  only way to see which ad works. Change one thing at a time. Check the real spend for each stretch once Ads Manager's
+  reports catch up (they ran days behind).
 - **Fix the first 5 minutes before the ads** (`launch-measures-the-first-five-minutes.md`): a player who leaves in a
   minute doesn't count, so the longer players stay, the fewer ad players it takes.
 - Add friends and family 16+ who really play (and have bought something on Roblox recently).
-- Run one goal at a time and read the count on Manage audience (and the ages on Demographics) every day, so you know
-  which campaign moves it. If the count barely moves, change the goal or the first minutes before spending more.
-- A refundable fee can speed up the review: that's money, so it's only the owners' call.
+- Pause the ads at the target. A refundable fee can speed up the review: that's money, so it's only the owners' call.
 
-Related: `platform/discovery-and-launch.md` part 1, `postmortems/plus-one-paper-planes/`.
+Related: `platform/discovery-and-launch.md` part 1, `postmortems/plus-one-paper-planes/our-numbers.md`.

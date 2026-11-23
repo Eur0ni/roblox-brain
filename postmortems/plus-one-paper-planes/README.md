@@ -48,8 +48,9 @@ players any other way. But **only 31 of our 1,239 players counted.** A player co
 5 minutes. Meanwhile the game could only be shown to 16+ players: 73% of ours were 21 or older. A "+1" simulator with
 eggs and big numbers is made for kids 9-15, so most of them tried it and left, which explains much of the 5-minute
 drop and the 1-5% day-1 return. Two campaigns ran: a **Plays** one (from launch, $15 a day, still running on 23.11: $0.080 a
-play) and a **"Qualify for Kids & Select"** one (one day, 21.11, then paused: $0.115 a play). Roblox doesn't say which
-one brought the 31.
+play) and a **"Qualify for Kids & Select"** one (21.11 00:30 to 22.11 about 11:00: $0.115 a play). Zrzy69's timed log
+of the count (9, 15, 19, 26, 27, 31 from 21.11 to 23.11) shows it rose just as fast after Kids & Select was paused:
+the plain Plays ads bring about 10 counted players a day, about $1.50 each.
 **Lesson:** [ads-for-the-kids-gate](../../lessons/ads-for-the-kids-gate.md).
 
 ### 2. Three of four new players left within 5 minutes, before the first rebirth
@@ -121,9 +122,9 @@ update in 3 days.
 ## What to do now in this game (for the owners to decide)
 1. **Keep going for the 100 highly engaged players (31 now), with ads that find them.** "Highly engaged" = an
    age-checked 16+ real account with real playtime and a purchase anywhere on Roblox in the last 60 days. The Plays
-   campaign is still running ($15 a day until 26.11) and brings mostly adults; the paused "Qualify for Kids & Select"
-   campaign cost only 1.44x as much per play. Which one brings more counted players per dollar
-   isn't known yet: test one at a time, 2 days each, writing down the count every day (the owners' call). Do step 2
+   campaign alone brings about 10 a day (about $1.50 each; Kids & Select added nothing visible), so keep it: at that
+   pace the last 69 take about 7 days, and it ends 26.11, so it needs a few more days (about $108 in all at $15 a
+   day; the owners' call). Keep logging the count with the time. Do step 2
    alongside it: the longer players stay, the more of them count. Roblox also offers a refundable fee to speed
    up the review: that's money, so it's only the owners' choice.
 2. **Make the first rebirth the end of the tutorial**, within about 90 seconds, guided step by step. Aim for 60%+ of

@@ -19,9 +19,9 @@ The numbers to beat come from the leader of our genre ([the-leader.md](the-leade
       count; it was 250 in Roblox's docs, 100 on the dashboard in November 2026). Highly engaged = an age-checked 16+
       account with real playtime and a purchase anywhere on Roblox in the last 60 days. Until it's done, the game is
       shown only to players 16+.
-- [ ] **Ads are how to get them.** Test the "Qualify for Kids & Select" goal (made for the gate) against Plays, one at
-      a time, 2 days each, and judge by how much the Manage audience count rises per dollar, not by players per
-      dollar. Ours: $0.115 against $0.080 a play; 1,239 players and 31 counted. Pause at 100.
+- [ ] **Ads are how to get them.** Plain Plays ads worked for us: about 10 counted players a day for $15 (about $1.50
+      each), no faster with the Kids & Select goal on top. Log the Manage audience count with the time 2-3 times a
+      day and which campaigns ran; change one thing at a time. Pause at 100.
 - [ ] **The first 5 minutes fixed before the ads** (section 3): a player who leaves in a minute doesn't count, so the
       longer players stay, the fewer ad players it takes. Add friends and family 16+ who really play.
 - [ ] Write down every ad's goal, budget and dates next to its results.

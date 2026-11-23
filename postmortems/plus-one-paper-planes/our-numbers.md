@@ -56,20 +56,36 @@ Only the winner had enough views to trust. That table was an earlier snapshot; A
 | Campaign | Goal | Budget and dates | Spent | Views | Clicks | Plays | Per play | Clicks > plays | Playtime a play |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | Launch campaign | Plays, all players | $15 a day, 20.11 15:30 to 26.11; **still running** on 23.11 | $47.03 | 107,651 (2.8% clicked) | 3,010 | 591 | **$0.080** | 20% | 5.1 min |
-| Qualify for Kids and Select campaign | **Qualify for Kids & Select**, all players | $16 a day, 21.11 to 25.11; **paused** after one day | $14.65 | 13,088 (2.0%) | 264 | 127 | **$0.115** | **48%** | 5.2 min |
+| Qualify for Kids and Select campaign | **Qualify for Kids & Select**, all players | $16 a day, 21.11 00:30, **paused** 22.11 about 11:00 | $14.65 | 13,088 (2.0%) | 264 | 127 | **$0.115** | **48%** | 5.2 min |
 | **Both** | | | **$61.68** | 120,739 | 3,274 | 718 | $0.086 | 22% | 5.1 min |
 
 - The gate's own goal cost **1.44x as much per play**, not many times more, and nearly half its clicks became plays.
-  But its players played no longer (5.2 against 5.1 minutes a play), so it is not proven that more of them count.
+  But its players played no longer (5.2 against 5.1 minutes a play).
 - Plays brought more people for the money: 2,289 views and 12.6 players a dollar, against 893 and 8.7.
 - The best picture in each: Plays $0.078 a play (544 plays), Kids & Select $0.094 (94 plays).
 - Ad players spent 30 Robux in all (10 and 20).
-- Roblox doesn't say which campaign the 31 counted players came from. **Money per counted player:** at most 31
-  counted for $61.68 or more means at least $2 each. Plays at about 1 counted in 40 (its best case: all 31 from its
-  players) is $3.20 a counted player; the Kids & Select goal at $0.115 a play is cheaper if more than 1 in 28 of its
-  players counts.
-- A free test: while only the Plays campaign runs (until 26.11), read the count on Manage audience each day. If it
-  hardly moves, Plays players almost never count.
+
+## The highly engaged count, hour by hour (Zrzy69's log)
+
+Manage audience shows only today's count, so Zrzy69 wrote it down with the time:
+
+| Reading | Count | Running |
+|---|---:|---|
+| Sat 21.11 9:00 | 9 | both |
+| Sun 22.11 7:00 | 15 | both |
+| Sun 22.11 12:00 | 19 | Plays only (Kids & Select paused about 11:00) |
+| Sun 22.11 18:00 | 26 | Plays only |
+| Mon 23.11 4:00 | 27 | Plays only |
+| Mon 23.11 18:00 | 31 | Plays only |
+
+- Both running: +10 in 27 hours (8.9 a day). **Plays alone: +12 in 30 hours (9.6 a day), about $1.56 a counted
+  player** at its $15 budget. Pausing Kids & Select didn't slow the count.
+- Nights are slow: +1 from 18:00 to 4:00 (Prague time), +7 from 12:00 to 18:00.
+- At 9.6 a day the 69 still missing take about 7 more days (about $108 at $15 a day); the Plays campaign ends 26.11.
+- Careful: small numbers, Roblox may add a player some hours after they played, and the real spend for each stretch
+  shows only when Ads Manager's reports catch up.
+- Before this log, Claude guessed from one reading (31) that the Kids & Select goal would be cheaper per counted
+  player. The log showed it wasn't: `lessons/one-reading-cant-pick-a-winner.md`.
 
 ## Who the players were (Demographics, monthly active users 698 on 2026-11-21)
 
