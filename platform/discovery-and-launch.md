@@ -22,8 +22,8 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
 - **Do this:** the owner does the ID check, 2FA and fee early; plan the first weeks around the 250 engaged players
   (an Ads Manager campaign with the "Engagement" goal counts toward it).
 - **Ads are how a new game reaches the gate, but only engaged players who stay count.** +1 Paper Planes ran ads at
-  launch for it: 1,239 players, 31 counted; 73% were 21+ and most left in minutes. Use the Engagement goal and fix the
-  first minutes before the ads (`lessons/ads-for-the-kids-gate.md`).
+  launch for it: 1,239 players, 31 counted; 73% were 21+ and most left in minutes. Use the "Qualify for Kids & Select" goal and fix
+  the first minutes before the ads (`lessons/ads-for-the-kids-gate.md`).
 
 ## 2. How Home recommends games
 - "Recommended for You" has two steps: **retrieval** (needs just a few plays from anywhere: ads, search, friends, links)
@@ -68,6 +68,8 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
   age-checked players: counts toward the Kids/Select gate, costs more per play, pause it when the gate's number
   is reached),
   Earnings (limited).
+- **In November 2026 Ads Manager called the gate's goal "Qualify for Kids & Select".** +1 Paper Planes paid $0.115 a
+  play for it against $0.080 for Plays (1.44x), and 48% of its clicks became plays (Plays: 20%).
 - Bidding is automatic: set a daily or lifetime budget. Up to 10 thumbnails per campaign, compared for you.
 - Ad credits: by card (18+) or from Robux (13+). Review takes about 24 h, then a 24 h "Learning" phase; plays show within
   48 h. Watch impressions, CTR, plays, **cost per play**, playtime, earnings.

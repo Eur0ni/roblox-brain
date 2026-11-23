@@ -19,8 +19,9 @@ The numbers to beat come from the leader of our genre ([the-leader.md](the-leade
       count; it was 250 in Roblox's docs, 100 on the dashboard in November 2026). Highly engaged = an age-checked 16+
       account with real playtime and a purchase anywhere on Roblox in the last 60 days. Until it's done, the game is
       shown only to players 16+.
-- [ ] **Ads are how to get them: the Engagement goal** (it looks for exactly the players who count; pause at 100).
-      Our launch ads brought 1,239 players and 31 counted.
+- [ ] **Ads are how to get them: the "Qualify for Kids & Select" goal** (it looks for exactly the players who count;
+      pause at 100). Ours cost $0.115 a play against $0.080 for Plays: judge by money per counted player. Our launch
+      ads brought 1,239 players and 31 counted. One goal at a time, the count read every day.
 - [ ] **The first 5 minutes fixed before the ads** (section 3): a player who leaves in a minute doesn't count, so the
       longer players stay, the fewer ad players it takes. Add friends and family 16+ who really play.
 - [ ] Write down every ad's goal, budget and dates next to its results.
