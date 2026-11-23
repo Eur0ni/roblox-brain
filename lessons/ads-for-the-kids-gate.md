@@ -9,17 +9,20 @@ account with real playtime and a purchase anywhere on Roblox in the last 60 days
 within 5 minutes, so few played long enough to count. Two campaigns ran (Ads Manager, read 2026-11-23; its reports
 covered only Nov 20-21): **Plays** ($15 a day, still running until Nov 26: 591 plays at **$0.080** a play) and
 **"Qualify for Kids & Select"** ($16 a day, one day, then paused: 127 plays at **$0.115** a play). So the gate's own
-goal cost only 1.44x as much per play, and 48% of its clicks became plays (Plays: 20%). Roblox doesn't say which
-campaign the 31 came from. And while the gate stays shut, every ad keeps bringing 16+ players to a game made for
+goal cost only 1.44x as much per play, and 48% of its clicks became plays (Plays: 20%). But its players played
+no longer (5.2 minutes a play, Plays 5.1), and Roblox doesn't say which campaign the 31 came from, so it is **not
+proven** that its players count more often. And while the gate stays shut, every ad keeps bringing 16+ players to a game made for
 kids 9-15.
 
 **Rule:**
 - Do the owner's steps (ID check, 2-step verification, questionnaire, fee) in the first week of the project, so the
   gate is only waiting for players at launch.
-- **Ads are how to get the 100.** Use the goal made for it, **"Qualify for Kids & Select"** (older docs call it
-  Engagement), until the count is reached, then pause it. Judge a goal by **money per counted player**, not per play:
-  Plays at $0.08 and about 1 counted in 40 (its best case) is $3.20 a counted player; the Kids & Select goal at
-  $0.115 wins if more than 1 in 28 of its players counts. Write down each campaign's goal, budget and dates.
+- **Ads are how to get the 100.** Judge a goal by **counted players per dollar** (how much the Manage audience count
+  rises), not by views or players per dollar. Plays brings more players per dollar (12.6 against 8.7); the goal made
+  for the gate, **"Qualify for Kids & Select"** (older docs call it Engagement), should bring more of the right ones.
+  Plays at $0.08 and at best 1 counted in 40 is $3.20 a counted player; Kids & Select at $0.115 wins if more than
+  1 in 28 of its players counts. **Test it: one goal at a time, 2 days each, the count written down every day.**
+  Write down each campaign's goal, budget and dates. Pause at the target.
 - **Fix the first 5 minutes before the ads** (`launch-measures-the-first-five-minutes.md`): a player who leaves in a
   minute doesn't count, so the longer players stay, the fewer ad players it takes.
 - Add friends and family 16+ who really play (and have bought something on Roblox recently).

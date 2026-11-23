@@ -122,7 +122,8 @@ update in 3 days.
 1. **Keep going for the 100 highly engaged players (31 now), with ads that find them.** "Highly engaged" = an
    age-checked 16+ real account with real playtime and a purchase anywhere on Roblox in the last 60 days. The Plays
    campaign is still running ($15 a day until 26.11) and brings mostly adults; the paused "Qualify for Kids & Select"
-   campaign cost only 1.44x as much per play. Switching from the first to the second is the owners' call. Do step 2
+   campaign cost only 1.44x as much per play. Which one brings more counted players per dollar
+   isn't known yet: test one at a time, 2 days each, writing down the count every day (the owners' call). Do step 2
    alongside it: the longer players stay, the more of them count. Roblox also offers a refundable fee to speed
    up the review: that's money, so it's only the owners' choice.
 2. **Make the first rebirth the end of the tutorial**, within about 90 seconds, guided step by step. Aim for 60%+ of
