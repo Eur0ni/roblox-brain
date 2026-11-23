@@ -60,6 +60,8 @@ Only the winner had enough views to trust. That table was an earlier snapshot; A
 | **Both** | | | **$61.68** | 120,739 | 3,274 | 718 | $0.086 | 22% | 5.1 min |
 
 - The gate's own goal cost **1.44x as much per play**, not many times more, and nearly half its clicks became plays.
+  But its players played no longer (5.2 against 5.1 minutes a play), so it is not proven that more of them count.
+- Plays brought more people for the money: 2,289 views and 12.6 players a dollar, against 893 and 8.7.
 - The best picture in each: Plays $0.078 a play (544 plays), Kids & Select $0.094 (94 plays).
 - Ad players spent 30 Robux in all (10 and 20).
 - Roblox doesn't say which campaign the 31 counted players came from. **Money per counted player:** at most 31
