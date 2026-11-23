@@ -11,19 +11,19 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
   2. The full **Maturity & Compliance questionnaire** with a Minimal or Mild result. Moderate reaches Select and 16+ only.
      Without it, the game is restricted for everyone.
   3. 2 months of Roblox Plus/Premium, **or** a refundable 1,000 Robux fee.
-  4. An evaluation: **250 unique plays from "highly engaged" age-checked 16+ players within 60 days** (a real account,
-     real playtime, a purchase anywhere on Roblox in the last 60 days), plus a safety review. Progress: the **Audience
-     Reach** dashboard. A refundable 50,000 Robux expedited review exists.
-     **On the dashboard (Manage audience, 2026-11-23) the step read "Reach 100 highly engaged players"**, with "You
-     can pay a refundable fee to speed up the review". Trust that page's number over these notes.
+  4. An evaluation: **100 unique plays by highly engaged, age-checked players within 60 days** (Roblox's docs on
+     2026-11-23; they said 250 on 2026-11-12). Highly engaged = enough account age, playtime in the game and a purchase
+     anywhere on Roblox in the last 60 days; "evaluated hourly". Plus a safety review. Progress: Creator Hub > the game >
+     **Manage audience**. A separate **expedited review** costs a refundable 50,000 Robux (docs, 2026-11-23).
 - Questionnaire tips: answer for the most extreme content. Creepy NPCs or ominous music = mild fear; bodies vanishing at
   0 health = mild violence. Declare paid random items (eggs, crates) and confirm the game respects
   `PolicyService` `ArePaidRandomItemsRestricted`. Retake it whenever an update changes an answer.
-- **Do this:** the owner does the ID check, 2FA and fee early; plan the first weeks around the 250 engaged players
-  (an Ads Manager campaign with the "Engagement" goal counts toward it).
+- **Do this:** the owner does the ID check, 2FA and fee early; plan the first weeks around the 100 engaged players
+  (Ads Manager's "Qualify for Kids and Select" goal looks for exactly them and stops by itself at the threshold).
 - **Ads are how a new game reaches the gate, but only engaged players who stay count.** +1 Paper Planes ran ads at
-  launch for it: 1,239 players, 31 counted; 73% were 21+ and most left in minutes. Use the "Qualify for Kids & Select" goal and fix
-  the first minutes before the ads (`lessons/ads-for-the-kids-gate.md`).
+  launch for it: 31 counted from 1,239 players in 3 days, about $2 of ads each; 73% were 21+ and most left in minutes.
+  Log the count with the time, test one ad goal at a time, and fix the first minutes before the ads
+  (`lessons/ads-for-the-kids-gate.md`, [ads-what-we-learned.md](ads-what-we-learned.md)).
 
 ## 2. How Home recommends games
 - "Recommended for You" has two steps: **retrieval** (needs just a few plays from anywhere: ads, search, friends, links)
@@ -64,12 +64,12 @@ Docs: `production/discovery`, `discovery-faq`, `production/publishing/kids-and-s
   Names, descriptions and in-game text get translated; search understands every supported language.
 
 ## 5. Ads (Ads Manager)
-- Campaigns show on Home ("Sponsored") and in search. Goals: **Plays** (widest reach), **Engagement** (highly engaged
-  age-checked players: counts toward the Kids/Select gate, costs more per play, pause it when the gate's number
-  is reached),
-  Earnings (limited).
-- **In November 2026 Ads Manager called the gate's goal "Qualify for Kids & Select".** +1 Paper Planes paid $0.115 a
-  play for it against $0.080 for Plays (1.44x), and 48% of its clicks became plays (Plays: 20%).
+- Campaigns show on Home ("Sponsored") and in search. Goals (docs, 2026-11-23): **Plays** (the most players),
+  **Qualify for Kids and Select** (highly engaged age-checked players whose sessions count toward the Kids/Select
+  threshold; stops by itself once reached; older notes called it Engagement), (limited) **Earnings**.
+- +1 Paper Planes, same finished days: Plays about 3 cents a player, Qualify for Kids and Select about 11.5 cents (2-4
+  times as much), its players no longer in the game. Whether it counts more players per dollar isn't proven: run one
+  goal at a time ([ads-what-we-learned.md](ads-what-we-learned.md)).
 - Bidding is automatic: set a daily or lifetime budget. Up to 10 thumbnails per campaign, compared for you.
 - Ad credits: by card (18+) or from Robux (13+). Review takes about 24 h, then a 24 h "Learning" phase; plays show within
   48 h. Watch impressions, CTR, plays, **cost per play**, playtime, earnings.

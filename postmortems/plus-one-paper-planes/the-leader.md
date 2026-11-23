@@ -29,7 +29,7 @@ Roblox's web data read with [tools/rival-stats](../../tools/rival-stats/) on 202
 | 2026-10-12 | Badges made: Welcome, First Rebirth, World 2, World 3 |
 | 2026-10-17 | World 4 badge |
 | 2026-10-23 | **First on Roblox's charts** (Up-and-Coming), day 27. Codes HYP3, WEEE, 1KLIKES in the description |
-| 2026-10-24 | World 5 badge; the name is "[W5] +1 Paper Plane" |
+| 2026-10-24 | World 5 badge (the name was "[W5] +1 Paper Plane" until 10-28) |
 | 2026-10-28 | Renamed "[🎃] +1 Paper Plane" for Halloween |
 | 2026-10-30 | World 6 badge |
 | 2026-11-05 | Renamed "[W7] +1 Paper Plane". New code TWINKLE, the old three out. **Passed 1,000 players at once** |
@@ -38,14 +38,15 @@ Roblox's web data read with [tools/rival-stats](../../tools/rival-stats/) on 202
 | 2026-11-21 | World 10 badge |
 | 2026-11-23 | "[W10] +1 Plane Throw", codes CANDY, SLINGSHOT, TWINKLE, a candy-themed icon |
 
-**A new world about every 7 days, the newest world (or the holiday) always in the title, new codes with each.**
+**A new world about every 7 days (going by the badges), the newest world or the holiday in the title, new codes with each.**
 Code rewards a guide lists: TWINKLE = 2 Eventide Eggs, 3 Win potions and 3 Power potions (15 minutes each);
 2MILVISITS = a Kitsune Egg and 2 + 2 potions. So it has timed x2 potions and eggs players can be given.
 
 ## Its funnel (badges)
 
-A badge's "awarded" count is public, so a rival's badges are its funnel. "Past day" is the fairest view of the game as
-it is now (a badge made later has fewer all-time players).
+A badge's "awarded" count is public, so a rival's badges are its funnel. Welcome, First Rebirth, World 2 and World 3
+were made the same day (2026-10-12), so their all-time shares are a fair funnel. Later badges have fewer all-time
+players: for them the "past day" column is fairer.
 
 | Badge | All time | % of Welcome | Past day | % of Welcome |
 |---|---:|---:|---:|---:|
@@ -62,10 +63,11 @@ it is now (a badge made later has fewer all-time players).
 | World 10 | 326 | 0.01% | 45 | 0.6% |
 
 What it says:
-- **The first rebirth is part of the tutorial.** 4 of 5 new players rebirth, the same day.
-- **Half of the players who rebirth reach World 2 the same day** (3,325 of 6,624), so World 2 must be minutes away, not
-  an hour. Each later world keeps roughly half to two thirds of the one before, down to World 5.
-- **The newest worlds are for the few who stay** (World 6 and later: 1-2% of a day's players). Each weekly world gives
+- **The first rebirth is part of the tutorial**, and about 85% of its players get it (81% in the last day).
+- **About 36% of its players reach World 2** (41% in the last day: half as many as rebirthed that day), so World 2 is
+  probably minutes away, not an hour. In the last day each later world had roughly half to two thirds of the one
+  before, down to World 5.
+- **The newest worlds are for the few who stay** (World 6 and later: 2% or less of a day's players). Each weekly world gives
   those players something new and puts a new tag in the title for everyone else.
 - About 8,000 new players a day still found it on 2026-11-22, two months in.
 
@@ -93,17 +95,17 @@ cutscenes, streaks or boss arenas are mentioned anywhere.
 - **Name:** the same core name for weeks, with a tag in front: the newest world ("[W10]") or the holiday ("[🎃]").
 - **Thumbnails (2):** (1) a bacon-hair avatar throwing a huge red, white and navy paper plane over a desert, speed
   lines, **no text**; (2) "LEVEL 1 / LEVEL 100 / LEVEL 999" with "+1 / +67K / +9.2M" and three planes, from a white
-  paper dart to a red one to a dark galaxy jet. Bright, one idea each, true to the game.
+  paper dart to a red one to a dark galaxy jet. Bright, one idea each.
 - **Icon:** the current world or event's theme (candy on 2026-11-23), the avatar, a big "+1", the plane.
 
 ## What this says about "+1" games
-- The core loop is tiny and instant: train, throw, see a bigger number. The first big reset (rebirth) comes in the
-  first minutes, guided.
+- The core loop is tiny and instant: train, throw, see a bigger number. The first big reset (rebirth) is part of the
+  tutorial.
 - Depth comes as **more worlds, one a week**, each a little bigger in numbers, not as more systems.
 - Pull-back is cheap to build: codes, potions, offline training, badges, a "like and favourite" line, a group.
-- **It's a wave.** The leader went from nothing to 1,000+ players at once in 6 weeks and to about 300 three weeks
-  later, while still shipping a world a week. Arriving after the wave's top (we went public on 2026-11-20) means
-  fighting for what's left.
+- **Maybe a wave.** The leader went from nothing to 1,000+ players at once in 6 weeks (4,873 at its most); we saw
+  about 300 on a Monday afternoon (US), 2026-11-23. One weekday reading isn't a trend: check a chart history before
+  deciding a genre is past its best.
 
 ## What we didn't learn (do it next time)
 Somebody should **play the leader for 15 minutes with a stopwatch** before we design our first 15 minutes: the seconds
