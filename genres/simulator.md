@@ -2,6 +2,19 @@
 
 What we learned making Airplanes (a paper-plane throwing simulator, 2026-11). Add to it with the next simulator.
 
+## What the leader of the "+1" genre does (read first)
+From our launch postmortem ([postmortems/plus-one-paper-planes](../postmortems/plus-one-paper-planes/)), measured
+against "+1 Plane Throw" (5.2M visits in 2 months) with `tools/rival-stats`:
+- **A tiny loop:** train (also offline), throw, Wins, eggs, planes, worlds, rebirth. No bosses or items.
+- **The first rebirth ends the tutorial:** 81% of a day's new players rebirth (ours: 16%).
+- **Short worlds:** 41% of a day's new players reach World 2 (ours: 3.5%).
+- **One new world a week**, the newest in the title ("[W5]", "[W7]", "[W10]"), new codes each time.
+- **Cheap doors:** x2 Power 3 Robux, x2 Wins 29, Auto Throw 29, paid training areas 79 and 499.
+- **Pull-back:** codes (eggs, 15-minute x2 potions), a badge per world, "Like and favourite the game!", a 249,000-member
+  group, offline training.
+- Our extras (bosses, items, cutscenes, boards, a streak) were good, but 84% of players left before the first rebirth
+  and never saw them. Add systems after the first 10 minutes keep players, not before.
+
 ## Rewards
 - **Admin events ("admin abuse")** (Jakub, 2026-11-16): the owners' DEV menu has its own ADMIN tab whose buttons give
   something to **everyone in the server**, with a message that says who did it: x2 Wins, x2 Power or both for 5 more
