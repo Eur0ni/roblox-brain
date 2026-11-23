@@ -39,15 +39,17 @@ Three days is early: the leader needed 27 days to reach Roblox's charts. But the
 
 ## Why it didn't take off (most important first)
 
-### 1. Roblox could only show the game to players 16 and older, and the ads bought adults
+### 1. Kids couldn't see the game yet, and few ad players counted toward opening it to them
 A new game reaches only age-checked players 16+ until Roblox lets it reach Kids (5-8) and Select (9-15). The owner did
 every step (ID, 2-step verification, the questionnaire, the refundable fee) except the last one: **"Reach 100 highly
-engaged players" (31 of 100 on 2026-11-23)**. So every ad impression went to 16+ players, and 73% of our players were
-21 or older. A "+1" simulator with eggs and big numbers is made for kids 9-15. Adults tried it and left: that alone
-explains most of the 5-minute drop and the 1-5% day-1 return.
-We knew about this gate (`platform/discovery-and-launch.md`, written 2026-11-12) but the launch plan didn't wait for
-it, and the ads ran before it.
-**Lesson:** [kids-gate-before-ads](../../lessons/kids-gate-before-ads.md).
+engaged players" (31 of 100 on 2026-11-23)**. The ads were bought for exactly that: a new game can't find those
+players any other way. But **only 31 of our 1,239 players counted.** A player counts only if they're an age-checked
+16+ account with real playtime and a purchase anywhere on Roblox in the last 60 days, and 3 of 4 of ours left within
+5 minutes. Meanwhile the game could only be shown to 16+ players: 73% of ours were 21 or older. A "+1" simulator with
+eggs and big numbers is made for kids 9-15, so most of them tried it and left, which explains much of the 5-minute
+drop and the 1-5% day-1 return. Not written down: whether the campaigns used the **Engagement** goal (it looks for
+exactly the players who count) or the Plays goal (anyone 16+, cheaper, far fewer count).
+**Lesson:** [ads-for-the-kids-gate](../../lessons/ads-for-the-kids-gate.md).
 
 ### 2. Three of four new players left within 5 minutes, before the first rebirth
 The leader's first rebirth is the end of its tutorial: **81-85% of its players get it.** Ours came at about 3:00 and
@@ -116,10 +118,11 @@ update in 3 days.
 - **The best ad worked:** "1 / 50K / 99M" got a 2.7% click rate on 60,510 views.
 
 ## What to do now in this game (for the owners to decide)
-1. **Get through the 16+ gate first: 31 of 100 highly engaged players.** "Highly engaged" = an age-checked 16+ real
-   account with real playtime and a purchase anywhere on Roblox in the last 60 days. Until then, no more "Plays" ads:
-   an ad with the **Engagement** goal counts toward the 100 (pause it at 100). Roblox also offers a refundable fee to
-   speed up the review: that's money, so it's only the owners' choice.
+1. **Keep going for the 100 highly engaged players (31 now), with ads that find them.** "Highly engaged" = an
+   age-checked 16+ real account with real playtime and a purchase anywhere on Roblox in the last 60 days. Use the
+   **Engagement** goal (it looks for exactly those players; dearer per play, pause it at 100), not Plays, and do
+   step 2 alongside it: the longer players stay, the more of them count. Roblox also offers a refundable fee to speed
+   up the review: that's money, so it's only the owners' choice.
 2. **Make the first rebirth the end of the tutorial**, within about 90 seconds, guided step by step. Aim for 60%+ of
    players reaching it (the leader: 81%). Then World 2 for most players inside 10-15 minutes.
 3. **Read one clean week** of the funnel and the 21.11 events (Loaded, First release, Boss left, Robux offer seen) from

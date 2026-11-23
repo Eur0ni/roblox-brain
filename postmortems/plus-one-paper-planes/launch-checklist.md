@@ -15,11 +15,14 @@ The numbers to beat come from the leader of our genre ([the-leader.md](the-leade
 ## 2. The audience gate (Roblox shows a new game only to players 16+)
 - [ ] **The owner's ID check, 2-step verification, the content questionnaire and the Kids & Select fee: done in week 1**,
       not launch week.
-- [ ] **"Reach 100 highly engaged players" done before any "Plays" ads** (Creator Hub > the experience > Manage
-      audience shows the count; it was 250 in Roblox's docs, 100 on the dashboard in November 2026). Highly engaged = an
-      age-checked 16+ account with real playtime and a purchase anywhere on Roblox in the last 60 days.
-- [ ] Until then: friends and family 16+ who really play 30+ minutes, and only ads with the **Engagement** goal (pause
-      at 100). Never fill a kids' game with adults: ours were 73% 21+, and they left.
+- [ ] **A plan for "Reach 100 highly engaged players"** (Creator Hub > the experience > Manage audience shows the
+      count; it was 250 in Roblox's docs, 100 on the dashboard in November 2026). Highly engaged = an age-checked 16+
+      account with real playtime and a purchase anywhere on Roblox in the last 60 days. Until it's done, the game is
+      shown only to players 16+.
+- [ ] **Ads are how to get them: the Engagement goal** (it looks for exactly the players who count; pause at 100).
+      Our launch ads brought 1,239 players and 31 counted.
+- [ ] **The first 5 minutes fixed before the ads** (section 3): a player who leaves in a minute doesn't count, so the
+      longer players stay, the fewer ad players it takes. Add friends and family 16+ who really play.
 - [ ] Write down every ad's goal, budget and dates next to its results.
 
 ## 3. The first 5 minutes (the part that decides everything)
