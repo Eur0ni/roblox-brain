@@ -24,3 +24,11 @@ field take a little more with a shorter round (down to the target's minimum), an
 least the largest field needs, with a cap (8). 10 tractors went from 22-34 health to 6-7, rounds 4.0-4.8 minutes.
 And one round per setup is noisy: the same field and cutters took 140 s here and 245 s in an earlier test, so a
 single short round is a reason to time again, not to resize.
+
+**Then, 2026-11-24 (click-to-snip scissors):** the scissors are the unit every Power and field size is counted in.
+Changing them from "hold" to "one snip per click" moved everything: measured the same way (10 bots, a fresh 256
+field, 45 s, before and after), snipping cut 1.25x what holding did. Instead of retuning every table, the scissors'
+Power became 1.25. The new tool also earned about twice as fast for the scripted new player, so the first tool's
+price had to move (scythe 1,500 to 2,500). Wheel luck moved the time to it from 2:30 (a Flower Field first) to 4:23
+(Green Lawns first): aim the price at average luck, and read when the money passed each candidate price from one
+run's log instead of running once per price.

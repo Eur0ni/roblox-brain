@@ -29,7 +29,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [overlap-check-misses-canquery-off](overlap-check-misses-canquery-off.md): `GetPartBoundsInBox` and raycasts skip parts with CanQuery off (decorations); walk the parts and compare boxes, in Edit mode and in a playtest
 - [measure-ui-overlaps-in-code](measure-ui-overlaps-in-code.md): layout numbers lie (shadows, depth, pictures sticking up); measure every box's real gap in code
 - [dev-menu-owners-only](dev-menu-owners-only.md): DEV menu by UserId from one shared config, server-checked on every dev remote, never on touch screens
-- [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`
+- [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`; for an input only the device has (a click), a Studio-only BindableEvent on the LocalPlayer
 - [contact-sheet-of-an-avatar-pose](contact-sheet-of-an-avatar-pose.md): see a code-driven avatar move: plain avatar, one anchored clone per frame, a Fixed camera set every frame, plus measured hand and feet
 - [require-cache-clone](require-cache-clone.md): `require(module:Clone())`; the MCP caches too: parent the renamed clone next to the original
 - [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front; one capture at a time, they can hang; count `RenderStepped` for a second: 0 = Studio isn't drawing, test the logic from code
@@ -145,6 +145,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [music-from-apm](music-from-apm.md): music only from `APMOfficial`; our lo-fi and boss picks; crossfade to boss music on the fight attribute
 - [audio-too-loud](audio-too-loud.md): music 0.1 with a fade-in, one-shots x0.55, loops quiet; roll-off measured from the camera, not the character (too short = silent); levels in one module
 - [finding-licensed-sounds](finding-licensed-sounds.md): plain physical words + `verifiedCreatorsOnly`, keep only `ProSoundEffects`/`APMOfficial`; change pitch to borrow a sound
+- [see-a-sound-with-getwaveform](see-a-sound-with-getwaveform.md): "various takes" files hide the hit you want mid-file; `AudioPlayer:GetWaveformAsync` in Edit mode shows where the hits are (abs max per group, one digit each), then play only that part with `PlaybackRegion`; two copies of each one-shot
 
 ## Offline tools
 - [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`; `gh --body-file`, not `--body`; `@(...)` round a one-item result
@@ -160,7 +161,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [brick-grid-fill-gives-a-bigger-box](brick-grid-fill-gives-a-bigger-box.md): `Grid.fill` passes a margin round the box, so a hand-written colour function must bound x, y and z itself
 - [pass-items-sync-on-join](pass-items-sync-on-join.md): a thing that comes with a game pass (a Robux plane) must be given on every join, not only at the purchase: a pass bought on the website, a missed purchase event or a dev reset left "paid, but no plane"
 - [showpiece-first-pass-is-mid](showpiece-first-pass-is-mid.md): a stand or gate needs a tall silhouette, one centrepiece, accent colours, then layers of detail
-- [size-by-power-count-damage](size-by-power-count-damage.md): a round sized by "power" must count damage against health (a mower clears 2-health grass in one pass, scissors in two) and be calibrated in the same setup as the size table; tough-target extras tuned with weak tools double the work for strong ones; grow the size before the toughness and cap it (10 tractors: 22-34 health down to 6-7); one round per setup is noisy
+- [size-by-power-count-damage](size-by-power-count-damage.md): a round sized by "power" must count damage against health (a mower clears 2-health grass in one pass, scissors in two) and be calibrated in the same setup as the size table; tough-target extras tuned with weak tools double the work for strong ones; grow the size before the toughness and cap it (10 tractors: 22-34 health down to 6-7); one round per setup is noisy; changing the base tool (hold to click) moves every number: measure before/after and put the ratio in its Power, re-time the first price at average wheel luck
+- [juice-a-repeated-action](juice-a-repeated-action.md): the action players repeat most gets layers per hit (sound variations + a texture layer + a finishing sound, the object pops, pooled bits, merged "+n", a squishing meter, a shake and an additive FOV punch, rumble, a streak the server also counts), each set per tool in config; measured free on a 512 field
 - [robux-power-scales](robux-power-scales.md): anything sold for Robux that adds power is a % on top of the player's best, never a fixed top number; one rule for every number; the item follows the pass
 - [aim-point-not-hitbox](aim-point-not-hitbox.md): a throw drawn on the client needs an aim point; check how the game decides a hit before adding a part
 - [deposit-zone-empties-on-entry](deposit-zone-empties-on-entry.md): a zone that empties "whenever someone with a bag is in it" counted dozens of tiny bags; empty on walking in, or a full bag while inside
