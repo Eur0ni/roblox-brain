@@ -15,7 +15,7 @@ How to start a game, keep working, and save to the brain: [GUIDE.md](GUIDE.md).
 | A model, sound or image id | [assets/models.md](assets/models.md), [assets/sounds.md](assets/sounds.md) |
 | Models never to use | [assets/blocked.md](assets/blocked.md) |
 | Vetted props, ready to insert | [assets/props/](assets/props/) (`.rbxm`, see [assets/README.md](assets/README.md)) |
-| What works in a genre | [genres/README.md](genres/README.md) (tycoon, simulator) |
+| What works in a genre, and which genres and game types to build now (late 2026) | [genres/README.md](genres/README.md) (tycoon, simulator, what to build late 2026) |
 | Why a launch did or didn't work, and the launch checklist that came out of it | [postmortems/README.md](postmortems/README.md) |
 | A rival game's public numbers: players, visits, favourites, passes and prices, group size, and its badges as a funnel (PowerShell) | [tools/rival-stats](tools/rival-stats/) |
 | Animations and cutscenes, Blender to Roblox: which route, how to make motion look good, the Blender 5 script API, FBX export, import and playing, when it won't play | [animation/README.md](animation/README.md) |
