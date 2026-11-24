@@ -55,6 +55,9 @@ Roblox and safe. Put ids in the game's `Config/Assets.luau` (an empty string tur
 | Glass tinks | rbxassetid://9114619221 | "Glass Tinks 3, Tonal Varieties" | Pro Sound Effects |
 | Rock drop | rbxassetid://9118588165 | "Rock Drop On Concrete Drops Breaks 10" | Pro Sound Effects |
 | Drum sting | rbxassetid://9043511963 | "Run Forth (sting b)", 2 s, a boss is coming (replaced a "goofy" gong) | APM Music |
+| Scissor snips | rbxassetid://9118831072, 9118830476, 9118830781, 9118829678 | "Scissors Various Cuts Squeaky Snips" 17, 10, 13, 2; one snip each at 0-0.35, 0-0.35, 0.22-0.55, 0.19-0.5 s (Grass; not heard by a person yet) | Pro Sound Effects |
+| Leaves rustle | rbxassetid://9114518245 | "Foliage Movement 3" (bursting through a hedge); rustles at 0.12-0.42, 0.48-0.75, 1.55-1.85 s | Pro Sound Effects |
+| Crunch | rbxassetid://9113734494 | "Celery Break 2"; cracks at 2.15-2.42 and 2.78-3.05 s, played at 0.8x as a grass crunch | Pro Sound Effects |
 
 ## Images
 | Name | Id | What |
