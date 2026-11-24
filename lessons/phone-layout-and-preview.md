@@ -17,3 +17,11 @@ Jakub wanted one thing back that the list had removed: the friend bonus pill, "o
 has the recipe). Keep the bottom corners free, the middle of the screen clear, side buttons up top, and windows that fit
 ~315 points of height. Measure gaps in code, not by eye. Never remove the only thing that shows a feature exists: move it.
 Check with the preview, then on a real phone.
+
+**What the preview can't show (2026-11-24):** it draws a phone-sized HUD box over the PC's own 3D view, so anything placed
+by projecting a world point to the screen (`WorldToScreenPoint`: an arrow at a gate down the lane) lands in the wrong
+place in the preview; and full-screen layers (a guide's task bar) sit relative to the PC screen, not the box. Check those
+in code (is the point on screen, does it overlap the HUD) and on a real phone. Bigger touch buttons: measure the gap to
+Roblox's jump button on EVERY preview size; the smallest phones (667x315, 640x302) are where it closes up (a HOLD button
+that cleared the jump by 56 points on an iPhone 14 cleared it by 9 on an SE). The DEV menu's own button list scrolls:
+set its `CanvasPosition` so the button is on screen before an MCP click, or the click lands off screen and does nothing.
