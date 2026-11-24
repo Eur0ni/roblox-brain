@@ -16,3 +16,9 @@ for a condition gets a time limit. Close a frozen test window by its title only 
 
 **Rule:** every loop in code sent through the MCP yields on every pass. Check long tests within a few minutes of
 starting them (is the player moving, is the number going up?), not at the end. Related: `mcp-calls-run-one-at-a-time`.
+
+**Again, 2026-11-24:** the pacing script's `walkTo` returned at once when the player already stood at its target (a
+glowing patch it walked to and stopped on), so the loop spun and Studio froze 3 minutes in: the game's output stopped,
+every MCP call timed out, Studio kept one CPU core busy. In auto mode the permission check refused closing Studio from
+a command: ask the person to close it (taskbar, Close window, Close the program), reopen the place and press Rojo's
+Connect.
