@@ -17,3 +17,10 @@ the table was tuned with. All rounds then landed at 3.3-3.5 minutes.
 **Rule:** when strength and toughness both scale, a strong tool's lead grows on tough targets: put damage against
 health in every "power" sum, and calibrate every number in the same test setup as the table it feeds. Time one round
 per strong tool and per rarity before trusting the formula. Related: `game-length-play-it-dont-guess`.
+
+**Then, 2026-11-24 (bigger fields):** tougher grass made a snip on a tractor server sink a tuft by 1/34 of its height.
+Order that worked: grow the size first (a rarer, smaller field grows past its own size too), then let the largest
+field take a little more with a shorter round (down to the target's minimum), and only then raise the health, by the
+least the largest field needs, with a cap (8). 10 tractors went from 22-34 health to 6-7, rounds 4.0-4.8 minutes.
+And one round per setup is noisy: the same field and cutters took 140 s here and 245 s in an earlier test, so a
+single short round is a reason to time again, not to resize.

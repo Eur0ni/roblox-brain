@@ -22,3 +22,7 @@ glowing patch it walked to and stopped on), so the loop spun and Studio froze 3 
 every MCP call timed out, Studio kept one CPU core busy. In auto mode the permission check refused closing Studio from
 a command: ask the person to close it (taskbar, Close window, Close the program), reopen the place and press Rojo's
 Connect.
+
+**Waiting for a long test, 2026-11-24 (Grass, 10 tractor bots):** MCP calls on the Server side that waited 30+ seconds
+started failing ("Target is not reachable ... DMN_ID_PLAYSERVER"), while calls without a wait still worked. Keep the
+test's result in a Workspace attribute (it replicates) and wait on the **Client** side: waits of 110 s worked there.
