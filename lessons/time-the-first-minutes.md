@@ -21,3 +21,10 @@ players never stop or look around, so they are a best case: a real newcomer was 
 **Rule:** build the pacing log and a fresh-player reset with the first economy, measure with scripted players on a
 shared map, write down both the measured and the estimated human numbers, and get one real new player to confirm
 before tuning prices. Related: `mcp-calls-run-one-at-a-time`, `test-as-a-new-player-not-an-owner`.
+
+**Tools (2026-11-24):** for "when can a new player afford each tool", the script buys each tool the moment the money
+is enough, and the time is read from the log's "(money n)" when it first reached the price (the walk to the stall
+added 5-40 s). The wheel's luck moved the tractor by minutes: one Purple Field right after the lawn mower paid 70% of
+it. Make the random pick follow its own average order for the run (a `nextField` from a server loop at each new
+round) and say how much luck is still in the numbers. A Client-side script must move with `Humanoid:Move`, not MoveTo,
+if the game reacts to walking (`moveto-leaves-movedirection-zero`).
