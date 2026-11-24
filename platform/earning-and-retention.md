@@ -81,6 +81,19 @@ referral-system, experience-notifications, share-links, experience-events).
   `PromptOptIn()` (at most once per 30 days). Send through Open Cloud `POST /cloud/v2/users/{id}/notifications`. 1 per
   player per day, 99 characters, the game needs 100+ visits. Personal and actionable ("Your box is ready!"), never ads,
   never required to play.
+  **How it's wired (Airplanes, 2026-11-24, `server/Notifications.luau`):** the texts are notification strings made in
+  Creator Hub (Engagement > Notifications); the code sends their asset id as `payload.messageId` with
+  `source.universe = "universes/" .. game.GameId`, `type = "MOMENT"`, from a game server with `HttpService:RequestAsync`
+  and the API key from the experience's Secrets (`HttpService:GetSecret`, used as the `x-api-key` header; HTTP requests
+  must be allowed). Roblox's own "Open Cloud" Creator Store module does the same. **There is no "send later":** a timed
+  notice ("your offline Power is full") needs a running server at that moment: keep due times in a MemoryStore sorted
+  map (sort key = due time) and let every server send the due ones each minute; with few players some come late or
+  never. Prompt the opt-in after a good moment (a first rebirth), and only once the strings exist (a wasted prompt waits
+  30 days). Keep it behind an On switch and never send from Studio.
+- **Offline earnings** (the leading +1 game has offline training): pay a share of the player's own AFK rate for the time
+  since their last save (`lastOnline`), capped (8 h, and never past what their current level cap needs, so the rebirth
+  stays theirs), held in the save until a "Welcome back!" window's Claim; limit it to the worlds whose pace you're willing
+  to change. Tell new players in their first session that it exists.
 - Also: `SocialService:PromptLinkSharingAsync` (server), `CaptureService` screenshots + `PromptShareCapture` after a big
   moment, `GroupService:PromptJoinAsync(groupId)` for a group gift, `SocialService:PromptFeedbackSubmissionAsync`.
 - Ready-made: the "Engagement Rewards" package (time and daily-streak rewards).
