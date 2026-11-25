@@ -10,6 +10,10 @@ new branch from its branch, merge `main` into that branch yourself (your own bra
 check that `gh pr view <n> --json mergeable` says `MERGEABLE`. Then the person only has to press merge. Give the next PR
 the base `main`: until the earlier one is merged it shows both, but merging it can never land somewhere unexpected.
 
+**It happened again the same day:** the next task began "Pull main (#4 and #8 merged)" and neither was: #4 was still
+a draft. The new branch was built on #8 instead, and the report said so first. When a person says "merged", check
+before pulling, and put "not in main yet: click Ready for review on #4, then merge" at the top of the report.
+
 **Rule:** stacked PRs get the base `main` and a first line saying which PR they include. Never say something is "in
 main" without checking. A draft PR has to be marked "Ready for review" before anyone can merge it: say so in the
 report.

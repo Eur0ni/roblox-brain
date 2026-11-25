@@ -24,3 +24,12 @@ frame standing, up to 0.5 ms while walking.
 **Rule:** when the world grows past what a phone can draw, draw by distance from the camera with reused parts and a
 cheap stand-in for the rest that still shows the game's state; never let the part count follow the world's size.
 Related: `thousands-of-moving-parts`, `part-count`, `count-triangles-before-placing-many`.
+
+**Second use (Snow Day Shovelers, 2026-11-25, `src/client/SnowRenderer.luau`):** snow tiles in chunks of 4x4; the
+chunks within 2.5 chunks of the player (square distance; dropped past 3.5) get a kit of 16 tile parts from a pool,
+filled while out of the world and parented once; every other chunk is one block as tall as its tiles' average depth.
+A dev command `stress` (fresh snow on every street + 6 fake diggers moving and digging on the server) logs parts,
+memory and frame time on the server and each client. Result: 1,440 -> 330-378 parts. **Studio on a PC sits at its
+240 FPS cap, so frame time looked the same before and after:** compare the part count and the script's own time
+(os.clock around its work: 0.3-1.2 ms a second), and get the frame time from a real phone. Studio's total memory is
+all of Studio, not the game: use `Stats:GetMemoryUsageMbForTag` (Instances, PhysicsParts, GraphicsParts).

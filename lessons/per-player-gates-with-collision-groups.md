@@ -1,22 +1,26 @@
-# Per-player gates and doors from the server: collision groups
+# Per-player gates and doors: local copies on each client, and the server sends trespassers back
 
 **What happened:** Snow Day Shovelers, 2026-11-25. Each street has a solid gate in the square. A street opens for a
-player by date and by their own progress, so the same gate must stop one player and let their friend through. The
-usual trick (the client sets `CanCollide = false` on its own copy) needs client code, and that was the other
-person's files.
+player by date and by their own progress, so the same gate must stop one player and let their friend through.
 
-**How:** collision groups, all on the server. Streets open in order, so a player's state is one number, `StreetsOpen`.
-- Each gate's parts go into `Gate<n>`. The groups `Open2`..`Open12` are made once; `Open<k>` doesn't collide with
-  `Gate2`..`Gate<k>` (`PhysicsService:CollisionGroupSetCollidable(open, gate, id > k)`). Players with only street 1 open
-  stay in `Default`, which collides with every gate.
-- On `CharacterAdded`, when `StreetsOpen` changes, and on the character's `DescendantAdded`, set every BasePart's
-  `CollisionGroup` to `Open<k>`. The property replicates, so the client's own physics lets them through.
-- `IsCollisionGroupRegistered` before `RegisterCollisionGroup`.
-Tested: a shut gate stopped the walk at the gate (x 57.1); after the street opened the same walk went on to x 87.5.
+**First try (replaced the same day):** collision groups, all on the server: one group per gate (`Gate<n>`), one per
+"open up to k" level (`Open<k>`) that doesn't collide with gates up to k, set on every character part. It worked, but
+it used 2 groups per gate of Roblox's 32 and still didn't stop a cheat (a client can move its character anywhere).
+The person asked for the simpler way below.
 
-**Limits:** Roblox allows 32 groups. N gates use about 2N; with progress that isn't in order you'd need one group per
-combination, so then use the client trick. How the gate looks (open or shut for each player) is still the UI's job: it
-reads the same attribute.
+**How (Snow Day Shovelers `client/GateController.client.luau` + `server/Streets/StreetService.luau`):**
+- At start the server moves the map's gate models from the workspace to `ReplicatedStorage.Gates.<n>`, so nobody
+  shares a real gate.
+- Each client clones the gates still shut for it into its own folder (`workspace.MyGates`), reading one attribute
+  (`StreetsOpen`), and destroys a copy when its street opens. A local part collides with the local character, so the
+  gate stops only that player. Before the attribute arrives, treat every gate as shut.
+- The server is still the boss: twice a second it finds the street each player stands on and sends anyone on a
+  street that isn't open for them back in front of its gate, with a toast. Digging there is refused too
+  (`server-checks-teleports`).
 
-**Rule:** for a door that opens per player, put the rule on the server with one collision group per level. Write the
-group count in the design doc so nobody runs out.
+**Tested:** the local gate stopped a new player (x 57.1); deleting it on the client and walking in got them sent
+back within 0.5 s; with the street open the copy was gone and they walked in and stayed.
+
+**Rule:** a door that opens per player = a local copy on each client for the look and the bump, plus a server
+position check for the rule. No collision groups needed. The gate's look stays the artist's model (it's what gets
+copied).
