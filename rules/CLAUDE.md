@@ -59,6 +59,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   throw away anything suspicious (`roblox-model-hunting`).
 - UI a 5-year-old understands: one menu per feature, big picture cards, green = active,
   purple = available, grey + lock = locked. Emoji from Unicode 12 or older only.
+- Before drawing or building any UI, read `roblox-brain/ui/README.md` (rank everything, a material from the game's
+  world, one style guide, conventions, feedback) and pass its "AI slop" check before showing it.
 - Phones and tablets get the touch HUD layout, consoles a bigger one in the TV safe area with controller support
   (`modules/DeviceLayout`). Touch: bottom corners free (thumbstick, jump), the middle of the
   screen clear, windows that fit ~315 points of height. Check overlaps in code and with the DEV phone preview.
