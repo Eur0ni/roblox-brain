@@ -18,6 +18,12 @@ Jakub was away. Per-model uploads would mean 28 assets and 28 Save to Files.
 - Orientation: build in Blender with the front at -Y; it arrives facing -Z, 1 Blender unit = 1 stud.
   Roblox (x, y, z) = Blender (-x, z, y).
 
+**Biggest trap: insert_asset turns the pack.** Roblox inserted the two packs turned by 3 and -28 degrees round the
+vertical. The split used only the marker positions, so every model sat turned against its Root: colliders and sign text
+(placed straight from the Root) missed the geometry ("HOT COCOA" hung half off its board). Fix in `import_pack.luau`:
+measure the turn as the most common yaw of the pieces (folded into -45..45, our pieces are mostly boxes) and turn them
+back round the origin. Check: a board at its designed spot, a tool's blade at -Z.
+
 **Traps:** the inserted pack is a package, and moving its parts out pops a "modifying packages" dialog (press OK,
 never Revert). Removing the last folder under a Rojo `$path` (here `assets/`) crashed `rojo serve`: keep a `.gitkeep`.
 
