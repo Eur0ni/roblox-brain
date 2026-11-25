@@ -152,6 +152,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [see-a-sound-with-getwaveform](see-a-sound-with-getwaveform.md): "various takes" files hide the hit you want mid-file; `AudioPlayer:GetWaveformAsync` in Edit mode shows where the hits are (abs max per group, one digit each), then play only that part with `PlaybackRegion`; two copies of each one-shot
 
 ## Offline tools
+- [study-youtube-by-captions](study-youtube-by-captions.md): study many videos by `yt-dlp` captions (free, minutes), not by watching; `--flat-playlist` can lose view counts
 - [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`; `gh --body-file`, not `--body`; `@(...)` round a one-item result
 - [balance-script-must-read-everything](balance-script-must-read-everything.md): a script that reads the config by pattern skipped the last item, early-bought locked planes and missed a new rule; print what it read, re-time a world when its pets change
 - [studio-map-to-blender](studio-map-to-blender.md): get the real map into Blender by printing parts to the Studio log (820-char numbered lines) and rebuilding them; markers are boxes round their point
