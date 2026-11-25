@@ -17,5 +17,9 @@ reaches every window.
 **Also:** in these windows `Stats.DataReceiveKbps` reads 0 (Studio doesn't count its own loopback): count your own
 remote bytes. Test players have UserIds -1, -2 (allow 0 and below for dev tools in Studio only).
 
+**Only when the person is away from the computer** (Snow Day Shovelers, 2026-11-25): they switched to Chrome between
+the screen picture and the click, and the click landed on a Chrome tab. If they're at the PC, ask them to start it
+(three clicks), then drive the windows from the MCP.
+
 **Rule:** two-player checks (does player 2 see player 1's change, the same state on both) can be run without the
 person. It opens three more Studio windows: on a weak laptop ask first. Related: `mcp-movement-from-client`.
