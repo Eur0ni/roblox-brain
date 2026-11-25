@@ -23,6 +23,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [crash-mid-git-blanks-files](crash-mid-git-blanks-files.md): a crash during checkout or pull leaves the index, the branch ref and working files as zeros; the six repair steps, and push before switching branches
 - [rojo-connect-with-a-desktop-click](rojo-connect-with-a-desktop-click.md): the person is away: open the place, start Rojo, and press Connect and Accept with `tools/desk-click/screen.ps1` (a screen picture and a click)
 - [rojo-second-game-port](rojo-second-game-port.md): a new game starts from `rojo build -o place.rbxl`; Rojo offers the other game's port 34872: dismiss, type this game's port, read the project name before Accept
+- [stacked-pr-merges-into-its-base](stacked-pr-merges-into-its-base.md): a PR based on another feature branch merges into that branch, not main, and a draft can't be merged; check `gh pr list` before "it's merged", give stacked PRs the base `main`
 
 ## Studio MCP and testing
 - [cloned-game-needs-its-own-mcp](cloned-game-needs-its-own-mcp.md): a cloned teammate's game has no Studio MCP (only `roblox-new-project` adds it); `wally install`, add the MCP for its folder, restart Claude inside it, and check for the MCP before a playtest task
@@ -208,6 +209,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [nothing-before-the-first-core-action](nothing-before-the-first-core-action.md): every popup, offer, reward and banner waits for the first throw (one helper); delay, don't remove: timers start then, owed rewards are saved; new players start on the core action's spot
 - [pass-free-trials-need-live-checks](pass-free-trials-need-live-checks.md): Roblox's pass free trials (from 2026-12-02) look like ownership and like a purchase for one session; before switching one on, save nothing permanent from a pass and take "bought" only from `GetPassOwnershipAsync().Owned`
 - [count-every-robux-prompt](count-every-robux-prompt.md): the server hears every pass and product prompt close (also LocalScript ones): log "Prompt shown" there and "Bought" from the pass answer or the receipt; an offer in grey with a lock reads as locked
+- [per-player-gates-with-collision-groups](per-player-gates-with-collision-groups.md): a door that opens per player, all on the server: one collision group per gate, one per "opened up to k" level, set on the character
+- [shared-meter-counts-work-not-state](shared-meter-counts-work-not-state.md): a shared meter on a map that refills counts work done since the round began, so it never goes back and always reaches 100%; then a timed full refill starts a new round
+- [one-clock-for-every-date-rule](one-clock-for-every-date-rule.md): every date rule reads one `Clock` (os.time + an offset), dev commands `setDate`/`clearDate` fake it, `ClockOffset` tells the UI; test each edge (16:59/17:00, 23:59/00:00)
 
 ## Launch and growth
 - [ads-for-the-kids-gate](ads-for-the-kids-gate.md): kids can't see a new game until 100 highly engaged players (age-checked 16+, real playtime, a recent purchase on Roblox) have played it; ads are how to get them (ours: about $2 of ads per counted player, 31 from 1,239 players); judge an ad goal by how much the count rises per dollar, one goal at a time, log the count with the time, fix the first minutes before the ads
