@@ -43,6 +43,10 @@ description: Roblox projects only. Use when playtesting a Roblox game through th
 4. Moving the player: from the **client** side (server `Humanoid:MoveTo` fights client physics),
    or `character:PivotTo(cf)` after `player:RequestStreamAroundAsync(pos)` when streaming is on.
    To hold a character in one spot for a test (behind cover, say), loop `PivotTo` on the Server side.
+   To walk, call `Humanoid:Move(dir)` every frame from `RunService:BindToRenderStep(name,
+   Enum.RenderPriority.Character.Value + 1, ...)`: a Move every 0.1 s from a loop is undone by Roblox's controls and
+   barely moves (`moveto-leaves-movedirection-zero`). Date-based features: fake the date with the game's `setDate`
+   (`one-clock-for-every-date-rule`).
 5. Read the Output: every error and warning since play started. Fix errors before anything else.
    Known harmless noise is listed in the game's DESIGN.md "known issues".
 6. Screenshots: only when a visual result matters, at most one per room, from player height.
