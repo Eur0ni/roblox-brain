@@ -25,6 +25,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [rojo-second-game-port](rojo-second-game-port.md): a new game starts from `rojo build -o place.rbxl`; Rojo offers the other game's port 34872: dismiss, type this game's port, read the project name before Accept
 
 ## Studio MCP and testing
+- [cloned-game-needs-its-own-mcp](cloned-game-needs-its-own-mcp.md): a cloned teammate's game has no Studio MCP (only `roblox-new-project` adds it); `wally install`, add the MCP for its folder, restart Claude inside it, and check for the MCP before a playtest task
+- [test-a-module-offline-with-the-luau-cli](test-a-module-offline-with-the-luau-cli.md): no Studio? run the real module with the official `luau.exe`, `loadstring` + `setfenv` stand-ins, coroutines for its loops, and exact asserts
 - [mcp-capture-one-at-a-time](mcp-capture-one-at-a-time.md): parallel `screen_capture` calls hang; take Studio pictures one call after another
 - [mcp-play-restart-and-clicks](mcp-play-restart-and-clicks.md): a start right after a stop can stay in Edit; HUD clicks can land on the wrong button, test from code
 - [phone-layout-and-preview](phone-layout-and-preview.md): give phones their own HUD layout (stats in the top bar's row, side grids up top, bottom corners and middle free; [DeviceLayout](../modules/DeviceLayout/)) and check it with a DEV phone preview
