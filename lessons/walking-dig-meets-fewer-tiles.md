@@ -12,6 +12,10 @@ swing after the first two gets the full count) gave the reach: Beach Spade 4 →
 7 → 9, Snow Blower 8. In the game afterwards: 8 of 8 and 3 of 3 every swing. A spec now walks every tool down a real
 street with the real `SnowGrid.scoop`, off the middle too.
 
+**Later tools (same day):** the same simulation picked the Cocoa Cannon's cone (32 studs long, 35 degrees each side,
+one shot a second: 25 tiles every shot) and showed the Toy Plow Truck's 60 tiles a second only works at a driving
+speed of 28 with a 24-stud plow; walking speed could never meet 60 new tiles.
+
 **Rule:** for any "amount per action" that depends on where the player is (tiles, ore, grass), test it the way a
 player does it (moving, off-centre, at real speed), not only the config numbers. Simulate offline to choose the
 numbers, then confirm in the game. Related: `hold-actions-server-paced`, `time-the-first-minutes`.

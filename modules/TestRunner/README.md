@@ -41,5 +41,9 @@ after the run has put the tester's save back. Snow Day Shovelers' own copy does 
   (`{ NextNumber = function() return 0.99999 end }`) forces "never lucky".
 - Odds: count 400,000 seeded rolls and allow 4 standard deviations.
 - Pure functions that take a save (`proven(data)`, `openUpTo(data, at)`) test without any player.
+- A test that fakes the clock moves the game's once-a-second loops too (snowfall, events): put the clock back at the
+  end of that test and wait a little over a second, or the next spec sees the faked date's state. Snow Day Shovelers
+  hit this: the Thaw test stopped the snowfall and the snowfall test after it failed. Run the suite twice in a row to
+  catch leftovers.
 - Something players feel (tiles per swing while walking) needs a test that does what a player does, with the real
   systems (`lessons/walking-dig-meets-fewer-tiles`): the numbers in a config can be right and the game still short.
