@@ -22,6 +22,16 @@ so tune them as a pair. Each search call yields (`task.wait()`) between runs and
 yields dropped the MCP connection. A spec runs the simulator and fails if a target is missed, so a later Config
 change can't quietly break the pacing.
 
+**Then the streets were too quick (same day):** from the Wide Pusher on, a street cleared in a minute alone and in
+seconds with 6 players; the design wanted a session. Without bigger maps: a tile's depth counts digs (one dig = one
+level = 1 snow), each street has a depth sized so one player with that street's tool needs ~17 minutes, later snow
+sells for more (a per-street value), and each extra player on a street adds 1/7 more snow (6 players dig 1.71x, so
+they take about a third of the time, not a sixth; players arriving mid-round top up the snow still lying). Finish
+bonuses had to grow to about the street's snow coins, or snow became 92% of income and passes 4.5x. Two things the
+simulator showed: a 15-minute player alone can't finish a 17-minute street (so read the paid target "with friends",
+the way the game is played, and show "alone" next to it), and depth follows the time target, so it isn't strictly
+rising (a big early map needs fewer digs a tile).
+
 **Rule:** before launch, simulate the whole season per player type from Config and read three things: when each
 player can buy each item, whether every tier beats the one before per second, and paid against free coins. Put a share
 of the income in rewards that passes don't multiply. Write the assumptions next to the table (dig efficiency, solo
