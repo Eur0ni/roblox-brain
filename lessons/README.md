@@ -5,6 +5,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
 - [bring-a-copied-repo-back](bring-a-copied-repo-back.md): a side repo that began as an exact copy comes back with one `git diff --binary` applied on a branch; check the tree hashes match first
+- [model-packs-by-open-cloud](model-packs-by-open-cloud.md): many Blender models into Studio: one .glb pack per category, Open Cloud upload, split by name, 4 Save to Files instead of 28
+- [explorer-search-stale-after-rename](explorer-search-stale-after-rename.md): a desk-click Save to File saved the wrong folder; check `Selection:Get()` first and every file after
 - [rojo-crashes-on-checkout](rojo-crashes-on-checkout.md): `git checkout` or `sed -i` crash `rojo serve`; catch up with `main` with `tools/catch-up-main`
 - [rojo-parallel-edits](rojo-parallel-edits.md): several quick edits to one file at once crash `rojo serve`; edit the same file one at a time
 - [stale-pr-duplicate-code](stale-pr-duplicate-code.md): merging an old pull request can leave code in twice; read the diff after

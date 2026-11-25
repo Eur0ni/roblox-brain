@@ -1,0 +1,26 @@
+# Blender models into Studio without Import 3D: one .glb pack per category, uploaded through Open Cloud
+
+**What happened:** Snow Day Shovelers, 2026-11-25. 28 models made from Blender scripts had to reach the game while
+Jakub was away. Per-model uploads would mean 28 assets and 28 Save to Files.
+
+**How:**
+- Each model is a Python script using a shared kit (`SnowDayShovelers/art/models/kit.py`): bevelled shapes, pieces
+  joined by colour and named `C_<hex>` / `N_<hex>` (Studio drops material colours). `pack.py` rebuilds all of them
+  and exports one `.glb` per category; pieces are named `<Id>__C_<hex>`, plus a tiny `<Id>__Point_Origin` marker at
+  each model's origin. All models sit at the same origin; the names keep them apart.
+- Upload each pack with the Studio connection's `open_cloud_invoke` (`POST /assets/v1/assets`, assetType Model,
+  scopes `asset:read`/`asset:write`; the export folder must be approved in Assistant Settings -> MCP Permissions),
+  poll the operation, then `insert_asset`. Approved within seconds.
+- `import_pack.luau` splits the pack: one Model per id with an invisible `Root` part (pivot at the marker, a
+  non-identity PivotOffset so loaders can find it), colours painted from the names, invisible collider boxes for
+  solid things (no mesh collisions), SurfaceGui sign text, `Grip`/`Back` attachments.
+- Save to File once per category (`assets/Props.rbxm`...): 4 saves instead of 28.
+- Orientation: build in Blender with the front at -Y; it arrives facing -Z, 1 Blender unit = 1 stud.
+  Roblox (x, y, z) = Blender (-x, z, y).
+
+**Traps:** the inserted pack is a package, and moving its parts out pops a "modifying packages" dialog (press OK,
+never Revert). Removing the last folder under a Rojo `$path` (here `assets/`) crashed `rojo serve`: keep a `.gitkeep`.
+
+**Rule:** for many own models, pack by category, upload through Open Cloud and split in Studio by name; keep the
+model scripts in the repo so any model can be rebuilt. Related: `glb-import-loses-colours`,
+`glb-import-faces-backwards`, `rojo-rbxm-loses-primarypart`, `explorer-search-stale-after-rename`.
