@@ -23,6 +23,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   and clean up when players leave. On the client, `WaitForChild` anything from the server.
 - The server is the boss. Clients only send what they want to do, never amounts, prices or
   positions. Check every remote: types, ranges, ownership, rate limit. Remotes live in one module.
+- Automated tests of the game rules with `modules/TestRunner` (a `.spec` per system, dev command `runTests`);
+  run them before every pull request. Inject randomness and time so tests repeat.
 - Saving: ProfileStore with session locking (`modules/PlayerData`). Robux: `modules/Purchases`.
 - Analytics from the first published build: funnels, economy and custom events only through
   `modules/Analytics` (server only; nothing is sent from Studio). Before launch and when designing
