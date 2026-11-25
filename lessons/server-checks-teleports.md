@@ -20,6 +20,12 @@ anywhere and dig there, or step onto a street that isn't open for it yet.
 
 **Tested:** a client-side 80-stud teleport then a swing: +0 snow; 5 s later +1; travel then an immediate swing: +2.
 
+**Vehicles (the Toy Plow Truck, same day):** a simple "drivable" truck is a tool that makes the server set
+`Humanoid.WalkSpeed` to the driving speed (28) and `JumpHeight`/`JumpPower` to 0 while it's equipped (no hopping a
+gate). The walk check reads the SERVER's WalkSpeed, so it follows by itself; it also stores the speed with each
+accepted spot and allows the faster of then and now, so getting out of the truck isn't taken for a teleport (and
+equipping can't be used to reset the check). A client changing its own WalkSpeed changes nothing on the server.
+
 **Rule:** every server action that uses where a character is (digging, buying at a shop, a zone reward) checks that
 it could have walked there, and every server teleport resets that check. Write down the actions left unchecked (ours:
 selling at the truck) and why.
