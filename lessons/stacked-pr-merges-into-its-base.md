@@ -13,7 +13,8 @@ the base `main`: until the earlier one is merged it shows both, but merging it c
 **It happened again the same day:** the next task began "Pull main (#4 and #8 merged)" and neither was: #4 was still
 a draft. The new branch was built on #8 instead, and the report said so first. When a person says "merged", check
 before pulling, and put "not in main yet: click Ready for review on #4, then merge" at the top of the report.
-It happened a third time ("#4, #8, #9 merged"): the stack grew to 4 PRs. After the second time, offer in one line to
+It happened a third time ("#4, #8, #9 merged"): the stack grew to 4 PRs. And a fourth ("#12, #13 merged"): both still
+open, so #14 went on #13. After the second time, offer in one line to
 merge them yourself if the person says so ("say: merge #4, #8, #9"), instead of only explaining the buttons again.
 
 **Rule:** stacked PRs get the base `main` and a first line saying which PR they include. Never say something is "in
