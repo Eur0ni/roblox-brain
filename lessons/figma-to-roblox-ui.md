@@ -12,6 +12,9 @@ installing it.
 1. **Plain parts become real Roblox UI, built by code in `src/client/Ui/`.** Rectangles and pills with a flat fill
    or a linear gradient, one outline and a drop shadow → `Frame` + `UICorner` + `UIGradient` + `UIStroke`. All
    text (counters, prices, labels) → `TextLabel`, so scripts can change it and it stays sharp.
+   **A shadow is a sibling, never a child:** a dark Frame 4 px lower, behind the pill (lower `ZIndex`) in a
+   see-through holder. As a child it draws over the pill's own colour (in Figma too: the v3 HUD pills came out
+   muddy until the shadow moved out).
 2. **Art becomes pictures.** Anything that isn't a (rounded) rectangle or a circle (icons, stars, ribbons, badges,
    dashed or stacked outlines, inner shadows, radial gradients) → export from Figma as a PNG and use it in an
    `ImageLabel`/`ImageButton`. Crop tight with a see-through background, keep the outline inside the picture, and
