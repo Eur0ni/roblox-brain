@@ -28,22 +28,32 @@ local function publish(player: Player, data: PlayerData.Data)
 end
 
 local function ownsAsync(player: Player, assetId: number): boolean?
+	local err: any
 	for try = 1, CHECK_TRIES do
 		local ok, owned = pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, player.UserId, assetId)
 		if ok then
 			return owned
 		end
+		err = owned
 		task.wait(2 * try)
 	end
+	-- (no player id: warnings go to the live Error Report; long numbers in Roblox's text could be ids)
+	warn(`[PassService] Pass check failed {CHECK_TRIES} times, keeping the saved answer: {(tostring(err):gsub("%d%d%d%d%d+", "#"))}`)
 	return nil -- unknown: keep what was saved
 end
 
-local function check(player: Player, data: PlayerData.Data)
+PassService.ownsAsync = ownsAsync -- (tests swap in a slow answer)
+
+-- On join: what Roblox says the player owns now (a refunded pass goes, one bought elsewhere comes).
+function PassService.check(player: Player, data: PlayerData.Data)
 	publish(player, data)
 	for _, pass in Monetization.PASSES do
 		if pass.assetId ~= 0 then
-			local owned = ownsAsync(player, pass.assetId)
-			if owned ~= nil and player.Parent == Players and PlayerData.get(player) == data then
+			local before = data.passes[pass.key]
+			local owned = PassService.ownsAsync(player, pass.assetId)
+			-- A pass bought in game while Roblox was being asked is kept: that answer is from before the purchase.
+			local boughtMeanwhile = data.passes[pass.key] ~= before
+			if owned ~= nil and not boughtMeanwhile and player.Parent == Players and PlayerData.get(player) == data then
 				data.passes[pass.key] = owned
 			end
 		end
@@ -91,7 +101,7 @@ function PassService.onGranted(fn: GrantedCallback)
 end
 
 function PassService.init()
-	PlayerData.onLoaded(check)
+	PlayerData.onLoaded(PassService.check)
 
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player: Player, assetId: number, purchased: boolean)
 		if not purchased or assetId == 0 then

@@ -96,7 +96,8 @@ local function send(text: string, call: () -> ())
 	if SEND then
 		local ok, err = pcall(call)
 		if not ok then
-			warn(`[Analytics] {text}: {err}`)
+			-- Only the kind of event: the text ends with the player's name, and warnings go to the live Error Report.
+			warn(`[Analytics] {text:match("^%S+")} failed: {err}`)
 		end
 	end
 end
