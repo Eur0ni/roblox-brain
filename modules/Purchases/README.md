@@ -3,7 +3,9 @@
 Safe Robux purchases. **Developer products** (buy again and again) go through one
 `ProcessReceipt` that grants each purchase at most once and only tells Roblox "done" after the
 purchase is saved. **Game passes** (buy once) are checked on join and granted the moment they're
-bought. Needs `modules/PlayerData` (its data needs `purchaseHistory` and `passes`).
+bought. Needs `modules/PlayerData` (its data needs `purchaseHistory` and `passes`). A pass bought while the join
+check still waits for Roblox is kept (that answer is from before the purchase); a refunded pass still goes. When
+Roblox's check fails 3 times, one warning says so (no player id in it).
 
 ## Files and where they go
 - `Monetization.luau` → `src/shared/Config/Monetization.luau`: every pass and product, with

@@ -4,6 +4,7 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
+- [branch-in-a-worktree-with-its-own-rojo](branch-in-a-worktree-with-its-own-rojo.md): the person's Rojo serves their branch: work on other branches in git worktrees, each served on its own port, and switch the plugin's port; never stop their Rojo
 - [bring-a-copied-repo-back](bring-a-copied-repo-back.md): a side repo that began as an exact copy comes back with one `git diff --binary` applied on a branch; check the tree hashes match first
 - [model-packs-by-open-cloud](model-packs-by-open-cloud.md): many Blender models into Studio: one .glb pack per category, Open Cloud upload, split by name, 4 Save to Files instead of 28
 - [explorer-search-stale-after-rename](explorer-search-stale-after-rename.md): a desk-click Save to File saved the wrong folder; check `Selection:Get()` first and every file after
@@ -26,6 +27,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [stacked-pr-merges-into-its-base](stacked-pr-merges-into-its-base.md): a PR based on another feature branch merges into that branch, not main, and a draft can't be merged; check `gh pr list` before "it's merged", give stacked PRs the base `main`
 
 ## Studio MCP and testing
+- [soak-test-from-the-mcp](soak-test-from-the-mcp.md): threads spawned by execute_luau keep running, so a minute-by-minute memory log needs no game code; Studio's memory totals are all of Studio (watch tag trends), and an idle screen stops the client drawing after ~20 min: log frames, keep the screen awake
 - [cloned-game-needs-its-own-mcp](cloned-game-needs-its-own-mcp.md): a cloned teammate's game has no Studio MCP (only `roblox-new-project` adds it); `wally install`, add the MCP for its folder, restart Claude inside it, and check for the MCP before a playtest task
 - [test-a-module-offline-with-the-luau-cli](test-a-module-offline-with-the-luau-cli.md): no Studio? run the real module with the official `luau.exe`, `loadstring` + `setfenv` stand-ins, coroutines for its loops, and exact asserts
 - [mcp-capture-one-at-a-time](mcp-capture-one-at-a-time.md): parallel `screen_capture` calls hang; take Studio pictures one call after another
@@ -227,6 +229,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [one-clock-for-every-date-rule](one-clock-for-every-date-rule.md): every date rule reads one `Clock` (os.time + an offset), dev commands `setDate`/`clearDate` fake it, `ClockOffset` tells the UI; test each edge (16:59/17:00, 23:59/00:00)
 
 ## Launch and growth
+- [warnings-go-to-the-error-report](warnings-go-to-the-error-report.md): Roblox's Error Report collects every live error and warning by itself; no player names or ids in warn() (unique ids split one problem into many rows), retries that give up say so once, client paths carry the player's name: group them with rules
 - [ads-for-the-kids-gate](ads-for-the-kids-gate.md): kids can't see a new game until 100 highly engaged players (age-checked 16+, real playtime, a recent purchase on Roblox) have played it; ads are how to get them (ours: about $2 of ads per counted player, 31 from 1,239 players); judge an ad goal by how much the count rises per dollar, one goal at a time, log the count with the time, fix the first minutes before the ads
 - [compare-ads-fairly](compare-ads-fairly.md): Ads Manager shows money at once but plays up to 48 h late, so a running campaign looked 2-3x dearer per player than it was; compare only the same finished days, one campaign at a time; mark measured / worked out / guessed; Claude got it wrong twice before Zrzy69's notes
 - [launch-measures-the-first-five-minutes](launch-measures-the-first-five-minutes.md): "ready" meant features done, and 12 pull requests in the last 3 days went to feel and depth; 75% left in 5 minutes, 16% rebirthed (the leader: about 85%); freeze content, play as a stranger on a phone, the first rebirth ends the tutorial, a weekend test first

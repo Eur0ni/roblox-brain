@@ -60,6 +60,11 @@ end
 -- only says PurchaseGranted once its PurchaseId is saved. `grant` changes the data and must not
 -- yield; if it errors, nothing is granted and Roblox retries later. Yields until the save is done.
 function PlayerData.processPurchase(player: Player, purchaseId: string, grant: (Data) -> ()): Enum.ProductPurchaseDecision
+	-- Roblox sends a waiting receipt as soon as a player joins, while their data may still be loading (after a fast
+	-- rejoin the old server has to let go first): wait for it instead of turning the receipt away until next time.
+	while profiles[player] == nil and player.Parent == Players do
+		task.wait()
+	end
 	local profile = profiles[player]
 	if not profile or not profile:IsActive() then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
@@ -72,7 +77,7 @@ function PlayerData.processPurchase(player: Player, purchaseId: string, grant: (
 		table.insert(history, purchaseId)
 		local ok, err = pcall(grant, profile.Data)
 		if not ok then
-			warn(`[PlayerData] Granting purchase {purchaseId} failed: {err}`)
+			warn(`[PlayerData] Granting a purchase failed: {err}`) -- (no ids: the live Error Report counts equal texts as one)
 			table.remove(history, table.find(history, purchaseId) :: number)
 			return Enum.ProductPurchaseDecision.NotProcessedYet
 		end
@@ -98,6 +103,20 @@ function PlayerData.processPurchase(player: Player, purchaseId: string, grant: (
 	return if done then Enum.ProductPurchaseDecision.PurchaseGranted else Enum.ProductPurchaseDecision.NotProcessedYet
 end
 
+-- Makes a loaded profile the player's (nil: forgets it). If another server takes the data over (session lock), this
+-- server stops using it (get() returns nil) and sends the player away; a shutdown kicks everyone by itself. Tests use
+-- it with a stand-in player and a profile from a mock store.
+function PlayerData.track(player: Player, profile: Profile?)
+	profiles[player] = profile
+	if profile then
+		profile.OnSessionEnd:Connect(function()
+			if player.Parent == Players and not ProfileStore.IsClosing then
+				player:Kick("Your data was loaded on another server. Please rejoin.")
+			end
+		end)
+	end
+end
+
 local function onPlayerAdded(player: Player)
 	local profile = store:StartSessionAsync(`Player_{player.UserId}`, {
 		Cancel = function()
@@ -116,11 +135,6 @@ local function onPlayerAdded(player: Player)
 	profile.OnSave:Connect(function()
 		profile.Data.lastOnline = os.time()
 	end)
-	profile.OnSessionEnd:Connect(function()
-		if player.Parent == Players then
-			player:Kick("Your data was loaded on another server. Please rejoin.")
-		end
-	end)
 
 	if player.Parent ~= Players then
 		profile:EndSession()
@@ -128,7 +142,7 @@ local function onPlayerAdded(player: Player)
 	end
 
 	DataTemplate.migrate(profile.Data)
-	profiles[player] = profile
+	PlayerData.track(player, profile)
 	for _, fn in loadedCallbacks do
 		task.spawn(fn, player, profile.Data)
 	end
