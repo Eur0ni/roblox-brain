@@ -57,3 +57,5 @@ skill fixes, and asks before writing. Changes go on a branch with a pull request
 - **Airplanes** ("+1 Paper Planes"): a paper plane throwing simulator with bosses and worlds (2026-11), public
   2026-11-20. Most of the simulator notes, the platform notes, and the launch postmortem
   [postmortems/plus-one-paper-planes](postmortems/plus-one-paper-planes/) come from it.
+- **Tidewright**: a turn-based harbor strategy game for 15+ and adults (2026-11), everyone moves at once, AI captains fill
+  empty seats. Phase 1 (a whole match against AI) built and tested 2026-11-26.
