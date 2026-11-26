@@ -60,12 +60,14 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [late-listeners-get-queued-events](late-listeners-get-queued-events.md): a test listener connected late first gets every event sent before it (Roblox queues them); count from an attribute
 - [mcp-click-by-path](mcp-click-by-path.md): click by `instance_path` with plain names (no emoji); hold a playtest camera with BindToRenderStep
 - [mcp-capture-no-viewports](mcp-capture-no-viewports.md): `screen_capture` leaves ViewportFrames empty; check 3D UI pictures from code
+- [capture-skips-always-on-top-labels](capture-skips-always-on-top-labels.md): a high camera sees an island cover half its own label (use AlwaysOnTop); the MCP's playtest pictures then left those labels out: check them from code
 - [test-quality-level-restore](test-quality-level-restore.md): read Studio's QualityLevel before a low-graphics test and put that exact value back
 - [mcp-cant-save-to-file](mcp-cant-save-to-file.md): the MCP can serialize a model but not write it to disk (localhost HTTP is blocked); the person does Save to File
 - [mcp-capture-works-in-playtest](mcp-capture-works-in-playtest.md): `screen_capture` shows the running playtest without the window in front; never screenshot the person's desktop
 - [moving-hits-check-the-swept-piece](moving-hits-check-the-swept-piece.md): a sweep faster than its own width per server check steps over players; test what it passed since the last check, and test attacks at their far edge
 - [few-pictures-and-where-they-land](few-pictures-and-where-they-land.md): even when a brief asks for many screenshots, check by code and say it in words; a `screen_capture` is saved under the session's `tool-results` folder
 - [mcp-mouse-y-and-kept-globals](mcp-mouse-y-and-kept-globals.md): the MCP mouse's y starts under the top bar (capture y - 58); `_G` survives between execute_luau calls; RenderStepped beats BindToRenderStep, so slow the game for a picture instead
+- [tap-rays-use-screen-points](tap-rays-use-screen-points.md): `input.Position` goes with `ScreenPointToRay`, `GetMouseLocation()` with `ViewportPointToRay`; mixing them put every map tap 58 px off
 - [effect-picture-from-static-parts](effect-picture-from-static-parts.md): the MCP resets the playtest camera after each call; to see an effect's shape, draw one moment of it as parts in Edit mode with its own math, capture, delete
 - [builder-pressed-twice-mixes](builder-pressed-twice-mixes.md): a builder that yields, pressed twice, builds half the world twice; refuse a second press with an `os.time()` mark on the map
 - [effects-for-a-chase-camera](effects-for-a-chase-camera.md): round a fast plane, put events ahead (level or beside is out of view), make trails wider than the plane and reaching back to the camera, pools by distance not time, deep gold for Neon; check with flight-camera pictures, not part counts
@@ -166,6 +168,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [creator-dashboard-uploads-by-browser](creator-dashboard-uploads-by-browser.md): the dashboard only takes a thumbnail after its Upload button was pressed (make the file picker harmless first); the game-page tab takes one file at a time, newest on top; read everything back
 
 ## Game design
+- [simultaneous-move-ai-bounces](simultaneous-move-ai-bounces.md): in an "everyone moves at once" game greedy bots on a symmetric map all pick the same island and bounce (125 a match); score contested targets lower, add randomness, support contested moves; test with many AI-only matches
 - [bosses-walk-and-hunt](bosses-walk-and-hunt.md): a boss standing on its platform feels stiff; the server walks it after the fighters (attributes), clients follow smoothly with a walk cycle, attacks start where it stands
 - [new-boss-new-attack-shapes](new-boss-new-attack-shapes.md): music names on the Rex's sweep, rings and lanes were "the same attacks as dino"; list earlier bosses' shapes first, give the new one shapes none has
 - [stage-music-and-the-lobby](stage-music-and-the-lobby.md): a clamped lane distance made the spawn count as stage 1 (non-stop drums); the lobby keeps the calm lo-fi, every target its own sound, every world a tour track; part 2: switch tracks fast and preload them all, or a flight only plays stage 1
