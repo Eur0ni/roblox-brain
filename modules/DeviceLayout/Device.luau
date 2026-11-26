@@ -57,7 +57,15 @@ function Device.kind(): Kind
 	if GuiService:IsTenFootInterface() then
 		return "console"
 	end
-	if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
+	-- What the player really uses. PreferredInput (newer engines) says Touch on phones and tablets even when a mouse is
+	-- also reported (Studio's device simulator reports both, and the HUD flipped between layouts).
+	local ok, preferred = pcall(function(): any
+		return (UserInputService :: any).PreferredInput
+	end)
+	local touch = if ok and preferred ~= nil
+		then tostring(preferred) == "Enum.PreferredInput.Touch"
+		else UserInputService.TouchEnabled and not UserInputService.MouseEnabled
+	if touch then
 		local size = screenSize()
 		return if math.min(size.X, size.Y) < PHONE_SHORT_SIDE then "phone" else "tablet"
 	end
