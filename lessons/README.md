@@ -80,6 +80,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [freeze-a-short-screen-for-a-picture](freeze-a-short-screen-for-a-picture.md): a 2.6 s result screen ends before an MCP capture; a spawned watcher clones the ScreenGui the moment it appears
 
 ## Luau and engine traps
+- [weldconstraint-measures-when-live](weldconstraint-measures-when-live.md): a cloned model welded with WeldConstraints left its pieces 30-60 studs away (they measure when live, after the Root jumped onto the player); use Welds with C0 measured before parenting
+- [device-simulator-reports-touch-and-mouse](device-simulator-reports-touch-and-mouse.md): the phone simulator reports touch and mouse, so the HUD flipped layouts; Device reads PreferredInput; small-phone layout notes (2x badges, +n floats down, clear the thumbstick ring)
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
 - [streaming-teleport](streaming-teleport.md): `RequestStreamAroundAsync` before teleports
