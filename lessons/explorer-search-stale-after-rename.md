@@ -10,6 +10,12 @@ Studio connection `Selection:Get()` and check it is the right folder (name and c
 File. After saving, check each file's size and what Rojo synced (`ReplicatedStorage.Assets.<Category>` children).
 Overwriting asks "already exists, replace?" (Yes is left of the default No).
 
+**Also (2026-11-26):** the Explorer panel showed only three rows, so a search result inside `AssetStaging` sat
+below the edge. Parenting each folder straight under ServerStorage (unique names `SaveMe<Category>`) put it on the
+second row every time, at the same screen spot. The Save window opens a second or two late: a long typed path lost its
+first letters ("path does not exist"); the window was already in `assets`, so typing only `Finds.rbxm` worked. A
+drag aimed at the divider under the Explorer grabbed the next panel's title and moved the panel instead.
+
 **Rule:** a desk-click right-click acts on the row under the mouse, not on what you selected in code: verify the
 selection through the Studio connection before every Save to File, and verify every saved file's contents.
 Related: `import-3d-by-desktop-clicks`, `desk-typing-follows-caps-lock`, `save-to-file-remembers-folder`.

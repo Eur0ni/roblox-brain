@@ -27,6 +27,12 @@ back round the origin. Check: a board at its designed spot, a tool's blade at -Z
 **Traps:** the inserted pack is a package, and moving its parts out pops a "modifying packages" dialog (press OK,
 never Revert). Removing the last folder under a Rojo `$path` (here `assets/`) crashed `rojo serve`: keep a `.gitkeep`.
 
+**Adding models to a category that already has some (2026-11-26, third batch):** clone
+`ReplicatedStorage.Assets.<Category>` into the staging folder first, import only the new packs into it, then Save to
+File the whole folder. A Blender object left in another scene (the badge renderer's stage) was exported into every
+pack and doubled a tool's pieces; the import step stopped half way on "no Point_Origin marker". Now it skips an id
+without a marker, and the stray pieces (their model names end in `.001`) were deleted from the inserted packs.
+
 **Rule:** for many own models, pack by category, upload through Open Cloud and split in Studio by name; keep the
 model scripts in the repo so any model can be rebuilt. Related: `glb-import-loses-colours`,
 `glb-import-faces-backwards`, `rojo-rbxm-loses-primarypart`, `explorer-search-stale-after-rename`.

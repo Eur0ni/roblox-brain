@@ -48,6 +48,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
 - [mcp-prompt-test-camera](mcp-prompt-test-camera.md): testing a prompt: stand close and turn the camera to it
 - [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
+- [badges-as-toon-renders](badges-as-toon-renders.md): badges and icons from our real models: Blender toon shading and an inverted-hull outline, then SVG discs, words and a sticker outline; layers for icons; empty the render scene before packing
 - [icons-drawn-as-svg](icons-drawn-as-svg.md): draw matching icons as SVG in a Node script, upload them yourself with `open_cloud_invoke`; MCP PreloadAsync always fails
 - [tutorial-guides-3d](tutorial-guides-3d.md): tutorials show world places in 3D (chevrons, an arrow beside the player, a marker) and buttons with a screen arrow; never a screen arrow for a world place
 - [editablemesh-blocked-in-playtest](editablemesh-blocked-in-playtest.md): local meshes can fail in play in a published place; test effects on plain-part stand-ins, never frame rates. In an unpublished place the MCP's Client side built one: a real-triangle FPS test before the import
