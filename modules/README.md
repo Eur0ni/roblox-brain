@@ -23,6 +23,7 @@ to use them.
 | [DeviceLayout](DeviceLayout/) | Phone / tablet / PC / console (TV safe area, controller support): a phone HUD layout (top row in the top bar's band, side grids, bottom corners free, windows that fit), measured gaps, and a DEV phone preview on the PC | `src/client/Ui/` |
 | [LimbRig](LimbRig/) | Moves the limbs of an anchored model made of separate pieces, on each screen: joints from attachments, your poses, smoothed | `src/client/` |
 | [TestRunner](TestRunner/) | Automated tests of the game rules: a `.spec` per system, `t.fresh()` gives the test player a new save, dev command `runTests`; no package needed | `src/server/Tests/` |
+| [AssetCheck](AssetCheck/) | Dev command `assetCheck`: badges, passes and products (id set, on sale, price), then every image, mesh, sound and animation in use, loaded on the player's side, with who made the ones that fail or need sharing; for launch day | `src/server/Tests/` |
 | [Cutscene](Cutscene/) | Plays a camera (field of view, hard cuts), props and bones exported from Blender by `tools/blender-anim`, with events, skip and loop; no Animation asset to upload | `src/client/` + `src/shared/Cutscenes/` |
 
 Dependencies: Purchases and DevTools need PlayerData. PlayerData needs ProfileStore (Wally).
