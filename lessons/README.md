@@ -35,6 +35,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [phone-layout-and-preview](phone-layout-and-preview.md): give phones their own HUD layout (stats in the top bar's row, side grids up top, bottom corners and middle free; [DeviceLayout](../modules/DeviceLayout/)) and check it with a DEV phone preview
 - [overlap-check-misses-canquery-off](overlap-check-misses-canquery-off.md): `GetPartBoundsInBox` and raycasts skip parts with CanQuery off (decorations); walk the parts and compare boxes, in Edit mode and in a playtest
 - [measure-ui-overlaps-in-code](measure-ui-overlaps-in-code.md): layout numbers lie (shadows, depth, pictures sticking up); measure every box's real gap in code
+- [match-the-reference-not-the-layout](match-the-reference-not-the-layout.md): a reference picture means "look like this": compare in-game screenshots part by part before calling it done; an existing UI with the same layout is only the start
+- [ui-traps-tile-corner-and-one-uiscale](ui-traps-tile-corner-and-one-uiscale.md): a tiled image with a UICorner isn't drawn, one UIScale per frame, a frame's UIScale never moves its Position
+- [dev-preview-by-workspace-attribute](dev-preview-by-workspace-attribute.md): a Studio-only workspace attribute `DevPreview` switches the HUD to phone / tablet / console from the MCP
 - [dev-menu-owners-only](dev-menu-owners-only.md): DEV menu by UserId from one shared config, server-checked on every dev remote, never on touch screens
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`; for an input only the device has (a click), a Studio-only BindableEvent on the LocalPlayer
 - [mcp-require-shared-modules](mcp-require-shared-modules.md): require pure modules in the MCP by cloning their folder (a lone clone loses its siblings); listen on a remote from the Server side to see what a client really sends

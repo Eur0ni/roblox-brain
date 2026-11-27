@@ -12,3 +12,7 @@ with a moderation state of "Reviewing", but it loaded and played in Studio strai
 **Rule:** ask for the exact folder path the first time, and don't move files around the check. An
 upload belongs to the account that made it, so it only plays in that account's experiences unless
 it's shared. Check `game.CreatorId` before uploading, and upload to whoever owns the published game.
+
+**After the folder is added (Snow Day Shovelers, 2026-11-27):** Studio reloads its plugins: the MCP's `studio_id`
+changes (call `list_roblox_studios` again) and Rojo disconnects, so it has to be connected again before code changes
+arrive. Six PNG uploads in parallel all came back "Approved" within seconds.
