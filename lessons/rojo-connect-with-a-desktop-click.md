@@ -18,3 +18,8 @@ A desktop click does it properly.
 **Mind:** this takes the person's screen and steals the front window from whatever is open (a game too). Only when
 they said to go on without them, and say afterwards what was opened. In a PowerShell script a parameter `$B` and a
 local `$b` are the same variable (names ignore case): that bug cost a run.
+
+**After a crash (Tidewright, 2026-11-27):** reopening the place shows "Auto Recovery File Found" first: click Ignore
+(the code is in Git, the map in the saved place; never Review, which opens a second copy). Rojo's panel may remember
+another project's port and pop up "Project X is serving... Connect?": Dismiss that, click the port box, Ctrl+A, type
+the game's port, then Connect and Accept. With several Studios open, check the window title before clicking.

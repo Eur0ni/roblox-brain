@@ -37,6 +37,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [measure-ui-overlaps-in-code](measure-ui-overlaps-in-code.md): layout numbers lie (shadows, depth, pictures sticking up); measure every box's real gap in code
 - [dev-menu-owners-only](dev-menu-owners-only.md): DEV menu by UserId from one shared config, server-checked on every dev remote, never on touch screens
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`; for an input only the device has (a click), a Studio-only BindableEvent on the LocalPlayer
+- [mcp-require-shared-modules](mcp-require-shared-modules.md): require pure modules in the MCP by cloning their folder (a lone clone loses its siblings); listen on a remote from the Server side to see what a client really sends
 - [contact-sheet-of-an-avatar-pose](contact-sheet-of-an-avatar-pose.md): see a code-driven avatar move: plain avatar, one anchored clone per frame, a Fixed camera set every frame, plus measured hand and feet
 - [require-cache-clone](require-cache-clone.md): `require(module:Clone())`; the MCP caches too: parent the renamed clone next to the original
 - [screenshot-needs-visible-studio](screenshot-needs-visible-studio.md): Studio must be in front; one capture at a time, they can hang; count `RenderStepped` for a second: 0 = Studio isn't drawing, test the logic from code
@@ -119,6 +120,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [moveto-stops-after-8-seconds](moveto-stops-after-8-seconds.md): `Humanoid:MoveTo` gives up after 8 s, so long NPC walks need asking again; NPCs sharing a field split one list of rows, or lines stay uncut
 - [moveto-leaves-movedirection-zero](moveto-leaves-movedirection-zero.md): `Humanoid:MoveTo` walks without setting `MoveDirection`, so "while walking" features never fire for a scripted player; steer with `Humanoid:Move` from a render step right after the controls
 - [bots-follow-the-old-world](bots-follow-the-old-world.md): bots finished a 512 field's rows on the lawn of the next, 192-stud field; anything that plans a path from the world's shape plans again when it changes; look where the bots are before trusting a timed test
+- [ai-diplomacy-count-the-funnel](ai-diplomacy-count-the-funnel.md): AI pacts changed nothing because one strict answer rule declined almost every ask; count each step of an AI offer funnel before tuning chances
 - [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
 - [edge-effects-need-a-full-screen-layer](edge-effects-need-a-full-screen-layer.md): edge glows and flashes need `ScreenInsets = None` or they stop short of the glass on a notched phone; guide bubbles need their own scale by screen; an overlap check for the phone previews
 - [clocktime-dusk-goes-black](clocktime-dusk-goes-black.md): `ClockTime` just past 18 is a black night; dusk and sunset at about 17.6-17.8
