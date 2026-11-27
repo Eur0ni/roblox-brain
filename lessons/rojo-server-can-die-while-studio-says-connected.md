@@ -12,3 +12,9 @@ game's port), press Okay on the error, check the port box says this folder's por
 before playtesting; a playtest started before the sync runs the old code.
 
 **Rule:** a change that doesn't show up is a dead Rojo until the port answers. Related: `rojo-connect-with-a-desktop-click`.
+
+**Also (Snow Day Shovelers, 2026-11-27):** with a game and two Studios open, free memory fell under 1 GB and the
+`rojo serve` started with `Start-Process rojo.exe ... -WindowStyle Minimized` from Claude's PowerShell died twice
+within minutes. `Start-Process cmd.exe -ArgumentList '/c', 'start "Game Rojo" /min rojo serve' -WorkingDirectory
+<project>` (its own console window) stayed up. Writing the files into Studio another way (a local file server plus
+setting `Source` from the MCP) is blocked by Claude Code's auto mode as undermining the Rojo-only rule: don't.
