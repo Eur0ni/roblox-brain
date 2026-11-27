@@ -44,6 +44,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
+- [mcp-timed-windows-run-out](mcp-timed-windows-run-out.md): MCP calls take seconds, so a 20 s game window closes between them; wait-and-act in one execute_luau, check what a dev command really fakes, DevTools takes the player 2nd (pass nil)
 - [mcp-compile-check](mcp-compile-check.md): in Edit mode, `loadstring(script.Source)` compiles a changed script without running it; do it before every playtest (without Rojo: serve the files read-only on 127.0.0.1)
 - [watching-effects-in-a-playtest](watching-effects-in-a-playtest.md): hold the camera with BindToRenderStep, fly a slow copy in a circle; see-through Neon reads as dull bricks, one see-through ball as a bubble
 - [import-leftovers-float-in-the-map](import-leftovers-float-in-the-map.md): after Save to File, delete the imported pack Folder from the Workspace or it floats in the game
