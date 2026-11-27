@@ -23,3 +23,7 @@ over its whole timeline to look for nil maths and NaN. It reaches nothing the sa
 way round it.
 
 **Rule:** after editing Luau, compile-check the changed scripts in Edit mode before any playtest, yours or the owner's.
+
+**Luau has no tuple types (Tidewright, 2026-11-27):** `local specs: { { string, number, () -> () } } = {...}` is a
+parse error ("Expected '}' ... got ','"), so the whole HUD script failed to load. The compile check caught it before a
+playtest. Write `{ { any } }` and say in a comment what each slot holds.
