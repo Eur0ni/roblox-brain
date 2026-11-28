@@ -136,6 +136,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [ui-from-an-ai-picture](ui-from-an-ai-picture.md): an approved AI-made UI picture is rebuilt from its own pixels (inpaint text out, difference-matte pieces, live fitted text, overlay QC), never redrawn in vectors
 - [detail-pass-builder](detail-pass-builder.md): detail goes in its own builder pass, decoration only (no collide/query/touch), with keep-clear zones for later mission props and one look per room
 - [judge-props-as-a-stage-scene](judge-props-as-a-stage-scene.md): match the best level's density (5-7 kinds a stage plus fill), show props as a whole stage scene with the world's own trees and lamps, pastels on a same-colour ground, landmarks once
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
