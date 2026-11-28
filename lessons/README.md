@@ -27,6 +27,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [stacked-pr-merges-into-its-base](stacked-pr-merges-into-its-base.md): a PR based on another feature branch merges into that branch, not main, and a draft can't be merged; check `gh pr list` before "it's merged", give stacked PRs the base `main`
 
 ## Studio MCP and testing
+- [desk-click-gotchas](desk-click-gotchas.md): negative x needs named args, Git Bash turns "/command" into a path (`MSYS_NO_PATHCONV=1`), a cut-off "connect" may be "Disconnect", find terminal windows by class; shoot after every click
+- [touch-jump-button-moves](touch-jump-button-moves.md): Roblox's touch jump button sits higher than the old numbers (148 up on a small phone, 268 on an iPad): read `TouchGui.JumpButton`, place by it, check a small phone and a tablet
 - [soak-test-from-the-mcp](soak-test-from-the-mcp.md): threads spawned by execute_luau keep running, so a minute-by-minute memory log needs no game code; Studio's memory totals are all of Studio (watch tag trends), and an idle screen stops the client drawing after ~20 min: log frames, keep the screen awake
 - [cloned-game-needs-its-own-mcp](cloned-game-needs-its-own-mcp.md): a cloned teammate's game has no Studio MCP (only `roblox-new-project` adds it); `wally install`, add the MCP for its folder, restart Claude inside it, and check for the MCP before a playtest task
 - [test-a-module-offline-with-the-luau-cli](test-a-module-offline-with-the-luau-cli.md): no Studio? run the real module with the official `luau.exe`, `loadstring` + `setfenv` stand-ins, coroutines for its loops, and exact asserts
@@ -94,6 +96,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [freeze-a-short-screen-for-a-picture](freeze-a-short-screen-for-a-picture.md): a 2.6 s result screen ends before an MCP capture; a spawned watcher clones the ScreenGui the moment it appears
 
 ## Luau and engine traps
+- [client-terrain-rays-pass-through](client-terrain-rays-pass-through.md): terrain in a collision group that doesn't touch Default is invisible to rays: read the voxels (surface = voxel centre + 4 x fill)
 - [weldconstraint-measures-when-live](weldconstraint-measures-when-live.md): a cloned model welded with WeldConstraints left its pieces 30-60 studs away (they measure when live, after the Root jumped onto the player); use Welds with C0 measured before parenting
 - [device-simulator-reports-touch-and-mouse](device-simulator-reports-touch-and-mouse.md): the phone simulator reports touch and mouse, so the HUD flipped layouts; Device reads PreferredInput; small-phone layout notes (2x badges, +n floats down, clear the thumbstick ring)
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
@@ -134,6 +137,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [content-growth-sinks-stacked-signs](content-growth-sinks-stacked-signs.md): a sign laid out by `i * step` sank boards 5-12 underground once 12 streets existed: stack by group, check the last item still fits
 - [judge-props-as-a-stage-scene](judge-props-as-a-stage-scene.md): match the best level's density (5-7 kinds a stage plus fill), show props as a whole stage scene with the world's own trees and lamps, pastels on a same-colour ground, landmarks once
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
