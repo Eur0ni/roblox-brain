@@ -53,6 +53,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
+- [material-maps-are-plugin-only](material-maps-are-plugin-only.md): game scripts can't read MaterialVariant/SurfaceAppearance maps, so assetCheck said NOT CHECKED; check them from the MCP; a group game's Studio playtest checks the game's own asset permission
 - [realistic-humans-need-a-base-mesh](realistic-humans-need-a-base-mesh.md): realistic people from script shapes look like clay; use MPFB (free MakeHuman add-on, CC0 assets) from a script, landmarks from its joint groups, mesh beards not particle strands
 - [stylized-heroes-realistic-monsters](stylized-heroes-realistic-monsters.md): a realistic monster worked, realistic streamer-styled people looked off after a full day; keep people stylized (silhouette + signature props), monsters realistic; MPFB and hair-node traps
 - [script-built-heads-decals-and-hair](script-built-heads-decals-and-hair.md): flat decals sink into round bodies (subdivide them), hair locks must follow the head's surface, sphere beards read as blisters, one flat fringe reads as a sheet; render face close-ups before the sheet
