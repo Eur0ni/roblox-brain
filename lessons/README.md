@@ -224,6 +224,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [snapped-heights-sink-props](snapped-heights-sink-props.md): snapping builders change heights; plan in whole plates, place from one constant, measure the built part
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
+- [ai-mockup-to-textures](ai-mockup-to-textures.md): a ChatGPT mockup's materials (wood, parchment, wax, buttons, icons) cut from its style sheet with Node + ffmpeg, keyed by colour family, 9-sliced in Figma (CROP fills) and Roblox
 - [figma-to-roblox-ui](figma-to-roblox-ui.md): a Figma mockup becomes real UI in Luau for plain shapes and text, PNG pictures for the art (tinted, one sheet, 9-slice), placement through DeviceLayout; no import plugins
 - [pacing-counts-pets](pacing-counts-pets.md): time the economy with pets, items and passes (no pets, typical, best); they multiply far more than you guess
 - [fewer-rebirths-higher-peaks](fewer-rebirths-higher-peaks.md): cutting 1,000 rebirths to 50 at the same pace: a log mapping, max levels that keep the time, stages that need more Power, saves converted once
