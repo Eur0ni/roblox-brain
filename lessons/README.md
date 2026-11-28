@@ -136,6 +136,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [detail-pass-builder](detail-pass-builder.md): detail goes in its own builder pass, decoration only (no collide/query/touch), with keep-clear zones for later mission props and one look per room
 - [judge-props-as-a-stage-scene](judge-props-as-a-stage-scene.md): match the best level's density (5-7 kinds a stage plus fill), show props as a whole stage scene with the world's own trees and lamps, pastels on a same-colour ground, landmarks once
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
@@ -187,6 +188,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [creator-dashboard-uploads-by-browser](creator-dashboard-uploads-by-browser.md): the dashboard only takes a thumbnail after its Upload button was pressed (make the file picker harmless first); the game-page tab takes one file at a time, newest on top; read everything back
 
 ## Game design
+- [respawn-must-not-strand](respawn-must-not-strand.md): for every mission step ask what a respawn does (items given once, camera modes, character vs Player attributes); give tools back, end client-only modes, test by killing the character mid-step
 - [story-parts-with-dev-jumps](story-parts-with-dev-jumps.md): a story chapter as a list of parts with one manager (token, ctx tools), a dev jump to every part and a step-skip, a chained test of all hand-offs; reuse an old system's map with a "hold" switch
 - [simultaneous-move-ai-bounces](simultaneous-move-ai-bounces.md): in an "everyone moves at once" game greedy bots on a symmetric map all pick the same island and bounce (125 a match); score contested targets lower, add randomness, support contested moves; test with many AI-only matches
 - [bosses-walk-and-hunt](bosses-walk-and-hunt.md): a boss standing on its platform feels stiff; the server walks it after the fighters (attributes), clients follow smoothly with a walk cycle, attacks start where it stands
