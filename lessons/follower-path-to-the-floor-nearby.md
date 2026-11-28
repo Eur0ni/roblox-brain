@@ -7,7 +7,10 @@ on top of something the agent can't stand on (a bench, bed, table, crate), and h
 closed keypad door. Kids stand on furniture all the time. (2026-11-28)
 
 **Fix:** when the path to the player fails, try four spots on the floor around them (4 studs out, 2 down) before the
-door logic, and take the first that has a path. Bench: next to you in 5.7 s; table: 7.9 s.
+door logic, and take the first that has a path. Bench: next to you in 5.7 s; table: 7.9 s. **Only spots with a clear
+line from the player** (a raycast from them to the spot, characters excluded): 4 studs out can be the far side of a
+wall or a shut door, and then he stood outside instead of opening the door or waiting at it. The enemy (the Kie) got
+the same fallback, or furniture becomes a safe spot.
 
 **Rule:** a follower's "no path" has more causes than doors: test with the player on every kind of furniture, and in a
 repro hold the player on open floor first (my first test stood them on the bench by accident and looked like a much
