@@ -43,6 +43,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [ui-traps-tile-corner-and-one-uiscale](ui-traps-tile-corner-and-one-uiscale.md): a tiled image with a UICorner isn't drawn, one UIScale per frame, a frame's UIScale never moves its Position
 - [dev-preview-by-workspace-attribute](dev-preview-by-workspace-attribute.md): a Studio-only workspace attribute `DevPreview` switches the HUD to phone / tablet / console from the MCP
 - [dev-menu-owners-only](dev-menu-owners-only.md): DEV menu by UserId from one shared config, server-checked on every dev remote, never on touch screens
+- [test-gamepad-buttons-with-an-attribute](test-gamepad-buttons-with-an-attribute.md): the MCP can't call `ContextActionService:CallFunction` (capability); a Studio-only `DevPadPress` attribute runs the controls' own handler; sticks need a real pad
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`; for an input only the device has (a click), a Studio-only BindableEvent on the LocalPlayer
 - [mcp-require-shared-modules](mcp-require-shared-modules.md): require pure modules in the MCP by cloning their folder (a lone clone loses its siblings); listen on a remote from the Server side to see what a client really sends
 - [contact-sheet-of-an-avatar-pose](contact-sheet-of-an-avatar-pose.md): see a code-driven avatar move: plain avatar, one anchored clone per frame, a Fixed camera set every frame, plus measured hand and feet
@@ -173,6 +174,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [import-3d-remembers-the-file](import-3d-remembers-the-file.md): re-importing a rebuilt .glb from the same path brought back the old shapes; new name per rebuild, check one size in Studio, one importable file per thing, count `Scene` copies
+- [colliders-from-the-blender-script](colliders-from-the-blender-script.md): an imported scene's MeshParts can't collide usefully; the Blender script writes a Luau collider list from the same numbers, the builder makes invisible parts; check with red colliders in one picture
 - [import-3d-by-desktop-clicks](import-3d-by-desktop-clicks.md): Import 3D and Save to File done with desktop clicks, step by step (two screens, the Rojo port, right-click and typing helpers); only while the person is away or says hands off, never Publish or Save to Roblox
 - [floor-cut-along-a-diagonal](floor-cut-along-a-diagonal.md): line the tile grid up with the diagonal and cut its tiles into two wedges each; one shared function decides the sides for server, client and map
 - [brick-grids-for-turned-copies](brick-grids-for-turned-copies.md): a kit that exports half a model needs a grid symmetric about the turn; small bricks on the big grid's faces; separately built meshes must not share a spot (priority + a cube check)
