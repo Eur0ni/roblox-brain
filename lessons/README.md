@@ -94,6 +94,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [freeze-a-short-screen-for-a-picture](freeze-a-short-screen-for-a-picture.md): a 2.6 s result screen ends before an MCP capture; a spawned watcher clones the ScreenGui the moment it appears
 
 ## Luau and engine traps
+- [no-playermodule-freeze-in-your-loop](no-playermodule-freeze-in-your-loop.md): this Roblox build has no PlayerModule (`GetControls():Disable()` hangs) and a client loop that sets WalkSpeed beats any server WalkSpeed: freeze in that loop, driven by a server-set attribute
+- [ray-from-inside-misses](ray-from-inside-misses.md): a ray starting inside a part never hits it: big targets (bosses) need a point-blank check; and look for a door that shut in between
 - [weldconstraint-measures-when-live](weldconstraint-measures-when-live.md): a cloned model welded with WeldConstraints left its pieces 30-60 studs away (they measure when live, after the Root jumped onto the player); use Welds with C0 measured before parenting
 - [device-simulator-reports-touch-and-mouse](device-simulator-reports-touch-and-mouse.md): the phone simulator reports touch and mouse, so the HUD flipped layouts; Device reads PreferredInput; small-phone layout notes (2x badges, +n floats down, clear the thumbstick ring)
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
@@ -185,6 +187,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [creator-dashboard-uploads-by-browser](creator-dashboard-uploads-by-browser.md): the dashboard only takes a thumbnail after its Upload button was pressed (make the file picker harmless first); the game-page tab takes one file at a time, newest on top; read everything back
 
 ## Game design
+- [story-parts-with-dev-jumps](story-parts-with-dev-jumps.md): a story chapter as a list of parts with one manager (token, ctx tools), a dev jump to every part and a step-skip, a chained test of all hand-offs; reuse an old system's map with a "hold" switch
 - [simultaneous-move-ai-bounces](simultaneous-move-ai-bounces.md): in an "everyone moves at once" game greedy bots on a symmetric map all pick the same island and bounce (125 a match); score contested targets lower, add randomness, support contested moves; test with many AI-only matches
 - [bosses-walk-and-hunt](bosses-walk-and-hunt.md): a boss standing on its platform feels stiff; the server walks it after the fighters (attributes), clients follow smoothly with a walk cycle, attacks start where it stands
 - [new-boss-new-attack-shapes](new-boss-new-attack-shapes.md): music names on the Rex's sweep, rings and lanes were "the same attacks as dino"; list earlier bosses' shapes first, give the new one shapes none has
