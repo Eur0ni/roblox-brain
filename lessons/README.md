@@ -94,6 +94,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [freeze-a-short-screen-for-a-picture](freeze-a-short-screen-for-a-picture.md): a 2.6 s result screen ends before an MCP capture; a spawned watcher clones the ScreenGui the moment it appears
 - [count-how-often-a-sound-plays](count-how-often-a-sound-plays.md): log every Sound in one full autoplay match; a fight horn sounded in 8 of 12 Tides until it was only for your own fights (1 in 12)
 - [preview-light-saved-on-lighting](preview-light-saved-on-lighting.md): a preview light saved the game's values on a folder it then rebuilt, and "restored" its own dusk; keep them on Lighting and test the round trip
+- [device-simulator-device-first](device-simulator-device-first.md): `SetOrientationAsync` before a device fails and a pcall skipped `SetDeviceAsync`: the "phone" test was the PC view; return the device id and viewport with every switch
+- [balance-sounds-by-measured-loudness](balance-sounds-by-measured-loudness.md): `PlaybackLoudness` ignores Volume; heard ~ loudness x Volume. A bell peaked 371 vs horns 43 (it would ring 10x louder), the gull recording 6 (silent at 0.03)
 
 ## Luau and engine traps
 - [weldconstraint-measures-when-live](weldconstraint-measures-when-live.md): a cloned model welded with WeldConstraints left its pieces 30-60 studs away (they measure when live, after the Root jumped onto the player); use Welds with C0 measured before parenting
@@ -174,6 +176,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [palette-names-lie](palette-names-lie.md): read a palette's values, not its names ("Rock" was lavender-blue, "Bark" plum); add a new colour instead of one that only sounds right
 - [editablemesh-preview-from-blender](editablemesh-preview-from-blender.md): Blender models in Studio with no upload: a generated data module through Rojo, EditableMesh in Edit mode; centre each piece's points yourself (the roof floated)
 - [font-lacks-small-arrows](font-lacks-small-arrows.md): `▸ ◂` are boxes in Merriweather (`▶ ◀ › »` work); check any symbol on screen in the game font
+- [judge-art-from-the-game-camera](judge-art-from-the-game-camera.md): a harbor beautiful up close was a few dark pixels from the game camera at dusk; copy the camera into a preset, compare lights on one sheet; a pale rim gave islands an outline
 
 - [sounds-process-cc0](sounds-process-cc0.md): store sounds are loud and often ripped; measure and process CC0 files with ffmpeg
 - [music-from-apm](music-from-apm.md): music only from `APMOfficial`; our lo-fi and boss picks; crossfade to boss music on the fight attribute
