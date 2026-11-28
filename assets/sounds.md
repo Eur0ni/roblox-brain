@@ -58,8 +58,15 @@ Roblox and safe. Put ids in the game's `Config/Assets.luau` (an empty string tur
 | Scissor snips | rbxassetid://9118831072, 9118830476, 9118830781, 9118829678 | "Scissors Various Cuts Squeaky Snips" 17, 10, 13, 2; one snip each at 0-0.35, 0-0.35, 0.22-0.55, 0.19-0.5 s (Grass; not heard by a person yet) | Pro Sound Effects |
 | Leaves rustle | rbxassetid://9114518245 | "Foliage Movement 3" (bursting through a hedge); rustles at 0.12-0.42, 0.48-0.75, 1.55-1.85 s | Pro Sound Effects |
 | Crunch | rbxassetid://9113734494 | "Celery Break 2"; cracks at 2.15-2.42 and 2.78-3.05 s, played at 0.8x as a grass crunch | Pro Sound Effects |
+| Water lap (loop) | rbxassetid://9120571336 | "Water Lap Glugs 1", calm lapping by a dock or hull, 27 s; Tidewright's bay at 0.12 | Pro Sound Effects |
+| Gulls (loop) | rbxassetid://9118858002 | "Seagulls 1", a squawking flock, 36 s; far away = 0.03 with an EqualizerSoundEffect (HighGain -18), faded in for a few s about once a minute | Pro Sound Effects |
+| Hand bell | rbxassetid://9113585009 | "Brass Hand Bell 5", taps then a long ring, 8.5 s (Tidewright: orders lock) | Pro Sound Effects |
+| Boat horn | rbxassetid://9120287545 | "Tugboat Horn 2", 3.1 s (Tidewright fight horn at 0.85x); also 9120287542 "Tugboat Horn 1", 3.9 s | Pro Sound Effects |
+| Foghorn (made) | rbxassetid://9120287542 | "Tugboat Horn 1" at 0.6x: a long low blast. No licensed foghorn exists; DistroKid "Fog Horn" 78088618085211 is a 3:46 music track | Pro Sound Effects |
+| Harbor ambiences | rbxassetid://9112829678 | "Marina Ambience 5" (rigging, creaks, gulls, distant traffic, 62 s); also "Harbor Night Presence" 9112793203, "Harbor Constant Water Lap" 9112791689 (has city rumble) | Pro Sound Effects |
 
 ## Images
 | Name | Id | What |
 |---|---|---|
 | RedMoon | rbxassetid://102346175388381 | Our own blood-red moon for the Sky's MoonTextureId |
+| Sunset sky | rbxassetid://15502525195 (Bk), 15502522797 (Dn), 15502524520 (Ft), 15502522129 (Lf), 15502523711 (Rt), 15502526102 (Up) | "Classical Sunset Sky" by 93i Interactive, Creator Store 15502592084, an original render, Creative Commons BY-SA (credit if shipped). Tidewright prototype dusk. Skip "Black Mesa"/"HL2" skies (copied from games) |
