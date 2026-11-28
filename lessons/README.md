@@ -4,6 +4,7 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
+- [models-to-rbxmx-without-save-to-file](models-to-rbxmx-without-save-to-file.md): no Save to File: write an .rbxmx from code (mesh as `MeshContent`); Rojo's live sync can't create meshes, so swap in the staging copies in the open place
 - [branch-in-a-worktree-with-its-own-rojo](branch-in-a-worktree-with-its-own-rojo.md): the person's Rojo serves their branch: work on other branches in git worktrees, each served on its own port, and switch the plugin's port; never stop their Rojo
 - [bring-a-copied-repo-back](bring-a-copied-repo-back.md): a side repo that began as an exact copy comes back with one `git diff --binary` applied on a branch; check the tree hashes match first
 - [model-packs-by-open-cloud](model-packs-by-open-cloud.md): many Blender models into Studio: one .glb pack per category, Open Cloud upload, split by name, 4 Save to Files instead of 28
