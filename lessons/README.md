@@ -24,6 +24,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [crash-mid-git-blanks-files](crash-mid-git-blanks-files.md): a crash during checkout or pull leaves the index, the branch ref and working files as zeros; the six repair steps, and push before switching branches
 - [rojo-connect-with-a-desktop-click](rojo-connect-with-a-desktop-click.md): the person is away: open the place, start Rojo, and press Connect and Accept with `tools/desk-click/screen.ps1` (a screen picture and a click)
 - [rojo-second-game-port](rojo-second-game-port.md): a new game starts from `rojo build -o place.rbxl`; Rojo offers the other game's port 34872: dismiss, type this game's port, read the project name before Accept
+- [rojo-syncback-saves-models](rojo-syncback-saves-models.md): Studio-made models into `assets/` with a scratch `rojo syncback` project on a copy of the saved place: one .rbxm per model, no Save to File clicks
 - [stacked-pr-merges-into-its-base](stacked-pr-merges-into-its-base.md): a PR based on another feature branch merges into that branch, not main, and a draft can't be merged; check `gh pr list` before "it's merged", give stacked PRs the base `main`
 
 ## Studio MCP and testing
@@ -95,6 +96,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [count-how-often-a-sound-plays](count-how-often-a-sound-plays.md): log every Sound in one full autoplay match; a fight horn sounded in 8 of 12 Tides until it was only for your own fights (1 in 12)
 - [preview-light-saved-on-lighting](preview-light-saved-on-lighting.md): a preview light saved the game's values on a folder it then rebuilt, and "restored" its own dusk; keep them on Lighting and test the round trip
 - [device-simulator-device-first](device-simulator-device-first.md): `SetOrientationAsync` before a device fails and a pcall skipped `SetDeviceAsync`: the "phone" test was the PC view; return the device id and viewport with every switch
+- [auto-quality-hides-far-world](auto-quality-hides-far-world.md): a 600-stud strategy camera showed a black bay in a busy laptop's big Play window (automatic graphics quality); the Device Simulator rendered it; test draw distance on a real low-end phone
 - [balance-sounds-by-measured-loudness](balance-sounds-by-measured-loudness.md): `PlaybackLoudness` ignores Volume; heard ~ loudness x Volume. A bell peaked 371 vs horns 43 (it would ring 10x louder), the gull recording 6 (silent at 0.03)
 
 ## Luau and engine traps

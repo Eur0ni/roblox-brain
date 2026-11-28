@@ -60,5 +60,13 @@ when they said to go on without them, say afterwards exactly what was clicked, a
 new model is then one picture for them first. A PowerShell `-File` call reads an argument like `-6` as a parameter
 name: pass a word ("down") instead.
 
+**More from 2026-11-28** (Tidewright, "put it in" while Jakub was out; another Claude shared the mouse, so a
+`SCREEN_LOCK.txt` was taken for the clicks and deleted after):
+- File (16, 33) opens the menu; "Import  Ctrl+M" was the 8th line (y 183), well away from Publish.
+- The Import Preview names the model **"Scene"** (its Name box), "Upload to Roblox" is on, "Import as Package" off;
+  open "File Geometry" to check Scale Unit = Stud, then Import. 102 meshes arrived in 10 s, each MeshPart wrapped in
+  its own Model, named after its node without the "_Node" ending.
+- Saving to the repo needed no clicks at all: `rojo-syncback-saves-models`.
+
 **Rule:** away and asked to build: import it yourself this way. Back at the computer: show one picture, import on
 their word. Related: `rojo-connect-with-a-desktop-click`, `mcp-cant-save-to-file`, `import-3d-remembers-the-file`.
