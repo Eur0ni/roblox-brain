@@ -26,6 +26,10 @@ The MCP's client code then sets `workspace:SetAttribute("DevPadPress", "ButtonY#
 open? Ready button text? `GuiService.SelectedObject`?). Every button was tested in a running match this way, including
 X starting the Tide.
 
+**Also:** the MCP's `user_keyboard_input` can press `ButtonX`, `ButtonY`... and InputBegan / ContextActionService
+handlers get them (modules/DeviceLayout/README.md), but they count as keyboard input, so pad pictures don't show and
+Roblox's own "A presses the selected button" doesn't happen. The attribute works when that tool isn't allowed.
+
 **Rule:** for input only a device makes (a pad button, like a click: `mcp-separate-vm`), give the module a Studio-only
 attribute or BindableEvent that runs the same handler. The sticks can't be faked this way (they're read from
 `GetGamepadState` each frame); check those with a real controller. Strategy screens with a controller: a crosshair in
