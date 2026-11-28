@@ -10,3 +10,8 @@ allowlist"), and pasting kilobytes of base64 back through a file write is too er
 **Rule:** Import 3D and Save to File are the person's steps. Give the exact path (`assets/<Folder>/<name>.rbxm`), then find
 the file (often in `Documents\MyRobloxGame\assets`, see [save-to-file-remembers-folder](save-to-file-remembers-folder.md))
 and move and commit it yourself. Check before testing art: an unsaved pack means the game still loads the old one.
+
+**A way round it with no file (Odyssey 9, 2026-11-28):** for your own uploaded models, `InsertService:LoadAsset(id)` works
+in Edit mode from the MCP, so a builder script can rebuild the models into the place (ServerStorage) every time BuildWorld
+runs, and the place keeps them like the map. No Save to File, no `.rbxm`, rebuildable from the repo plus one asset id
+(`blender-characters-to-r15-rigs`).
