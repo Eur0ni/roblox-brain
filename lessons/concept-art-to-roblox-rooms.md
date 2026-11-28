@@ -35,6 +35,14 @@ other six areas. Jakub: "looks great, carry on".
   green. Coloured lights are accents: low brightness, short range, shadows on.
 - **Lua `string.find` treats `-` as a pattern character.** A check like `src:find("NZ - 7.5")` failed although the text
   was there. Use `find(text, 1, true)` for plain text.
+- **Scaled text stops at 100 px.** A 4-stud-tall sign at 60 pixels per stud still gets text under 2 studs tall. Give the
+  SurfaceGui about 90 px across the face's height: PixelsPerStud = 90 / that height (coarser for big signs).
+- **Text on a floor (a Top face) reads with its top toward the part's -X and its right toward -Z.** To read it while
+  walking +X, turn the part 180 degrees round Y and make its Z size the text's width.
+- **A game script may repaint a part you dressed** (zero-g rings: orange, green once passed). Making it Neon turned both
+  colours pale yellow. Leave the material of parts the game recolours.
+- **Check which concept pictures you really have before claiming you follow them.** Only 5 of 16 arrived; the rest were
+  built from the briefs, and the code comments first said otherwise. List the files in the concepts folder at the start.
 - **A cutscene loop that sleeps, then sets a colour, can undo the cleanup when the cutscene is skipped.** Check the
   "still playing" token again after every wait.
 
