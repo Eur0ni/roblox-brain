@@ -19,6 +19,7 @@ to use them.
 | [SlotKit](SlotKit/) | Things you own in stacks and pick a few of (items, pets): the rules, the slots menu, the opening popup, the cartoon UI kit | `src/shared/` + `src/client/Ui/` |
 | [SoundLevels](SoundLevels/) | Every sound id and volume in one place: Master/Music/Effects/Ambient groups, music fade-in, quiet positional loops | `src/shared/` |
 | [Analytics](Analytics/) | Roblox's Creator Dashboard: the new-player funnel, recurring funnels, the currency economy, custom events; batched, rate-limited, nothing sent from Studio | `src/server/` |
+| [Badges](Badges/) | Roblox badges: each tried once per visit, nothing sent from Studio, ids 0 until made; decide them from the save (catch-up on load); at most 5 a day are free | `src/server/` + `src/shared/Config/` |
 | [Leaderboards](Leaderboards/) | "The most X ever" boards, the same in every server (OrderedDataStores, a logarithm for huge numbers), this server's players mixed in live; Airplanes' own files, not made general yet | `src/server/`, `src/client/` |
 | [DeviceLayout](DeviceLayout/) | Phone / tablet / PC / console (TV safe area, controller support): a phone HUD layout (top row in the top bar's band, side grids, bottom corners free, windows that fit), measured gaps, and a DEV phone preview on the PC | `src/client/Ui/` |
 | [LimbRig](LimbRig/) | Moves the limbs of an anchored model made of separate pieces, on each screen: joints from attachments, your poses, smoothed | `src/client/` |
