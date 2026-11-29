@@ -70,3 +70,10 @@ name: pass a word ("down") instead.
 
 **Rule:** away and asked to build: import it yourself this way. Back at the computer: show one picture, import on
 their word. Related: `rojo-connect-with-a-desktop-click`, `mcp-cant-save-to-file`, `import-3d-remembers-the-file`.
+
+**More from 2026-11-29** (Odyssey 9, a 7-module corridor pack, Studio on the left screen):
+- **Import Preview's per-model tick boxes ignore clicks** (one click in three landed; Space did nothing). To import
+  one model of a pack, import the whole file and delete the spare copies through the Studio connection.
+- With Studio maximised on the left screen, the Explorer's right-click menu and its Save / Export submenu open to the
+  LEFT of the mouse. A left click on an already selected row starts a rename (Esc cancels it); keys sent while no
+  menu is open move the Explorer selection (Up Up Enter renamed Terrain once). Take a picture of the open menu first.
