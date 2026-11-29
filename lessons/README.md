@@ -121,6 +121,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [prompt-inside-prop](prompt-inside-prop.md): prompts inside props never show
 - [scaleto-is-relative](scaleto-is-relative.md): scale from `GetScale()`
 - [client-motion-drift](client-motion-drift.md): client motion from recorded rest offsets, not the pivot
+- [strategy-camera-haze](strategy-camera-haze.md): a camera looking 500-900 studs turned the board into fog with only names showing: one module owns Atmosphere.Density, thinner in a match; judge far views in a playtest (the edit viewport blurs past ~500 studs)
+- [decal-top-face-turned-half-round](decal-top-face-turned-half-round.md): a Top-face Decal shows the file turned 180 degrees (left column at +X, top row at +Z); test with something lopsided; seamless tiles need every noise term to repeat once per tile
 - [far-objects-in-fog](far-objects-in-fog.md): sky things go on the Sky; in a thick fog nothing past about 100 studs shows (Neon and SurfaceGui pictures too), so a background needs a thinner fog
 - [duplicate-lighting](duplicate-lighting.md): the Baseplate template doubles Atmosphere and Bloom
 - [new-emoji-render-blank](new-emoji-render-blank.md): Unicode 12 emoji or older; arrow symbols (➤ ⬇) too: build arrows from Frames

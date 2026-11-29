@@ -12,3 +12,7 @@ The Accept list then names the project ("Sync changes for project 'grass-game'")
 **Rule:** every game gets its own `servePort` in `default.project.json`. A brand-new game starts from
 `rojo build -o <name>.rbxl` (place files are git-ignored). When Rojo offers to connect, check the project name and port
 first. Related: `rojo-connect-with-a-desktop-click`.
+
+Again in Tidewright (2026-11-29, Odyssey9 serving on 34872): the first click on the port box only focused the Rojo
+panel and the typing went nowhere; click the box a second time, then select all and type the port. Look at a cropped
+screenshot of the box before pressing Connect.
