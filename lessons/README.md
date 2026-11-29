@@ -4,6 +4,7 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
+- [models-to-rbxmx-without-save-to-file](models-to-rbxmx-without-save-to-file.md): no Save to File: write an .rbxmx from code (mesh as `MeshContent`); Rojo's live sync can't create meshes, so swap in the staging copies in the open place
 - [branch-in-a-worktree-with-its-own-rojo](branch-in-a-worktree-with-its-own-rojo.md): the person's Rojo serves their branch: work on other branches in git worktrees, each served on its own port, and switch the plugin's port; never stop their Rojo
 - [bring-a-copied-repo-back](bring-a-copied-repo-back.md): a side repo that began as an exact copy comes back with one `git diff --binary` applied on a branch; check the tree hashes match first
 - [model-packs-by-open-cloud](model-packs-by-open-cloud.md): many Blender models into Studio: one .glb pack per category, Open Cloud upload, split by name, 4 Save to Files instead of 28
@@ -24,9 +25,12 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [crash-mid-git-blanks-files](crash-mid-git-blanks-files.md): a crash during checkout or pull leaves the index, the branch ref and working files as zeros; the six repair steps, and push before switching branches
 - [rojo-connect-with-a-desktop-click](rojo-connect-with-a-desktop-click.md): the person is away: open the place, start Rojo, and press Connect and Accept with `tools/desk-click/screen.ps1` (a screen picture and a click)
 - [rojo-second-game-port](rojo-second-game-port.md): a new game starts from `rojo build -o place.rbxl`; Rojo offers the other game's port 34872: dismiss, type this game's port, read the project name before Accept
+- [rojo-syncback-saves-models](rojo-syncback-saves-models.md): Studio-made models into `assets/` with a scratch `rojo syncback` project on a copy of the saved place: one .rbxm per model, no Save to File clicks
 - [stacked-pr-merges-into-its-base](stacked-pr-merges-into-its-base.md): a PR based on another feature branch merges into that branch, not main, and a draft can't be merged; check `gh pr list` before "it's merged", give stacked PRs the base `main`
 
 ## Studio MCP and testing
+- [desk-click-gotchas](desk-click-gotchas.md): negative x needs named args, Git Bash turns "/command" into a path (`MSYS_NO_PATHCONV=1`), a cut-off "connect" may be "Disconnect", find terminal windows by class; shoot after every click
+- [touch-jump-button-moves](touch-jump-button-moves.md): Roblox's touch jump button sits higher than the old numbers (148 up on a small phone, 268 on an iPad): read `TouchGui.JumpButton`, place by it, check a small phone and a tablet
 - [soak-test-from-the-mcp](soak-test-from-the-mcp.md): threads spawned by execute_luau keep running, so a minute-by-minute memory log needs no game code; Studio's memory totals are all of Studio (watch tag trends), and an idle screen stops the client drawing after ~20 min: log frames, keep the screen awake
 - [cloned-game-needs-its-own-mcp](cloned-game-needs-its-own-mcp.md): a cloned teammate's game has no Studio MCP (only `roblox-new-project` adds it); `wally install`, add the MCP for its folder, restart Claude inside it, and check for the MCP before a playtest task
 - [test-a-module-offline-with-the-luau-cli](test-a-module-offline-with-the-luau-cli.md): no Studio? run the real module with the official `luau.exe`, `loadstring` + `setfenv` stand-ins, coroutines for its loops, and exact asserts
@@ -39,6 +43,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [ui-traps-tile-corner-and-one-uiscale](ui-traps-tile-corner-and-one-uiscale.md): a tiled image with a UICorner isn't drawn, one UIScale per frame, a frame's UIScale never moves its Position
 - [dev-preview-by-workspace-attribute](dev-preview-by-workspace-attribute.md): a Studio-only workspace attribute `DevPreview` switches the HUD to phone / tablet / console from the MCP
 - [dev-menu-owners-only](dev-menu-owners-only.md): DEV menu by UserId from one shared config, server-checked on every dev remote, never on touch screens
+- [test-gamepad-buttons-with-an-attribute](test-gamepad-buttons-with-an-attribute.md): the MCP can't call `ContextActionService:CallFunction` (capability); a Studio-only `DevPadPress` attribute runs the controls' own handler (or `user_keyboard_input`, as keyboard); sticks need a real pad
 - [mcp-separate-vm](mcp-separate-vm.md): drive the game through `ServerStorage.DevTools`; for an input only the device has (a click), a Studio-only BindableEvent on the LocalPlayer
 - [mcp-require-shared-modules](mcp-require-shared-modules.md): require pure modules in the MCP by cloning their folder (a lone clone loses its siblings); listen on a remote from the Server side to see what a client really sends
 - [contact-sheet-of-an-avatar-pose](contact-sheet-of-an-avatar-pose.md): see a code-driven avatar move: plain avatar, one anchored clone per frame, a Fixed camera set every frame, plus measured hand and feet
@@ -48,6 +53,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-movement-from-client](mcp-movement-from-client.md): move the character from the client; 2-player tests need the user
 - [datastores-in-studio](datastores-in-studio.md): publish + API access for saving in Studio
 - [mcp-capability-blocks-tools](mcp-capability-blocks-tools.md): the MCP can be blocked from builders and DevTools; click the DEV panel and change instances instead
+- [material-maps-are-plugin-only](material-maps-are-plugin-only.md): game scripts can't read MaterialVariant/SurfaceAppearance maps, so assetCheck said NOT CHECKED; check them from the MCP; a group game's Studio playtest checks the game's own asset permission
 - [realistic-humans-need-a-base-mesh](realistic-humans-need-a-base-mesh.md): realistic people from script shapes look like clay; use MPFB (free MakeHuman add-on, CC0 assets) from a script, landmarks from its joint groups, mesh beards not particle strands
 - [stylized-heroes-realistic-monsters](stylized-heroes-realistic-monsters.md): a realistic monster worked, realistic streamer-styled people looked off after a full day; keep people stylized (silhouette + signature props), monsters realistic; MPFB and hair-node traps
 - [script-built-heads-decals-and-hair](script-built-heads-decals-and-hair.md): flat decals sink into round bodies (subdivide them), hair locks must follow the head's surface, sphere beards read as blisters, one flat fringe reads as a sheet; render face close-ups before the sheet
@@ -55,6 +61,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-timed-windows-run-out](mcp-timed-windows-run-out.md): MCP calls take seconds, so a 20 s game window closes between them; wait-and-act in one execute_luau, check what a dev command really fakes, DevTools takes the player 2nd (pass nil)
 - [mcp-compile-check](mcp-compile-check.md): in Edit mode, `loadstring(script.Source)` compiles a changed script without running it; do it before every playtest (without Rojo: serve the files read-only on 127.0.0.1)
 - [watching-effects-in-a-playtest](watching-effects-in-a-playtest.md): hold the camera with BindToRenderStep, fly a slow copy in a circle; see-through Neon reads as dull bricks, one see-through ball as a bubble
+- [map-briefs-for-concept-art](map-briefs-for-concept-art.md): inventory a map for an AI redesign: export part boxes from Studio, shoot each room in a playtest with one attribute-driven camera rig (entrance, opposite corner, top-down cutaway), plans in the same +Z-down view, one sheet + self-contained brief per room
+- [concept-art-to-roblox-rooms](concept-art-to-roblox-rooms.md): reskin real rooms from AI concepts without moving gameplay: generated PBR maps as MaterialVariants, one non-colliding Dress<Room> builder per room, lights keep a calm colour; Glass hides see-through things behind it, Reflectance veils them, Neon reads brighter than its colour
+- [hud-kit-sheet-to-roblox](hud-kit-sheet-to-roblox.md): a ChatGPT HUD kit sheet into real HUD frames: matte only what is outside, trace the glass from a seed, refill baked text from the row grain, 5-slice through plain metal, live text, CanvasGroup fades
 - [import-leftovers-float-in-the-map](import-leftovers-float-in-the-map.md): after Save to File, delete the imported pack Folder from the Workspace or it floats in the game
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader
 - [mcp-prompt-test-camera](mcp-prompt-test-camera.md): testing a prompt: stand close and turn the camera to it
@@ -92,10 +101,16 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [close-only-your-own-studio](close-only-your-own-studio.md): test in a throwaway copy of the place and close it by its window title, never every Studio process
 - [mcp-test-loops-must-yield](mcp-test-loops-must-yield.md): MCP code has no script timeout: one loop path without a wait froze Studio for hours; wait on every pass, check long tests early, find hangs in Studio's log (HangMonitor); under load, wait for a long test from the Client side (Server-side waits of 30+ s failed)
 - [freeze-a-short-screen-for-a-picture](freeze-a-short-screen-for-a-picture.md): a 2.6 s result screen ends before an MCP capture; a spawned watcher clones the ScreenGui the moment it appears
+- [count-how-often-a-sound-plays](count-how-often-a-sound-plays.md): log every Sound in one full autoplay match; a fight horn sounded in 8 of 12 Tides until it was only for your own fights (1 in 12)
+- [preview-light-saved-on-lighting](preview-light-saved-on-lighting.md): a preview light saved the game's values on a folder it then rebuilt, and "restored" its own dusk; keep them on Lighting and test the round trip
+- [device-simulator-device-first](device-simulator-device-first.md): `SetOrientationAsync` before a device fails and a pcall skipped `SetDeviceAsync`: the "phone" test was the PC view; return the device id and viewport with every switch
+- [auto-quality-hides-far-world](auto-quality-hides-far-world.md): a 600-stud strategy camera showed a black bay in a busy laptop's big Play window (automatic graphics quality); the Device Simulator rendered it; test draw distance on a real low-end phone
+- [balance-sounds-by-measured-loudness](balance-sounds-by-measured-loudness.md): `PlaybackLoudness` ignores Volume; heard ~ loudness x Volume. A bell peaked 371 vs horns 43 (it would ring 10x louder), the gull recording 6 (silent at 0.03)
 
 ## Luau and engine traps
 - [no-playermodule-freeze-in-your-loop](no-playermodule-freeze-in-your-loop.md): this Roblox build has no PlayerModule (`GetControls():Disable()` hangs) and a client loop that sets WalkSpeed beats any server WalkSpeed: freeze in that loop, driven by a server-set attribute
 - [ray-from-inside-misses](ray-from-inside-misses.md): a ray starting inside a part never hits it: big targets (bosses) need a point-blank check; and look for a door that shut in between
+- [client-terrain-rays-pass-through](client-terrain-rays-pass-through.md): terrain in a collision group that doesn't touch Default is invisible to rays: read the voxels (surface = voxel centre + 4 x fill)
 - [weldconstraint-measures-when-live](weldconstraint-measures-when-live.md): a cloned model welded with WeldConstraints left its pieces 30-60 studs away (they measure when live, after the Root jumped onto the player); use Welds with C0 measured before parenting
 - [device-simulator-reports-touch-and-mouse](device-simulator-reports-touch-and-mouse.md): the phone simulator reports touch and mouse, so the HUD flipped layouts; Device reads PreferredInput; small-phone layout notes (2x badges, +n floats down, clear the thumbstick ring)
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
@@ -118,6 +133,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [idle-and-hit-tweens-fight](idle-and-hit-tweens-fight.md): an idle loop and a hit tween on the same value jitter; give them separate channels
 - [thousands-of-moving-parts](thousands-of-moving-parts.md): one `BulkMoveTo` a frame for only the moving parts; a wave lets cells in when it reaches them; far parts jump; `BulkMoveMode` has no `FireNoEvents`
 - [terrain-layer-height-and-walk-through](terrain-layer-height-and-walk-through.md): a thin Terrain layer at an exact height (over a full voxel the surface is 2 + 4 x fill above the voxel's floor: knee-high needs a column under the street) that players walk through (a server-made collision group that touches nothing)
+- [low-quality-hides-far-models](low-quality-hides-far-models.md): at graphics quality 1 Roblox doesn't draw models ~470+ studs from the camera (a strategy board showed an empty sea); test quality 1 and 2 from the MCP client, keep what matters near or in BillboardGuis, check a cheap phone
 - [big-field-draw-near-the-camera](big-field-draw-near-the-camera.md): a world too big to draw whole: parts only in chunks near the camera, from a pool per mesh, one chunk a frame, a drop radius past the draw radius, one flat tile per far chunk that still shows the state (512 field: at most 12,672 parts, same FPS as 256)
 - [gui-child-named-like-a-property](gui-child-named-like-a-property.md): a button named "Style" is shadowed by `Frame.Style`; never name a child like its parent's property
 - [zindex-zero-hides-plain-frames](zindex-zero-hides-plain-frames.md): in a Sibling layer a ZIndex 0 holder's plain frames weren't drawn (start at 1); measure an overlay's pixels from a full-size picture, don't eyeball small shots; whole pixels or the seams show
@@ -138,6 +154,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 ## Models and art
 - [ui-from-an-ai-picture](ui-from-an-ai-picture.md): an approved AI-made UI picture is rebuilt from its own pixels (inpaint text out, difference-matte pieces, live fitted text, overlay QC), never redrawn in vectors
 - [detail-pass-builder](detail-pass-builder.md): detail goes in its own builder pass, decoration only (no collide/query/touch), with keep-clear zones for later mission props and one look per room
+- [content-growth-sinks-stacked-signs](content-growth-sinks-stacked-signs.md): a sign laid out by `i * step` sank boards 5-12 underground once 12 streets existed: stack by group, check the last item still fits
 - [judge-props-as-a-stage-scene](judge-props-as-a-stage-scene.md): match the best level's density (5-7 kinds a stage plus fill), show props as a whole stage scene with the world's own trees and lamps, pastels on a same-colour ground, landmarks once
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
@@ -166,6 +183,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [import-3d-remembers-the-file](import-3d-remembers-the-file.md): re-importing a rebuilt .glb from the same path brought back the old shapes; new name per rebuild, check one size in Studio, one importable file per thing, count `Scene` copies
+- [colliders-from-the-blender-script](colliders-from-the-blender-script.md): an imported scene's MeshParts can't collide usefully; the Blender script writes a Luau collider list from the same numbers, the builder makes invisible parts; check with red colliders in one picture
 - [import-3d-by-desktop-clicks](import-3d-by-desktop-clicks.md): Import 3D and Save to File done with desktop clicks, step by step (two screens, the Rojo port, right-click and typing helpers); only while the person is away or says hands off, never Publish or Save to Roblox
 - [floor-cut-along-a-diagonal](floor-cut-along-a-diagonal.md): line the tile grid up with the diagonal and cut its tiles into two wedges each; one shared function decides the sides for server, client and map
 - [brick-grids-for-turned-copies](brick-grids-for-turned-copies.md): a kit that exports half a model needs a grid symmetric about the turn; small bricks on the big grid's faces; separately built meshes must not share a spot (priority + a cube check)
@@ -174,6 +192,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [threejs-glb-quirks](threejs-glb-quirks.md): three.js .glb files hide a scale (0.008), move pieces, use marker nodes, and import into `AuxScene`; pick `-Scale` from the height you want
 - [ui-pictures-from-screenshots](ui-pictures-from-screenshots.md): cut screenshot UI art along its frame (`tools/cut-card`), check the corners before uploading: upload ids never change
 - [palette-names-lie](palette-names-lie.md): read a palette's values, not its names ("Rock" was lavender-blue, "Bark" plum); add a new colour instead of one that only sounds right
+- [editablemesh-preview-from-blender](editablemesh-preview-from-blender.md): Blender models in Studio with no upload: a generated data module through Rojo, EditableMesh in Edit mode; centre each piece's points yourself (the roof floated)
+- [font-lacks-small-arrows](font-lacks-small-arrows.md): `▸ ◂` are boxes in Merriweather (`▶ ◀ › »` work); check any symbol on screen in the game font
+- [judge-art-from-the-game-camera](judge-art-from-the-game-camera.md): a harbor beautiful up close was a few dark pixels from the game camera at dusk; copy the camera into a preset, compare lights on one sheet; a pale rim gave islands an outline
 
 - [sounds-process-cc0](sounds-process-cc0.md): store sounds are loud and often ripped; measure and process CC0 files with ffmpeg
 - [music-from-apm](music-from-apm.md): music only from `APMOfficial`; our lo-fi and boss picks; crossfade to boss music on the fight attribute
@@ -214,6 +235,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [snapped-heights-sink-props](snapped-heights-sink-props.md): snapping builders change heights; plan in whole plates, place from one constant, measure the built part
 - [upgrades-change-the-machine](upgrades-change-the-machine.md): upgrades change the thing itself
 - [kid-clear-ui](kid-clear-ui.md): one menu per feature, picture cards, colour states
+- [ai-mockup-to-textures](ai-mockup-to-textures.md): a ChatGPT mockup's materials (wood, parchment, wax, buttons, icons) cut from its style sheet with Node + ffmpeg, keyed by colour family, 9-sliced in Figma (CROP fills) and Roblox
 - [figma-to-roblox-ui](figma-to-roblox-ui.md): a Figma mockup becomes real UI in Luau for plain shapes and text, PNG pictures for the art (tinted, one sheet, 9-slice), placement through DeviceLayout; no import plugins
 - [pacing-counts-pets](pacing-counts-pets.md): time the economy with pets, items and passes (no pets, typical, best); they multiply far more than you guess
 - [fewer-rebirths-higher-peaks](fewer-rebirths-higher-peaks.md): cutting 1,000 rebirths to 50 at the same pace: a log mapping, max levels that keep the time, stages that need more Power, saves converted once

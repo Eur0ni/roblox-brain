@@ -45,6 +45,7 @@ local MAX_LOOKUPS = 40 -- GetProductInfo calls (sounds, animations, ids in code 
 
 local player = Players.LocalPlayer
 local assets: { [number]: Asset } = {}
+local unreadable: { [string]: number } = {} -- class -> properties a game script isn't allowed to read
 
 local function idOf(url: string): number?
 	return tonumber(string.match(url, "^rbxassetid://(%d+)") or string.match(url, "roblox%.com/asset/%?id=(%d+)"))
@@ -88,6 +89,8 @@ local function scan(root: Instance)
 				end)
 				if ok then
 					add(value, kind, item:GetFullName(), item)
+				else -- MaterialVariant and SurfaceAppearance maps: only plugins may read them
+					unreadable[item.ClassName] = (unreadable[item.ClassName] or 0) + 1
 				end
 			end
 		end
@@ -234,6 +237,15 @@ end
 table.sort(kinds)
 table.insert(lines, 1, `[AssetCheck] {#sorted} assets ({table.concat(kinds, ", ")}): {#sorted - failed} load, {failed} don't`
 	.. `, {toShare} to share with the group game; loading took {seconds} s{if lookups >= MAX_LOOKUPS then "; creator lookups stopped at " .. MAX_LOOKUPS else ""}`)
+local skipped = {}
+for class, n in unreadable do
+	table.insert(skipped, `{class}: {n} maps`)
+end
+if #skipped > 0 then
+	table.sort(skipped)
+	table.insert(lines, 2, `NOT CHECKED: pictures a game script may not read ({table.concat(skipped, ", ")}); play the game`
+		.. ` in Studio and look for "Failed to load" or "not authorized" lines instead`)
+end
 local text = table.concat(lines, "\n[AssetCheck] ")
 print(text)
 player:SetAttribute("AssetCheck", text)
