@@ -30,6 +30,8 @@ pass and about 45 tool calls in Studio.
   works alone; send the art direction first in one chat. A private Artifact page with a Copy button per brief made it
   easy to feed ChatGPT from a phone.
 
+- **Editor shots instead of a playtest** (the user is gaming or Play is busy): point the Edit camera (CameraType Scriptable, CFrame + Focus), set the game's own lighting by hand for that area (daylight values, a dark-zone light plus a stand-in SpotLight for the flashlight), put everything back and save. **Turn the Select tool's Snap off first** (open_plugin BuilderTools TogglePivotSnap): it draws white tick-marked snap lines on whatever surface sits under the mouse pointer, at the same screen spot in every shot. Turn it back on after. Same-angle comparison sheets (concept above, Roblox below) are what ChatGPT reviews best.
+
 **What the pass also caught:** a real bug (walkway lamp posts standing inside a dark training hall), an unlit planet that
 showed black through the "big window", a green airlock light flooding a whole room, Neon light panels staying white in
 a power cut. Shooting every room from two sides finds what a play-through misses.
