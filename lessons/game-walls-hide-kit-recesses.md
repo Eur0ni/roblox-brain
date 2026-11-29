@@ -12,3 +12,9 @@ parts) is hidden. An attribute marks a wall as done, so running the builder agai
 
 **Rule:** before placing art over the game's blockout, check every recess, hole and window in the art against the
 blockout behind it. Collision stays the simple shape (the brief's "keep the invisible collision"); only its look goes.
+
+**The floor too (same day):** close-ups showed big stepped dark blocks on the floor grates. They looked like jagged
+shadow edges, but they stayed with every light's shadows off: the game's floor slab (top y 0) and the kit's floor plates
+(top y 0) z-fought, the screen flickering between the two in blocks. The perforated plates in the first screenshots were
+the old slab showing through. Fix: the slab keeps its collision with Transparency 1. Test for z-fighting first when
+"shadows" have stair steps: turn shadows off, then hide the blockout part under the art.
