@@ -19,3 +19,6 @@ relative to each other).
 
 **Rule:** check one module straight after the import: the floor's edge should meet the Root, and the names should be
 the group names. See `import-3d-scene-wrapper` for the `Scene` model around it all.
+
+**And .001 suffixes:** naming every module's mesh data "Floor", "Structure"... makes Blender rename the duplicates
+("Floor.005"), and Import 3D keeps the suffix. Strip it after the import: `part.Name = part.Name:gsub("%.%d+$", "")`.
