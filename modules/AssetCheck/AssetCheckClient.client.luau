@@ -197,8 +197,9 @@ local function about(asset: Asset): (string, boolean)
 		return if infos[asset.id] == false then " (Roblox doesn't know this id)" else "", false
 	end
 	local creator = facts.Creator or {}
-	local person = creator.CreatorType == "User" and creator.CreatorTargetId ~= 1 -- 1 = Roblox itself
-	return ` "{facts.Name}" by {if person then "the person" else "the group"} {creator.Name}`, person
+	-- 1 = Roblox itself; public-domain audio (APMOfficial, ProSoundEffects, DistrokidOfficial) plays in any game
+	local person = creator.CreatorType == "User" and creator.CreatorTargetId ~= 1 and not facts.IsPublicDomain
+	return ` "{facts.Name}" by {if creator.CreatorType == "User" then "the person" else "the group"} {creator.Name}`, person
 end
 
 local sorted: { Asset } = {}
