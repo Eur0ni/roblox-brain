@@ -30,6 +30,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [stacked-pr-merges-into-its-base](stacked-pr-merges-into-its-base.md): a PR based on another feature branch merges into that branch, not main, and a draft can't be merged; check `gh pr list` before "it's merged", give stacked PRs the base `main`
 
 ## Studio MCP and testing
+- [measure-a-model-swap-in-a-playtest](measure-a-model-swap-in-a-playtest.md): compare art versions by SceneAnalysisService triangles and draw calls at fixed camera distances, not Studio FPS; a close-up model far from the camera still cost 36k triangles; hold the play camera with BindToRenderStep; DevTools:Invoke takes the player first
 - [edit-mode-captures-and-graphics-memory](edit-mode-captures-and-graphics-memory.md): in Edit mode aim the camera with `execute_luau`, then `screen_capture` with no camera arguments (with them it hung 120 s); Edit mode reports 0 MB graphics memory, so measure performance in a playtest
 - [desk-click-gotchas](desk-click-gotchas.md): negative x needs named args, Git Bash turns "/command" into a path (`MSYS_NO_PATHCONV=1`), a cut-off "connect" may be "Disconnect", find terminal windows by class; shoot after every click
 - [touch-jump-button-moves](touch-jump-button-moves.md): Roblox's touch jump button sits higher than the old numbers (148 up on a small phone, 268 on an iPad): read `TouchGui.JumpButton`, place by it, check a small phone and a tablet
