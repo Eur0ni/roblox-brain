@@ -12,13 +12,19 @@ gamepad, and the camera glides back. It worked on the first build, but the playt
    `Enum.ContextActionPriority.High` to "delete a digit" and sink it.
 3. **The HUD covered the object.** The objective banner sat right over the keypad's lamps. Fix: hide the HUD panels
    (objective, companion card, hints) while the close-up is open and give them back in the cleanup.
-4. **Subtitles covered the bottom keys.** A phone-only zoom (keypad 94% of the screen's height) put C / 0 / OK under
-   the subtitle box. Fix: one framing for every device, the object at 80% of the height with its middle 42% from the
-   top (slide the camera down, don't tilt it). On a 375-point phone each key's touch cell is then about 38 points.
+4. **Subtitles covered the bottom keys.** Framing the object higher worked on a PC but left phone keys at 38 points.
+   Final answer: the object sits in the middle (phones: as big as it takes for 44-48 point key rows, at most 92% of
+   the height) and subtitles move into the strip beside it while the close-up is open (`Subtitles.dock(width)`); on
+   narrow strips they use a plain plate ([hud-kit-frames-have-limits](hud-kit-frames-have-limits.md)).
 5. **MCP clicks hit the wrong key.** `WorldToViewportPoint` counts the top bar; `user_mouse_input` doesn't. Use
    `camera:WorldToScreenPoint(key.Position)` for 3D targets ([mcp-mouse-y-and-kept-globals](mcp-mouse-y-and-kept-globals.md)).
-6. **The first click after closing Roblox's menu did nothing** (seen once; the second click worked). Not fixed;
-   watch for it on a real device.
+6. **The first click after closing Roblox's menu did nothing.** That happened while the close-up stayed open under
+   the menu: Roblox takes the mouse back and the first click only frees it again. With the close-up closing on
+   `MenuOpened` (point 1) it always restarts clean: reopen, first click on BACK or a key lands, one activation.
+   Test this with Studio as the front window: with Studio behind another window the MCP's Escape does not open the
+   menu at all.
+7. **Two keypads of one door on different walls:** "the nearest keypad" picked the far side's. Pick the one whose face
+   looks toward the player, then the nearest.
 
 **What worked, keep it:**
 - Touch targets are invisible parts the size of each key's whole grid cell (`CanQuery = true`, everything else in the
