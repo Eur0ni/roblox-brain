@@ -325,3 +325,4 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [builders-must-be-idempotent](builders-must-be-idempotent.md): a dresser stacked 23 decals per door over reruns and threw keypads into mid-air on an end-wall door; run builders twice and count instances
 - [audit-screenshots-in-play](audit-screenshots-in-play.md): Edit captures of client-lit maps are black; Play + part jump + held camera (Last priority) + HUD off; prompts need their part on screen
 - [tiling-procedural-textures](tiling-procedural-textures.md): seamless tiling bakes from Blender noise via a 4D torus; a 7 MB shared shell set
+- [phone-hud-in-the-device-simulator](phone-hud-in-the-device-simulator.md): a 29-point button lost the simulated tap (size targets after UIScale); IgnoreGuiInset doesn't change AbsolutePosition; switch phones from the Client datamodel mid-play; Merriweather has no ▸ ◂ ✕; test a dev switch both ways mid-match
