@@ -11,6 +11,10 @@ ServerStorage (`src/server/BuilderAssets.luau` in Airplanes). Edit mode keeps th
 builder still works. Before moving one, grep `src/` for every reader: a folder the client reads (pet, plane, egg and
 boss models, which also draw UI pictures) must stay.
 
+**Also (Snow Day Shovelers, 2026-11-30):** 56 of 57 props moved (474 meshes every phone got at join); one stayed
+because a client effect reads it (`BuilderAssets.CLIENT_PROPS = { Snowman = true }`, plus a spec that nothing else is
+left). Content a player unlocks later (collectibles) goes per player instead: `per-player-assets-in-playergui`.
+
 **Measure, don't guess:** count the different `MeshId`s per folder and how many of them are NOT already in the
 Workspace map: those are the real extra download. (Props looked big, but the map used the same meshes; the arenas'
 708 were all extra.)
