@@ -16,3 +16,10 @@ first. Related: `rojo-connect-with-a-desktop-click`.
 Again in Tidewright (2026-11-29, Odyssey9 serving on 34872): the first click on the port box only focused the Rojo
 panel and the typing went nowhere; click the box a second time, then select all and type the port. Look at a cropped
 screenshot of the box before pressing Connect.
+
+Again in Tidewright (2026-11-30): the plugin REMEMBERS the last port, and it is one plugin for every game. After
+Odyssey 9 had used it, Tidewright's box said 34872; the person pressed Connect and said "connected". A TCP connection
+from Studio to a port proves nothing (the plugin also asks other servers for their project name): check a synced
+script's `Source` in Studio (`rojo-check-source-before-playtest`). Also check `rojo serve` still listens on your port
+before Connect: Tidewright's had stopped while the other game used Studio, and the plugin only said "Couldn't connect".
+When two games take turns in Studio, tell the other session to set the box back to its own port.
