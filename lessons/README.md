@@ -30,6 +30,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [stacked-pr-merges-into-its-base](stacked-pr-merges-into-its-base.md): a PR based on another feature branch merges into that branch, not main, and a draft can't be merged; check `gh pr list` before "it's merged", give stacked PRs the base `main`
 
 ## Studio MCP and testing
+- [mcp-resets-camera-type](mcp-resets-camera-type.md): execute_luau's CameraType change is undone after the call ("Resetting from Custom back to Scriptable"); hand the camera back with task.delay
+- [mcp-preload-reports-false-failures](mcp-preload-reports-false-failures.md): PreloadAsync through the MCP says Failure even for good images; use GetProductInfo, GetAssetFetchStatus on the client and ImageLabel.IsLoaded
 - [viewportframe-and-device-sim-traps](viewportframe-and-device-sim-traps.md): a UIGradient on a ViewportFrame tints the 3D inside; TextBounds of a short label is clipped; a custom Desktop sim device and a Studio window behind another both give a 1x1 viewport: check ViewportSize before trusting a capture
 - [measure-a-model-swap-in-a-playtest](measure-a-model-swap-in-a-playtest.md): compare art versions by SceneAnalysisService triangles and draw calls at fixed camera distances, not Studio FPS; a close-up model far from the camera still cost 36k triangles; hold the play camera with BindToRenderStep; DevTools:Invoke takes the player first
 - [edit-mode-captures-and-graphics-memory](edit-mode-captures-and-graphics-memory.md): in Edit mode aim the camera with `execute_luau`, then `screen_capture` with no camera arguments (with them it hung 120 s); Edit mode reports 0 MB graphics memory, so measure performance in a playtest
@@ -113,6 +115,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [balance-sounds-by-measured-loudness](balance-sounds-by-measured-loudness.md): `PlaybackLoudness` ignores Volume; heard ~ loudness x Volume. A bell peaked 371 vs horns 43 (it would ring 10x louder), the gull recording 6 (silent at 0.03)
 
 ## Luau and engine traps
+- [glass-hides-surfaceguis-behind-it](glass-hides-surfaceguis-behind-it.md): a Glass pane hides transparent parts and their SurfaceGuis behind it (a black window); use SmoothPlastic for panes you look through
+- [surfacegui-draw-distance](surfacegui-draw-distance.md): far SurfaceGui tiles never draw (~550+ studs); scale a picture backdrop toward its eye point so every tile stays under ~450
 - [no-playermodule-freeze-in-your-loop](no-playermodule-freeze-in-your-loop.md): this Roblox build has no PlayerModule (`GetControls():Disable()` hangs) and a client loop that sets WalkSpeed beats any server WalkSpeed: freeze in that loop, driven by a server-set attribute
 - [ray-from-inside-misses](ray-from-inside-misses.md): a ray starting inside a part never hits it: big targets (bosses) need a point-blank check; and look for a door that shut in between
 - [client-terrain-rays-pass-through](client-terrain-rays-pass-through.md): terrain in a collision group that doesn't touch Default is invisible to rays: read the voxels (surface = voxel centre + 4 x fill)
@@ -160,6 +164,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [compare-renders-in-one-sheet](compare-renders-in-one-sheet.md): judge Blender vs Roblox from one side-by-side sheet; single shots hid a warm, flat colour drift
 - [ui-from-an-ai-picture](ui-from-an-ai-picture.md): an approved AI-made UI picture is rebuilt from its own pixels (inpaint text out, difference-matte pieces, live fitted text, overlay QC), never redrawn in vectors
 - [detail-pass-builder](detail-pass-builder.md): detail goes in its own builder pass, decoration only (no collide/query/touch), with keep-clear zones for later mission props and one look per room
 - [content-growth-sinks-stacked-signs](content-growth-sinks-stacked-signs.md): a sign laid out by `i * step` sank boards 5-12 underground once 12 streets existed: stack by group, check the last item still fits
