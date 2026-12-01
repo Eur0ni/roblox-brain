@@ -4,6 +4,7 @@ The **roblox-brain** is our shared memory for making Roblox games: the rules Cla
 skills (step-by-step guides for Claude, like "start a new game"), lessons from our mistakes,
 ready-made code modules and our model library. You install it once, and then you and Claude use
 it in every new game. You already have Git, Claude Code and Rokit, so this takes about 5 minutes.
+(No Rokit, Rojo or Luau on this computer yet? `lessons/new-computer-setup.md` has the steps.)
 
 Type the commands below in **PowerShell** (Start menu → type `PowerShell`).
 
