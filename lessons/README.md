@@ -4,6 +4,7 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
+- [powershell-czech-locale](powershell-czech-locale.md): on a Czech Windows `-f` writes decimal commas and non-breaking digit spaces, and PowerShell 5.1 reads UTF-8 without a BOM as ANSI: write data invariantly, read and write UTF-8 explicitly
 - [new-computer-setup](new-computer-setup.md): a new computer may lack Rokit, Rojo, Wally, the Luau CLI and Studio's Rojo plugin; `rokit trust` each tool (never `--no-trust-check`), `rojo plugin install`, the person runs `install.ps1`, and list in one message what lives only on the old computer
 - [models-to-rbxmx-without-save-to-file](models-to-rbxmx-without-save-to-file.md): no Save to File: write an .rbxmx from code (mesh as `MeshContent`); Rojo's live sync can't create meshes, so swap in the staging copies in the open place
 - [branch-in-a-worktree-with-its-own-rojo](branch-in-a-worktree-with-its-own-rojo.md): the person's Rojo serves their branch: work on other branches in git worktrees, each served on its own port, and switch the plugin's port; never stop their Rojo
@@ -181,6 +182,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [blender-scripted-sculpt-traps](blender-scripted-sculpt-traps.md): a metaball CUBE's size is absolute (an ellipsoid's surface is 0.4 of its radius), BVHTree.FromObject is in object space (compare in world space), re-made objects become Name.001; add beaks and eyes after a voxel fuse; cut clear of rigging by construction
 - [blend-texture-paths-relative](blend-texture-paths-relative.md): a .blend kept `C:\Users\jakub\...` texture paths and git-ignored generated maps, so on another computer 62 of 76 pictures were missing; make paths relative before committing, and say in the README which maps a script rebuilds
 - [compare-renders-in-one-sheet](compare-renders-in-one-sheet.md): judge Blender vs Roblox from one side-by-side sheet; single shots hid a warm, flat colour drift
 - [ui-from-an-ai-picture](ui-from-an-ai-picture.md): an approved AI-made UI picture is rebuilt from its own pixels (inpaint text out, difference-matte pieces, live fitted text, overlay QC), never redrawn in vectors
