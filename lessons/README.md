@@ -28,6 +28,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [rojo-second-game-port](rojo-second-game-port.md): a new game starts from `rojo build -o place.rbxl`; Rojo offers the other game's port 34872: dismiss, type this game's port, read the project name before Accept
 - [rojo-syncback-saves-models](rojo-syncback-saves-models.md): Studio-made models into `assets/` with a scratch `rojo syncback` project on a copy of the saved place: one .rbxm per model, no Save to File clicks
 - [stacked-pr-merges-into-its-base](stacked-pr-merges-into-its-base.md): a PR based on another feature branch merges into that branch, not main, and a draft can't be merged; check `gh pr list` before "it's merged", give stacked PRs the base `main`
+- [explorer-second-click-renames](explorer-second-click-renames.md): a left click on a selected Explorer row renames it; select from code, right-click only, stop after three tries
+- [backticks-in-node-e-run-in-bash](backticks-in-node-e-run-in-bash.md): backticks inside `node -e "..."` run as shell commands in Git Bash; edits with backticks go in a script file
 
 ## Studio MCP and testing
 - [mcp-resets-camera-type](mcp-resets-camera-type.md): execute_luau's CameraType change is undone after the call ("Resetting from Custom back to Scriptable"); hand the camera back with task.delay
@@ -118,6 +120,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-camera-reset-closes-closeups](mcp-camera-reset-closes-closeups.md): the MCP puts `CameraType` back when an `execute_luau` call changed it, so a close-up opened from a call closes as the call ends; open it with a real key press, or do it all in one call with a delayed background desktop shot
 - [auto-quality-hides-far-world](auto-quality-hides-far-world.md): a 600-stud strategy camera showed a black bay in a busy laptop's big Play window (automatic graphics quality); the Device Simulator rendered it; test draw distance on a real low-end phone
 - [balance-sounds-by-measured-loudness](balance-sounds-by-measured-loudness.md): `PlaybackLoudness` ignores Volume; heard ~ loudness x Volume. A bell peaked 371 vs horns 43 (it would ring 10x louder), the gull recording 6 (silent at 0.03)
+- [mcp-bindings-die-between-calls](mcp-bindings-die-between-calls.md): a camera or pose hold set through execute_luau dies on the next call; put it in a LocalScript driven by attributes, set up and screenshot back to back
+- [texture-memory-counter-not-per-model](texture-memory-counter-not-per-model.md): Studio's texture memory counter keeps earlier textures; report map sizes and mesh memory, measure texture memory on the device
+- [fresh-uploads-render-grey](fresh-uploads-render-grey.md): a fresh import's textures can render grey in Play for a while though they read back fine; keep the last working maps and look again later
 
 ## Luau and engine traps
 - [glass-hides-surfaceguis-behind-it](glass-hides-surfaceguis-behind-it.md): a Glass pane hides transparent parts and their SurfaceGuis behind it (a black window); use SmoothPlastic for panes you look through
@@ -227,6 +232,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [audio-too-loud](audio-too-loud.md): music 0.1 with a fade-in, one-shots x0.55, loops quiet; roll-off measured from the camera, not the character (too short = silent); levels in one module
 - [finding-licensed-sounds](finding-licensed-sounds.md): plain physical words + `verifiedCreatorsOnly`, keep only `ProSoundEffects`/`APMOfficial`; change pitch to borrow a sound
 - [see-a-sound-with-getwaveform](see-a-sound-with-getwaveform.md): "various takes" files hide the hit you want mid-file; `AudioPlayer:GetWaveformAsync` in Edit mode shows where the hits are (abs max per group, one digit each), then play only that part with `PlaybackRegion`; two copies of each one-shot
+- [incremental-bakes-by-hash](incremental-bakes-by-hash.md): hash each texture group's inputs (faces, UVs, sculpt pieces, material code) and rebake only changed groups: a 35-minute bake became 3.6 minutes
+- [roblox-pbr-maps-cap-1024](roblox-pbr-maps-cap-1024.md): Roblox stores SurfaceAppearance maps at 1024 at most: texture sets per R15 part group, colour and normal 1024, roughness and metalness 256
 
 ## Offline tools
 - [blender-while-a-game-runs](blender-while-a-game-runs.md): Blender while a game holds the GPU: Cycles on the CPU (Workbench crawled to 4 min a picture), `tools/blender-guard` stops it on low commit memory, print with flush=True
