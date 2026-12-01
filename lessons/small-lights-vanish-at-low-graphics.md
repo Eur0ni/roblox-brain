@@ -10,4 +10,8 @@ mood. Range 6 with brightness 1.6 lifts the keys and keeps the room.
 its brightness with a capture at the lowest level and one at a high level. Switch it on only where it is needed (a
 flag per prop from the builder) and only while it is needed, so approved rooms don't change. A screen drawn with a
 SurfaceGui (`LightInfluence = 0`) stays readable in any light and needs no help.
+**Better still (2026-12-01):** the owner asked that the light show the keys and the screen, not the room. The lamp
+went: each key got its number as a small SurfaceGui (`LightInfluence = 0`) while the keypad is in use. In a blacked-out
+training room the keys read clearly and the room stays black; a red-lit room keeps its mood. For equipment the
+player reads, light the thing itself before adding a light to the world.
 Related: [test-quality-level-restore](test-quality-level-restore.md).
