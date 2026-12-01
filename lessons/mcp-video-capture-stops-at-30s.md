@@ -20,6 +20,12 @@ Bring Studio to the front first (`tools/desk-click/screen.ps1 front "<place>"`).
 (`ffmpeg -i clip.mp4 -vf "fps=1,scale=592:-1,tile=5x4" -frames:v 1 sheet.jpg`) and join the pieces with ffmpeg's
 `concat` filter (70 seconds at 1280 wide came to 1.2 MB with `-crf 27`).
 
+**More (2026-12-01):** each simulated mouse action costs about 0.3 s on top of its wait, so a 60-step drag round a
+handwheel took about 20 s of film. Film the one gesture you want to show by mouse, and the repetitive steps in a clip
+of their own through the game's hold-key path (a Studio-only dev hook): five steps took 15 s. Opening a close-up from
+`execute_luau` doesn't work at all (the MCP resets the camera type when the call ends: `mcp-resets-camera-type`):
+press its key with `user_keyboard_input`.
+
 **Rule:** plan a Studio film as clips of at most 25 seconds; never trust a take you have not looked at; say in the
 review when a film was made beside a running game.
 Related: [studio-fps-capped-in-background](studio-fps-capped-in-background.md),
