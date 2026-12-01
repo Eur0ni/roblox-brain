@@ -21,3 +21,6 @@ arrive. Six PNG uploads in parallel all came back "Approved" within seconds.
 → **MCP Permissions** (or Assistant → … → Settings → MCP Permissions). These permissions exist only in a **published**
 game's place, never in a local `.rbxl`. On Zrzy69's PC that Studio had no Upload folders setting at all, even after
 updating, so the check could never pass: fall back to the person's Import 3D (`models-under-a-group`).
+
+**Images still upload (2026-12-01, same PC):** `upload_image` from a localhost server (`mcp-upload-image-localhost`) has
+no approved-folder check: 3 sky pictures came back as ids at once. Only `open_cloud_invoke` uploads need the folder.
