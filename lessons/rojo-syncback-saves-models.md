@@ -18,6 +18,17 @@ to "Save to Roblox" and "Convert to Package", and its height changes).
 **Checked:** Rojo brought all eight into `ReplicatedStorage.Assets` with their MeshIds, PointLights, Attachments and
 even PrimaryPart. A warning about `Terrain.VoxelGridAssetContentMap` is harmless.
 
+**Swapping models inside one big `.rbxm`, with no Studio at all (Snow Day Shovelers, 2026-12-01):** `assets/Props.rbxm`
+held 57 models in one Folder; four had to be replaced by new `.rbxm` files. Scratch folder + `rokit.toml`:
+1. Project A maps `ReplicatedStorage.Props` → the absolute path of `Props.rbxm`; `rojo build a.project.json -o a.rbxl`.
+2. Project B maps the same spot → an empty `PropsDir`; `echo Y | rojo syncback --input a.rbxl b.project.json` writes
+   `PropsDir/<Model>.rbxm`, one per model (a file's name becomes the model's name).
+3. Copy the new files over the old ones, then `{"name":"Props","tree":{"$path":"PropsDir"}}` → `rojo build -o Props.rbxm`.
+Checked by building a place with the old file in `ServerStorage.OldProps` and comparing every descendant's position,
+size, colour, material, mesh and collider: the other 53 were the same. The only change: Rojo adds `Rojo_Id` (on the
+PrimaryPart) and `Rojo_Target_PrimaryPart` (on the model) attributes to keep that link, harmless unless code walks
+`GetAttributes()`.
+
 **Rule:** to save Studio-made models into the repo, use a scratch syncback project on a copy of the saved place;
 never point syncback at the game's own project (it would rewrite `src/`). Related: `import-3d-by-desktop-clicks`,
 `mcp-cant-save-to-file`, `rojo-rbxm-loses-primarypart`.
