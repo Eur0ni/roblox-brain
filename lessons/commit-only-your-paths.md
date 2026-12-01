@@ -10,3 +10,8 @@ built from a temporary index (`GIT_INDEX_FILE`, `commit-tree`, `update-ref`), so
 **Rule:** before committing, `git status --short` and look at the first column (staged). Commit only your files:
 `git commit -m "..." -- <path> <path>` (new files: `git add <path>` first). Never `git add -A` or `git commit -a` in a
 shared folder. Something staged or changed that isn't yours: leave it alone, and mention it once.
+
+**Untracking a file (Odyssey 9, 2026-12-01):** `git rm --cached x.blend1` then `git commit -- <folder holding x>` put the
+file straight back: a commit with paths takes those paths from the working folder. Commit the removal on its own:
+check `git diff --cached` shows only that deletion, then `git commit -m "..."` without paths, and add the pattern to
+`.gitignore` first.
