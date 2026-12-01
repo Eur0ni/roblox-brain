@@ -16,3 +16,8 @@ it's shared. Check `game.CreatorId` before uploading, and upload to whoever owns
 **After the folder is added (Snow Day Shovelers, 2026-11-27):** Studio reloads its plugins: the MCP's `studio_id`
 changes (call `list_roblox_studios` again) and Rojo disconnects, so it has to be connected again before code changes
 arrive. Six PNG uploads in parallel all came back "Approved" within seconds.
+
+**Where the setting is, and when it isn't (2026-12-01):** Roblox's docs: click **MCP** in Studio's bottom-right corner
+→ **MCP Permissions** (or Assistant → … → Settings → MCP Permissions). These permissions exist only in a **published**
+game's place, never in a local `.rbxl`. On Zrzy69's PC that Studio had no Upload folders setting at all, even after
+updating, so the check could never pass: fall back to the person's Import 3D (`models-under-a-group`).
