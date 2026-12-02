@@ -19,3 +19,10 @@ Long loops (a watcher, a countdown, a seek round) take `local my = myToken` at t
 
 **Rule:** a "still the same run?" check must compare against the token the timer or loop took when it started, never
 against a variable that the next run overwrites. Restarting a part (dev jumps, PLAY AGAIN, tests) is how it shows.
+
+**The client side of the same bug (2026-12-02):** the END OF CHAPTER 1 card (black screen, camera held, a red light, a
+key binding for PLAY AGAIN) only cleaned up when its own button was pressed. After any other exit (a dev jump, a test,
+another player's PLAY AGAIN on a shared server) it stayed for good, and its `BindAction` on ButtonA sank the controller's
+jump. Fix: give every long client sequence a token and **one** cleanup function (`stopX()`) that undoes everything it
+changed; its own button calls it, and so does the part-change handler; a new start calls it first. Check "still mine?"
+after each wait inside the sequence, or a later step puts the screen back up.

@@ -15,5 +15,9 @@ writes it again every frame. Turn with the real keys instead: `user_keyboard_inp
 (measured: about 50° per 0.4 s held), then step back with S if the prompt sits below the bottom of the view. Check
 `camera:WorldToViewportPoint(prompt.Parent.Position)` says on screen before pressing E: off screen (just below the
 view, 2.7 studs away), E did nothing; on screen, the same key worked.
+**Faster: move the body, not the camera.** The MCP's Luau runs in its own VM, so it can't call the game's camera
+module (`turnToward`). Read the camera's flat look direction on the Client side, then `PivotTo` the character on the
+Server side to `target - look * 5`: the target is straight ahead without turning (Odyssey 9: centrifuge seat, keypad
+door, practice Kie, the gantry's lift). Check the spot is free first (`GetPartBoundsInBox`, 2 x 4.5 x 1.5).
 Related: [prompt-inside-prop](prompt-inside-prop.md), [mcp-movement-from-client](mcp-movement-from-client.md),
 [mcp-tools-leave-the-camera-scriptable](mcp-tools-leave-the-camera-scriptable.md).

@@ -148,7 +148,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
 - [head-swapped-after-spawn](head-swapped-after-spawn.md): Roblox replaces the Head after spawn (and on ApplyDescription): a light parented to the first head vanished; follow ChildAdded "Head", one mount each
 - [appearance-loaded-event-race](appearance-loaded-event-race.md): `CharacterAppearanceLoaded:Wait()` hung for good after respawns (deferred signals); poll `HasAppearanceLoaded()` with a time limit
-- [stale-timers-pass-a-module-token](stale-timers-pass-a-module-token.md): a `myToken` that the next run overwrites lets old `task.delay`s act on the new run; each timer and loop keeps the token it started with
+- [stale-timers-pass-a-module-token](stale-timers-pass-a-module-token.md): a `myToken` that the next run overwrites lets old `task.delay`s act on the new run; each timer and loop keeps the token it started with; a client sequence (an end card) needs one cleanup that every exit calls
+- [cleanup-what-you-put-on-map-parts](cleanup-what-you-put-on-map-parts.md): a feature's prompts on the map's own parts survive its folder's cleanup; destroy them, and test by starting it twice
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
 - [streaming-teleport](streaming-teleport.md): `RequestStreamAroundAsync` before teleports
 - [prompt-inside-prop](prompt-inside-prop.md): prompts inside props never show

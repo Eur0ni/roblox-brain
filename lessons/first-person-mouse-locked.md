@@ -21,5 +21,11 @@ The tool's x/y skip the top bar: `GetMouseLocation()` reads 58 pixels lower.
 mouse is free; when it closes the mouse locks again, with no key. Put that button over the window with a higher
 ZIndex, or it hides behind it. FredokaOne has no "✕": the button looked empty; write "X".
 
+**Missed one (Odyssey 9, 2026-12-02):** every window freed the mouse, but the END OF CHAPTER 1 card's PLAY AGAIN
+button didn't: on a computer it couldn't be clicked (only Enter, with no hint, or a controller worked). Tests can't see
+this; a real click can: `user_mouse_input` moveTo the button by `instance_path` and click. With the mouse locked the
+pointer stays in the middle and nothing happens. After a fix, sweep the client: every `TextButton`/`ImageButton` that
+can show in first person needs `Modal` or the game's own cursor-free request while it shows (touch-only buttons don't).
+
 **Rule:** every first-person game needs a way for mouse players to reach its buttons (a key, or Modal on while a menu
 is open). Related: `mcp-click-by-path`.
