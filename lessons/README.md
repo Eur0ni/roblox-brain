@@ -40,6 +40,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Studio MCP and testing
 - [a-test-with-no-checks-is-a-skip](a-test-with-no-checks-is-a-skip.md): "no map: return" counted as a pass; count expect calls per case, report zero as SKIP, give each new check a planted defect
+- [word-checks-match-whole-words](word-checks-match-whole-words.md): a "never say Kie" test failed on "ROOKIE"; lower-case and match `%f[%a]word%f[%A]`
+- [live-tests-allow-for-drain](live-tests-allow-for-drain.md): a battery that drains or recharges while the test waits read 59.3, not 60; tolerance = rate x wait, far below the event's size
+- [a-promise-on-screen-needs-its-action-everywhere](a-promise-on-screen-needs-its-action-everywhere.md): "RETURNING TO CHECKPOINT" did nothing in every mission (the reset only ran unheld); test each promise in every mode
 - [chained-stages-hide-later-defects](chained-stages-hide-later-defects.md): old code failed stage 1 of a chained live test and skipped the rest; plant one mutation per stage, one run each, then search for the marker
 - [mcp-resets-camera-type](mcp-resets-camera-type.md): execute_luau's CameraType change is undone after the call ("Resetting from Custom back to Scriptable"); hand the camera back with task.delay
 - [mcp-preload-reports-false-failures](mcp-preload-reports-false-failures.md): PreloadAsync through the MCP says Failure even for good images; use GetProductInfo, GetAssetFetchStatus on the client and ImageLabel.IsLoaded
@@ -138,6 +141,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [fresh-uploads-render-grey](fresh-uploads-render-grey.md): a fresh import's textures can render grey in Play for a while though they read back fine; keep the last working maps and look again later
 
 ## Luau and engine traps
+- [urgent-lines-skip-every-queue](urgent-lines-skip-every-queue.md): a "Help me!" subtitle came 4.3 s late (server pacing), then 20 s late (the client's lines held behind a document); an urgent flag on the remote jumps both queues
 - [glass-hides-surfaceguis-behind-it](glass-hides-surfaceguis-behind-it.md): a Glass pane hides transparent parts and their SurfaceGuis behind it (a black window); use SmoothPlastic for panes you look through
 - [surfacegui-draw-distance](surfacegui-draw-distance.md): far SurfaceGui tiles never draw (~550+ studs); scale a picture backdrop toward its eye point so every tile stays under ~450
 - [no-playermodule-freeze-in-your-loop](no-playermodule-freeze-in-your-loop.md): this Roblox build has no PlayerModule (`GetControls():Disable()` hangs) and a client loop that sets WalkSpeed beats any server WalkSpeed: freeze in that loop, driven by a server-set attribute
