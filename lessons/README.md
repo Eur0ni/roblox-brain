@@ -4,6 +4,8 @@ Every mistake we made and how we fixed it. One short note per file: what happene
 rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
+- [commit-the-source-with-the-import](commit-the-source-with-the-import.md): an import commit without its .blend left the in-game corridor with no source for 3 days; back up by git plumbing, check every modified blend is in some commit
+- [dry-run-merge-a-branch-stack](dry-run-merge-a-branch-stack.md): `git merge-tree` + `commit-tree` build a whole merge order as a temporary branch without any checkout; report alone vs full-stack conflicts
 - [models-to-rbxmx-without-save-to-file](models-to-rbxmx-without-save-to-file.md): no Save to File: write an .rbxmx from code (mesh as `MeshContent`); Rojo's live sync can't create meshes, so swap in the staging copies in the open place
 - [branch-in-a-worktree-with-its-own-rojo](branch-in-a-worktree-with-its-own-rojo.md): the person's Rojo serves their branch: work on other branches in git worktrees, each served on its own port, and switch the plugin's port; never stop their Rojo
 - [bring-a-copied-repo-back](bring-a-copied-repo-back.md): a side repo that began as an exact copy comes back with one `git diff --binary` applied on a branch; check the tree hashes match first
@@ -36,6 +38,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [backticks-in-node-e-run-in-bash](backticks-in-node-e-run-in-bash.md): backticks inside `node -e "..."` run as shell commands in Git Bash; edits with backticks go in a script file
 
 ## Studio MCP and testing
+- [a-test-with-no-checks-is-a-skip](a-test-with-no-checks-is-a-skip.md): "no map: return" counted as a pass; count expect calls per case, report zero as SKIP, give each new check a planted defect
 - [mcp-resets-camera-type](mcp-resets-camera-type.md): execute_luau's CameraType change is undone after the call ("Resetting from Custom back to Scriptable"); hand the camera back with task.delay
 - [mcp-preload-reports-false-failures](mcp-preload-reports-false-failures.md): PreloadAsync through the MCP says Failure even for good images; use GetProductInfo, GetAssetFetchStatus on the client and ImageLabel.IsLoaded
 - [viewportframe-and-device-sim-traps](viewportframe-and-device-sim-traps.md): a UIGradient on a ViewportFrame tints the 3D inside; TextBounds of a short label is clipped; a custom Desktop sim device and a Studio window behind another both give a 1x1 viewport: check ViewportSize before trusting a capture
@@ -184,6 +187,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [import-builders-move-originals-aside](import-builders-move-originals-aside.md): an import builder moves originals to a backup and remembers old values; revert(), pcall undo, a switch, a spec on a fake room
 - [compare-renders-in-one-sheet](compare-renders-in-one-sheet.md): judge Blender vs Roblox from one side-by-side sheet; single shots hid a warm, flat colour drift
 - [ui-from-an-ai-picture](ui-from-an-ai-picture.md): an approved AI-made UI picture is rebuilt from its own pixels (inpaint text out, difference-matte pieces, live fitted text, overlay QC), never redrawn in vectors
 - [detail-pass-builder](detail-pass-builder.md): detail goes in its own builder pass, decoration only (no collide/query/touch), with keep-clear zones for later mission props and one look per room
