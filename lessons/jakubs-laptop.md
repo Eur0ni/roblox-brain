@@ -24,5 +24,10 @@ An HP Pavilion 15 (Ryzen 5 4600H, GTX 1650, 16 GB), Windows 11, Git Bash. What i
   and never close his game to make room.
 - **Kingdom Come stays open.** He leaves that game running because the laptop seems not to crash while it is open:
   never close it, and say afterwards what you opened and left running.
+- **It shuts itself down when nothing heavy runs** (Jakub, 2026-12-02): that is why Kingdom Come stays open. When it
+  has to close to free memory (4.3 GB), another heavy job must be running first (Studio, a Blender bake), and Kingdom
+  Come is started again before the last job ends. Two agents share the memory by turns: Studio (about 3 GB) and a
+  Cycles bake (1.5-2 GB) don't fit together, and Claude Code stops a job when memory runs critically low; announce
+  each slot by message ("Studio go" / "Studio done").
 - **When he's at the laptop** he may be playing full screen or on a call: take one desktop picture before clicking
   anything; if both screens are busy, don't click, ask him for the one click.
