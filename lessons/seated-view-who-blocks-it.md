@@ -16,7 +16,8 @@ was planned.
 - **The R15 sit pose holds the arms out.** The Commander was 5.2 studs wide that way:
   - 3-stud columns gave 224 overlaps (arms into neighbours, feet into heads);
   - 4.8-stud columns gave 0;
-  - a strapped-in pose with the arms in would allow about 4.
+  - a strapped-in pose with the arms in might allow about 4 (an estimate from the arm reach; no such pose was built
+    or measured).
 
 **The first-person camera in a reclined seat:**
 - A camera rule of "eye = root + world up" put the eye 1.62 studs off, over the chest.
