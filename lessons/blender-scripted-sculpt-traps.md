@@ -21,3 +21,13 @@ From building Tidewright's carved figureheads by script (1 Dec 2026). Each cost 
   before reducing the mesh.
 - A good side profile can come from a scale chart: trace the silhouette's top and bottom edge per pixel column
   (`System.Drawing`), then loft the body through it and draw the trace over the render as the comparison.
+
+## Polar grids face down (Tidewright islands, 3 Dec 2026)
+A terrain built ring by ring outwards with faces `(a[i], a[i+1], b[i+1], b[i])` (b = the outer ring, angles
+counter-clockwise) has its normals pointing **down**. Anything that classifies faces by `normal.z` (grass on flat
+tops, rock on cliffs) then calls everything "rock". `bmesh.ops.reverse_faces` (or wind `(a[i], b[i], b[i+1], a[i+1])`)
+before reading normals. Workbench still renders it, so it only shows as wrong colours.
+
+## Review renders that read architecture
+Workbench with `show_shadows` + cavity makes recesses and overhangs readable in clay; an orthographic elevation must
+size `ortho_scale` for the frame's aspect (`max(width, height * aspect)`), or tall buildings are cropped.

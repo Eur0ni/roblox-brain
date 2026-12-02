@@ -5,6 +5,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Rojo, Git and files
 - [powershell-czech-locale](powershell-czech-locale.md): on a Czech Windows `-f` writes decimal commas and non-breaking digit spaces, and PowerShell 5.1 reads UTF-8 without a BOM as ANSI: write data invariantly, read and write UTF-8 explicitly
+- [powershell-edit-script-traps](powershell-edit-script-traps.md): `R` is the alias of Invoke-History (name helpers Verb-Noun), and `[IO.File]` reads relative paths from the process folder, not `cd`: use Resolve-Path
 - [new-computer-setup](new-computer-setup.md): a new computer may lack Rokit, Rojo, Wally, the Luau CLI and Studio's Rojo plugin; `rokit trust` each tool (never `--no-trust-check`), `rojo plugin install`, the person runs `install.ps1`, and list in one message what lives only on the old computer
 - [models-to-rbxmx-without-save-to-file](models-to-rbxmx-without-save-to-file.md): no Save to File: write an .rbxmx from code (mesh as `MeshContent`); Rojo's live sync can't create meshes, so swap in the staging copies in the open place
 - [branch-in-a-worktree-with-its-own-rojo](branch-in-a-worktree-with-its-own-rojo.md): the person's Rojo serves their branch: work on other branches in git worktrees, each served on its own port, and switch the plugin's port; never stop their Rojo
