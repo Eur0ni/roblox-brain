@@ -17,5 +17,8 @@ in a deep basin of the noise (about −1.6) and disappeared.
 - To art-direct a feature into a shot, blend instead of adding: `cont = cont·(1 − 0.85w) + 1.3w` with a Gaussian w around the shot's centre (in the planet's own, rotated frame). Tilt the pole away from the camera.
 - Save the maps as PNG next to the builder. They are the preliminary textures for a textured sphere MeshPart (a Ball part can't take a map).
 
+- A feature placed at the shot's middle can still be out of its first frame (the camera turns and pulls back during the
+  shot). Centre it between where the first frame looks and the mid-shot view, and check both frames.
+
 **Rule:** a planet from a script gets a texture map, not face patches. Place what the shot must show in the planet's own frame, after the rotation, and blend it in, because adding to noise can lose. Look at the actual frame each time: in two passes I believed the land was in view, and it wasn't.
 Related: `blender-hex-colours-linear`, `texture-alpha-shows-pale-not-color`, `vfx-from-blender-shapes`.
