@@ -40,6 +40,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Studio MCP and testing
 - [a-test-with-no-checks-is-a-skip](a-test-with-no-checks-is-a-skip.md): "no map: return" counted as a pass; count expect calls per case, report zero as SKIP, give each new check a planted defect
+- [chained-stages-hide-later-defects](chained-stages-hide-later-defects.md): old code failed stage 1 of a chained live test and skipped the rest; plant one mutation per stage, one run each, then search for the marker
 - [mcp-resets-camera-type](mcp-resets-camera-type.md): execute_luau's CameraType change is undone after the call ("Resetting from Custom back to Scriptable"); hand the camera back with task.delay
 - [mcp-preload-reports-false-failures](mcp-preload-reports-false-failures.md): PreloadAsync through the MCP says Failure even for good images; use GetProductInfo, GetAssetFetchStatus on the client and ImageLabel.IsLoaded
 - [viewportframe-and-device-sim-traps](viewportframe-and-device-sim-traps.md): a UIGradient on a ViewportFrame tints the 3D inside; TextBounds of a short label is clipped; a custom Desktop sim device and a Studio window behind another both give a 1x1 viewport: check ViewportSize before trusting a capture
