@@ -23,6 +23,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
 - [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot
 - [rojo-check-source-before-playtest](rojo-check-source-before-playtest.md): "connected" is not "this change is in Studio": read the script's Source for a marker before a test
+- [test-place-from-files](test-place-from-files.md): branch tests without clicks: `rojo build` a place per commit, run the builder from the MCP, pull changed scripts' Source from a localhost file server
 - [heredoc-eats-backslashes](heredoc-eats-backslashes.md): a regex written through a Git Bash heredoc lost its backslashes; write files with the Write tool and look at the number
 - [crash-mid-git-blanks-files](crash-mid-git-blanks-files.md): a crash during checkout or pull leaves the index, the branch ref and working files as zeros; the six repair steps, and push before switching branches
 - [rojo-connect-with-a-desktop-click](rojo-connect-with-a-desktop-click.md): the person is away: open the place, start Rojo, and press Connect and Accept with `tools/desk-click/screen.ps1` (a screen picture and a click)
@@ -39,6 +40,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Studio MCP and testing
 - [a-test-with-no-checks-is-a-skip](a-test-with-no-checks-is-a-skip.md): "no map: return" counted as a pass; count expect calls per case, report zero as SKIP, give each new check a planted defect
+- [chained-stages-hide-later-defects](chained-stages-hide-later-defects.md): old code failed stage 1 of a chained live test and skipped the rest; plant one mutation per stage, one run each, then search for the marker
 - [mcp-resets-camera-type](mcp-resets-camera-type.md): execute_luau's CameraType change is undone after the call ("Resetting from Custom back to Scriptable"); hand the camera back with task.delay
 - [mcp-preload-reports-false-failures](mcp-preload-reports-false-failures.md): PreloadAsync through the MCP says Failure even for good images; use GetProductInfo, GetAssetFetchStatus on the client and ImageLabel.IsLoaded
 - [viewportframe-and-device-sim-traps](viewportframe-and-device-sim-traps.md): a UIGradient on a ViewportFrame tints the 3D inside; TextBounds of a short label is clipped; a custom Desktop sim device and a Studio window behind another both give a 1x1 viewport: check ViewportSize before trusting a capture
@@ -84,6 +86,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [mcp-upload-approved-folders](mcp-upload-approved-folders.md): uploads need an approved folder; sounds belong to the uploader; the permissions exist only in a published game, and some Studio versions have no Upload folders setting
 - [models-under-a-group](models-under-a-group.md): moving existing models to the team's group: cut them out of the pack, the person's Import 3D with Creator = the group (in a local place, not Team Create), rebuild from the new mesh ids and run the import script unchanged to compare
 - [mcp-prompt-test-camera](mcp-prompt-test-camera.md): testing a prompt: stand close and turn the camera to it
+- [mcp-tools-leave-the-camera-scriptable](mcp-tools-leave-the-camera-scriptable.md): `character_navigation` leaves the camera Scriptable and a client `execute_luau` puts back the camera type it started with: not a game bug; hand it back from a `task.delay`
 - [marker-spec-before-an-art-rebuild](marker-spec-before-an-art-rebuild.md): before art replaces a gameplay map, a spec that checks every marker by name, class, parent, tag and attribute (list what is missing); prove it fails once by renaming one
 - [prompt-in-reach-takes-its-key](prompt-in-reach-takes-its-key.md): a prompt still in reach takes E before the game's own binding (a close-up's "leave" died): switch prompts off while it is open; the nearest prompt on screen wins the key, so hang a high prop's prompt near the player
 - [mcp-upload-image-localhost](mcp-upload-image-localhost.md): `upload_image` refuses Figma links; serve the PNG on localhost for a moment
@@ -143,6 +146,10 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [weldconstraint-measures-when-live](weldconstraint-measures-when-live.md): a cloned model welded with WeldConstraints left its pieces 30-60 studs away (they measure when live, after the Root jumped onto the player); use Welds with C0 measured before parenting
 - [device-simulator-reports-touch-and-mouse](device-simulator-reports-touch-and-mouse.md): the phone simulator reports touch and mouse, so the HUD flipped layouts; Device reads PreferredInput; small-phone layout notes (2x badges, +n floats down, clear the thumbstick ring)
 - [phone-first-load](phone-first-load.md): a phone loaded 10 s then showed a black sky and no body; keep rarely used parts in ServerStorage, wait for the avatar and sky, and signals are deferred
+- [head-swapped-after-spawn](head-swapped-after-spawn.md): Roblox replaces the Head after spawn (and on ApplyDescription): a light parented to the first head vanished; follow ChildAdded "Head", one mount each
+- [appearance-loaded-event-race](appearance-loaded-event-race.md): `CharacterAppearanceLoaded:Wait()` hung for good after respawns (deferred signals); poll `HasAppearanceLoaded()` with a time limit
+- [stale-timers-pass-a-module-token](stale-timers-pass-a-module-token.md): a `myToken` that the next run overwrites lets old `task.delay`s act on the new run; each timer and loop keeps the token it started with; a client sequence (an end card) needs one cleanup that every exit calls
+- [cleanup-what-you-put-on-map-parts](cleanup-what-you-put-on-map-parts.md): a feature's prompts on the map's own parts survive its folder's cleanup; destroy them, and test by starting it twice
 - [attributes-before-parent](attributes-before-parent.md): attributes before Parent; WaitForChild in new models
 - [streaming-teleport](streaming-teleport.md): `RequestStreamAroundAsync` before teleports
 - [prompt-inside-prop](prompt-inside-prop.md): prompts inside props never show
