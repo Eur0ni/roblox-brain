@@ -18,6 +18,9 @@
   when passing through.
 - On a live server later: respawned with the Kie close by, and not grabbed in the ~8 s watched. That was an
   observation, not a timed test.
+- **Timed afterwards** (Studio Play on the merged build, 2026-12-02): the worst case, the player held in front of an
+  awake Kie through the respawn. The next grab came **5.05 s** after the respawn, so the grace held and nothing longer
+  protects the player. One run; a phone's lag wasn't tested.
 
 **Rule (general):**
 - An AI that reacts to sounds must tag the sounds it causes itself.

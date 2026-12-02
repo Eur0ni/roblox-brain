@@ -25,8 +25,16 @@ was planned.
   upright seats unchanged (0.000).
 - Test both seat types.
 
-**Not proven yet:** which layout the game keeps (the owner picks from the pictures). Real poses, restraints and console
-clearances come after that.
+**The console in front (measured the same evening):**
+- A stand-in the size of the game's console (1.1 studs deep at the front wall, 1.15-2.4 high, a 0.6-deep toe-kick)
+  against the same couches: the front row's feet reach 1.75 forward of the couch point, so they **touch or enter it in
+  every layout** (gaps 0.00-0.21; the Commander's feet inside it, three couch pans overlapping it).
+- The cure is either the front row about 0.5 further back, or a console raised with open foot space (or a shallow
+  panel). The art side found its own console at least as deep, so it gets redesigned for recline either way.
+- Measure it with the same sample-points-to-box code as the overlaps, per row, before the seat art.
+
+**Not proven yet:** which layout the game keeps (the owner picks from the pictures). Real poses and restraints come
+after that.
 
 **Rule:**
 - For seated first-person scenes, measure the view share and overlaps in code before any art.
