@@ -22,3 +22,8 @@ assert "Banner_Cloth" in used and "Banner_Cloth_Proc" not in used, used
 **Rule:** after any material swap that a review picture depends on, assert by name which materials the saved object
 uses. A preview that looks right is not proof: the source material can look almost the same as its bake. When a
 script saves a file for review, keep a small inspect script next to it (`inspect_stageb.py` in Tidewright's banners).
+
+**The other way round (Tidewright, 2026-12-03):** a layout builder gave every piece the whole shared slot list
+(Stone, Dressed, Roof, ... Ground), with its faces on one slot. A dressing script set `materials[0]` on the hill, and
+the hill stayed plain white in the render: its faces use the Ground slot, not slot 0. Replace the slot whose material
+name matches (or the one `polygon.material_index` points at), never "the first slot".
