@@ -34,3 +34,9 @@ and it landed in the group game's Team Create window again (three Studios were o
 ids and offsets were read there, the import removed, and the pieces rebuilt in the test copy with
 `CreateMeshPartAsync`. Name the window by its title bar when asking for the import ("the window called
 GraphicsPass.rbxl"), and check `GetProductInfo(meshId).Creator` before using the ids.
+
+**Import 3D in a local place file defaults to "Me" (Snow Day Shovelers, 2026-12-04, the Snow Truck):** the person
+imported in the test copy (a local `.rbxl`) and the meshes came out owned by their own account. Always check
+`MarketplaceService:GetProductInfo(meshId).Creator` on one piece before using an import; if it is a User, remove the
+import and ask again, naming the box: "in the Import 3D window open the **Creator** box and choose the group". The
+second import in the same local file was owned by the group, so the Team Create window is not needed.
