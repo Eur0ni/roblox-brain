@@ -35,3 +35,13 @@ from 3 angles, then Import 3D under the group. Approved after round 4; in the ga
 view), cut triangles last with a sheet to prove nothing changed, and keep the old ids' contract so the swap is a file
 change. Related: `blender-models-for-roblox-checkpoints`, `compare-renders-in-one-sheet`, `one-model-many-colours`,
 `models-under-a-group`.
+
+**The same method for one prop (the Snow Truck, 2026-12-03/04):** a concept picture on top of every review sheet
+(front, side, back, top + the angle of the person's in-game screenshot). What the person corrected, in order: tread
+that sticks out of the tyre reads as gear teeth (keep the blocks inside the tyre's outline, so the edge stays round);
+low-poly icospheres as snow drips read as grey blobs (use an extruded curved lip with smooth shading and a few cone
+icicles); sign text belongs in the review render even when Studio writes it in the game (a Blender text object in the
+review script only). Live `rojo serve` swapped the changed `Props.rbxm` into the open test copy with no empty meshes
+this time, but the map still held the old model until `BuildWorld` ran again. A stress run in a throttled Studio
+(28 FPS, window not in front) says nothing: compare with and without the model in the same run, and give triangle
+counts (old 4,544, new 7,900) as the solid number.
