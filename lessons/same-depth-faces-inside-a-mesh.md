@@ -28,6 +28,27 @@ a UICorner for the round edge, `LightInfluence = 1`). Anything that must stay in
 forward too. Write the texture's id into a config: a game script may not read `SurfaceAppearance.ColorMap`
 ("lacking capability Plugin"), only Studio's own tools may.
 
+**The same fault, seen in Blender first (Tidewright, 2026-12-03):** a path tracer shows it too, as BLACK squares, not
+flicker. Every window of the harbor houses had black squares where the glazing bars crossed and met the frame: the
+frame, the upright bars and the cross bars were separate boxes whose outer faces lay in one plane where they overlap.
+A Cycles ray leaving one face hits the coincident face of the other box at once, so shadow, AO and bounce rays are all
+blocked: pure black, in renders and in texture bakes. Fix in the builder: the stiles run between the rails, the bars
+stop at the frame and sit 4 and 7 mm back (real joinery does that anyway).
+Then a checker found three more, all **hidden construction tails**: pieces sunk into the wall "to be safe" whose sunk
+part lies in the plane of an opening. Window sills started 5 cm inside the wall, so their top was the reveal floor's
+plane; door jamb stones started 2 cm inside, so their side was the reveal's side plane; and roof slabs cut square at the
+ridge put their end face exactly in the other slab's top plane, but only at 45 degrees. Fixes: sills and jambs start at
+the wall face, the slabs meet in a vertical mitre. **Nothing visible moved**, and a per-material fingerprint of every
+triangle (Tidewright `art/production/tools/geomprint.py`) before and after proved that only the fixed material changed,
+with the same counts and bounding box. That matters on approved models.
+**Check it before export:** Tidewright's `art/production/tools/export_glb.py` lists visible same-plane overlaps per
+pair of materials, with the position in studs (`debug=1` prints every face pair). What made it trustworthy instead of
+noisy: group faces by plane with the normal direction (back-to-back faces are not a fault); flatten every face of one
+plane with the same projection (choosing it per face made faces on opposite sides of a tower "overlap"); judge the
+overlap at points inside both triangles, and skip it when the space in front is inside another closed piece (test each
+loose piece on its own: ray parity over the whole asset fails where solids overlap) or when it faces down on the base
+plane. That took the harbor house from about 340 flagged pairs to the 46 real ones, and to 0 after the fixes.
+
 **Rule:** inside a model, no two visible faces in the same plane: dials, labels, screens and stickers sit at least
 0.01 studs in front of what they lie on. Before calling a hero prop done, look at it in Roblox from the side and from
 the distance the player will have, not only from the front. When a picture looks wrong, measure before guessing: the
