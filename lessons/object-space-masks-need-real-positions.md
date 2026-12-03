@@ -23,3 +23,8 @@ position mask read the wrong coordinates, not because the recipe was wrong:
 **Rule:** a recipe that uses object coordinates (height wear, damp, salt, a footing mask, noise) is only right if
 the object's origin is where the recipe assumes. For swatches, scenes and layouts, set the origin first and render
 second. When a mask is chosen from geometry, pick by the largest area, not by an extreme (lowest, highest).
+
+**Related, from the same day's LODs:** simplify repeated small things one by one, not as a group. The flower-box
+plants first became one convex hull per box for LOD1, and at 18 m the row of bumps above each box turned into a flat
+bar. One 12-triangle shell per plant (its widest ring, top and foot) kept the silhouette and still saved two thirds.
+Check a LOD with a crop at the distance where it is first used, beside LOD0.
