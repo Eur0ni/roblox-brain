@@ -32,3 +32,14 @@ works with the snow (dug holes show it, nothing pokes through, nothing blocks wa
 **Rule:** depth under terrain snow = a flat colliding floor plus low non-colliding shapes; small details are
 client-side, seeded and pooled; and compare cost inside one run. Related: `part-count`,
 `blender-modular-house-kit`, `mcp-resets-camera-type`.
+
+**Round 2, after the person's notes (same day):** what read as fake and what fixed it.
+- Flat dark stripes with hard edges were not ruts: build the surface from **slabs turned to follow one cross-section**
+  (a list of x:y points; each slab's top runs from one point to the next), so a rut is a real dip with slopes.
+- Discs were not puddles or snow: use a **Decal on the top of an invisible thin part**, with a picture drawn by a
+  small Node script (an irregular blob, soft alpha edge, value noise). A puddle laid level in a dip gets its edge
+  cut by the slopes for free.
+- Blocks were not stones: a Part with a **SpecialMesh sphere** takes the part's size, so uneven sizes give pebbles.
+- A lying cylinder as a raised edge read as a plastic pipe: a low box with a **Texture of two kerb stones** tiled
+  along it reads as a stone kerb with one part a side.
+- The cross-section goes to the client as one string attribute, so builder and effect cannot drift apart.
