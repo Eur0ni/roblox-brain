@@ -10,3 +10,11 @@ Enum.CameraType.Custom end)` inside the call. The next call saw Custom and the f
 
 **Rule:** to change `CameraType` from the MCP, schedule it with `task.delay` so it lands after the call. If a camera
 "freezes" during an MCP test, read the Output for this message before suspecting the game.
+
+**Also at the end of a call (Snow Day Shovelers, 2026-12-03):** a client call set `CameraType = Scriptable` and the
+camera for a screenshot; when the call ended the Output said "Resetting from Enum.CameraType.Scriptable back to
+Enum.CameraType.Custom" and the window capture showed the follow camera. For matched shots: hold the camera inside
+one long call (`RenderStepped` sets the type, FOV and CFrame every frame, `task.wait(12-25)`, then disconnect) and
+take the picture from a background job that waits a few seconds first (PrintWindow of the Studio window). To match an
+old frame from a window whose viewport is a different height, scale the FOV: `tan(fov/2) = tan(old/2) * newRows /
+oldRows`, then crop to the old size.

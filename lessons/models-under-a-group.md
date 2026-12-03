@@ -27,3 +27,10 @@ and had to belong to the ZAZR group, unchanged. Several traps on the way:
 **Rule:** for group ownership, the person's Import 3D with Creator = the group is the reliable route today; do it in a
 local place, verify by rebuilding from the new mesh ids, and never leave an import in a Team Create place.
 Related: `mcp-upload-approved-folders`, `sounds-belong-to-the-uploader`, `rojo-syncback-saves-models`.
+
+**Again on 2026-12-03 (the house kit):** the person said the upload folder was approved, but `open_cloud_invoke` still
+answered "not inside a directory approved for uploads" in every Studio window. Import 3D with Creator = ZAZR worked,
+and it landed in the group game's Team Create window again (three Studios were open). Nothing lost: the pieces' mesh
+ids and offsets were read there, the import removed, and the pieces rebuilt in the test copy with
+`CreateMeshPartAsync`. Name the window by its title bar when asking for the import ("the window called
+GraphicsPass.rbxl"), and check `GetProductInfo(meshId).Creator` before using the ids.

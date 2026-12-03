@@ -32,3 +32,9 @@ PrimaryPart) and `Rojo_Target_PrimaryPart` (on the model) attributes to keep tha
 **Rule:** to save Studio-made models into the repo, use a scratch syncback project on a copy of the saved place;
 never point syncback at the game's own project (it would rewrite `src/`). Related: `import-3d-by-desktop-clicks`,
 `mcp-cant-save-to-file`, `rojo-rbxm-loses-primarypart`.
+
+**Test the real file, not the staging copy (Snow Day Shovelers, 2026-12-03):** after the swap, `rojo build` the
+game's own project to a scratch `.rbxl` and open it with `Start-Process <file>.rbxl` (no clicks; its `studio_id`
+shows in `list_roblox_studios` about half a minute later). Its `ReplicatedStorage.Assets` comes from the new
+`.rbxm`, meshes included (live sync would leave them empty), so the map build, `runTests` and screenshots check what
+the pull request ships, and the person's own test place stays as it was.
