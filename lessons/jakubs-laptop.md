@@ -9,7 +9,9 @@ An HP Pavilion 15 (Ryzen 5 4600H, GTX 1650, 16 GB), Windows 11, Git Bash. What i
   `git-head-zeroed-by-crash.md`).
 - **Memory runs short.** A Claude Code background `rojo serve` gets stopped for it. When he asks to start Rojo, start it
   in its own window: `Start-Process rojo.exe -ArgumentList serve -WorkingDirectory <project> -WindowStyle Minimized`.
-  Don't start or restart it unasked. A big place file (2.4 GB in memory) can take the free memory down to 260 MB.
+  Don't start or restart it unasked. A background Blender batch on the second laptop was stopped the same way (2026-12-03) while
+  the session sat idle: run long renders one job per foreground call (under 10 minutes each), or keep working while a
+  background batch runs, and never restart a stopped job on your own. A big place file (2.4 GB in memory) can take the free memory down to 260 MB.
 - **Studio's frame rate:** about 30 fps on the laptop's own panel and 15 in the background, about 55 on the second
   screen (x = -1920) in front. Before judging frame rate or recording, move Studio there; the game's scripts are about
   1 ms a frame, so don't blame the code first.
