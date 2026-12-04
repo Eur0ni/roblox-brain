@@ -9,3 +9,8 @@ cool grey-ivory, a light ceiling, no bright inner window trim.
 pair, vstack the rows) and judge colour and contrast from it. Single shots hide colour drift. Match each Roblox shot to
 the Blender camera's position, aim and horizontal field of view (Roblox's FieldOfView is vertical: convert with the
 viewport's aspect).
+
+**Also (2026-12-04, Tidewright):** a before/after sheet stacked in numpy from Blender's `image.pixels` had its rows the
+wrong way round: Blender's pixel rows go bottom-up, so the first rows are the bottom of the saved picture. The labels
+said "Q12" over the Q13 tile, and the review almost got the wrong conclusion. Flip (`[::-1]`) before stacking, and
+check one sheet by eye against the source files.
