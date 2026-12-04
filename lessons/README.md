@@ -114,6 +114,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [few-pictures-and-where-they-land](few-pictures-and-where-they-land.md): even when a brief asks for many screenshots, check by code and say it in words; a `screen_capture` is saved under the session's `tool-results` folder
 - [mcp-mouse-y-and-kept-globals](mcp-mouse-y-and-kept-globals.md): the MCP mouse's y starts under the top bar (capture y - 58; 3D targets: WorldToScreenPoint, not WorldToViewportPoint); `_G` survives between execute_luau calls; RenderStepped beats BindToRenderStep, so slow the game for a picture instead
 - [tap-rays-use-screen-points](tap-rays-use-screen-points.md): `input.Position` goes with `ScreenPointToRay`, `GetMouseLocation()` with `ViewportPointToRay`; mixing them put every map tap 58 px off
+- [fit-seat-art-to-the-real-seated-rigs](fit-seat-art-to-the-real-seated-rigs.md): seats, consoles and cockpits are fitted to the real rigs placed with the game's spawn, scale and sit offset, every seat measured (bellies, hands and boots too, not only knees); NPCs and the player may sit at different heights
+- [cutscene-camera-inside-a-ball](cutscene-camera-inside-a-ball.md): a scripted camera path through a set piece (predicted from geometry: the Ball vanishes from inside and the level below shows); check the path continuously with the game's own lerp and ease, the window coverage, and rays through the visible window; report geometry and Roblox behaviour separately
 - [effect-picture-from-static-parts](effect-picture-from-static-parts.md): the MCP resets the playtest camera after each call; to see an effect's shape, draw one moment of it as parts in Edit mode with its own math, capture, delete
 - [builder-pressed-twice-mixes](builder-pressed-twice-mixes.md): a builder that yields, pressed twice, builds half the world twice; refuse a second press with an `os.time()` mark on the map
 - [effects-for-a-chase-camera](effects-for-a-chase-camera.md): round a fast plane, put events ahead (level or beside is out of view), make trails wider than the plane and reaching back to the camera, pools by distance not time, deep gold for Neon; check with flight-camera pictures, not part counts
@@ -200,6 +202,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [procedural-planet-textures-in-blender](procedural-planet-textures-in-blender.md): planets get numpy equirectangular maps on spheres with UVs set from direction, not face patches; blend a shot's feature in the planet's own frame, never add it to noise
 - [import-builders-move-originals-aside](import-builders-move-originals-aside.md): an import builder moves originals to a backup and remembers old values; revert(), pcall undo, a switch, a spec on a fake room
 - [compare-renders-in-one-sheet](compare-renders-in-one-sheet.md): judge Blender vs Roblox from one side-by-side sheet; single shots hid a warm, flat colour drift
 - [ui-from-an-ai-picture](ui-from-an-ai-picture.md): an approved AI-made UI picture is rebuilt from its own pixels (inpaint text out, difference-matte pieces, live fitted text, overlay QC), never redrawn in vectors
