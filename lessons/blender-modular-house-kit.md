@@ -45,3 +45,12 @@ review script only). Live `rojo serve` swapped the changed `Props.rbxm` into the
 this time, but the map still held the old model until `BuildWorld` ran again. A stress run in a throttled Studio
 (28 FPS, window not in front) says nothing: compare with and without the model in the same run, and give triangle
 counts (old 4,544, new 7,900) as the solid number.
+
+**A held tool by the same method (the Toy Spoon, 2026-12-04):** a hollow needs real geometry: turn it from a profile
+(a small `lathe(profile, segments)` helper: rings of vertices round one axis, a fan where the radius is 0, then a
+scale for an oval), with the hollow's faces looking inward, because Roblox draws a face only from its front. Check it
+with numbers, not by eye: the area-weighted normal of the hollow piece must point up. **A white inside on a bright
+render reads as a hole** ("a magnifying glass"): lower the exposure until the hollow shows shading, and keep a
+contrasting rim thin, or it reads as a ring round a lens. For the in-game picture of a swing, hold the remote
+(`Swing:FireServer(true)`), lock the camera to the character's root in RenderStepped, and take five captures at an
+odd spacing: at least one lands mid-swing. The dev account may own the gold pass: switch it off for the plain shot.
