@@ -1,5 +1,9 @@
 # The MCP can't do "Save to File": the person saves imported models
 
+> **Out of date since 4 Dec 2026:** the localhost POST works now (Odyssey 9 wrote 20 model files this way). Use
+> `autonomous-asset-import` and `tools/studio-desk/receive_rbxm.js`. If the POST is refused again, this lesson's
+> fix (the person's Save to File) is the fallback.
+
 **What happened:** Airplanes, 2026-11-13. A stand pack was imported and packed in Workspace, but not saved to an `.rbxm`.
 `SerializationService:SerializeInstancesAsync` works from the MCP (it gives the binary `.rbxm` in a buffer), but there's
 no way to get it onto the disk: `HttpService:PostAsync` to a localhost receiver is refused ("not in the Assistant HTTP

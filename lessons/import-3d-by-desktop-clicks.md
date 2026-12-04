@@ -1,5 +1,7 @@
 # Import 3D and Save to File can be done with desktop clicks (only while the person is away)
 
+> **Newer route (4 Dec 2026):** `autonomous-asset-import`: no File menu clicks, no Save to File, and animation uploads too.
+
 **What happened:** Airplanes, 2026-11-19. Jakub was away and wanted 69 new lane models in the game. The Studio
 connection can't import: Open Cloud uploads answered "Scope 'asset:read' has not been granted" (a permission: don't
 work round it), and Studio's importer can't be reached from a script. `mcp-cant-save-to-file` says both steps are the
