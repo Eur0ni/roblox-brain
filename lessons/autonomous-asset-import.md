@@ -66,6 +66,43 @@ Body's centre and a side detail (the charge lamps) must sit where the attachment
 fixed in its `.rbxmx` without a new import (turn the PivotOffsets, attachments and WorldPivot about the pivot's Y).
 Pack welds into the file as `Weld` with an exact C0: a WeldConstraint written outside Studio stores no offset.
 
+## After the import: prove it in the game
+An import counts as done only once the model works in play, not just because its parts arrived. Do this on a **local** file
+built from the branch (`rojo build`), never on the published or TEST place.
+
+1. **The code sees the new files.** Rebuild the place from the branch and run the map builders. Compile every changed
+   script in Edit mode (`loadstring(s.Source, s.Name)`: nil plus a message means a mistake; never call it). The
+   Workspace holds only the map: an imported pack left there floats in the game.
+2. **Automatic checks:** `runTests` twice in a row, plus the live suites that walk through the part the asset lives in.
+   Use the counts from the last green run as the bar: one test fewer is a failure, not noise. Live suites run after
+   many dev part jumps in one session can fail on leftover state: rerun them after a fresh Play before you call it a bug.
+3. **First person, by eye.** Look at every new asset from the player's eyes, at walking height and at the closest spot
+   a player can stand. Check facing, scale against the player, nothing floating or sunk, textures (no default grey),
+   lamps and glass, and the light states the room has (normal, emergency, flashlight). One screenshot per asset; a short
+   recording only where something moves (hatches, buttons, weapons, animations).
+4. **Collisions and paths.** New collision boxes change where people walk:
+   - every prompt near the asset can still be reached and triggered from where a player stands;
+   - the companion and the enemy can still path past it (PathfindingService with their agent radius and height, then
+     walk them there with dev commands, and watch for spots where they get stuck);
+   - the player can't get wedged between the new model and the walls.
+5. **Animations** (when the batch has some): each id loads with no "failed to load animation" line in the Output (that
+   line usually means the animation's owner isn't the game's owner). Watch every transition (idle to walk, aim to fire,
+   fire to recover) in play: a pose that's fine alone can still snap at the change. A rig you spawn for a pose review
+   should move like the real NPC (`root:SetNetworkOwner(nil)` as the game's own companion does, walking room measured
+   with a body-wide Spherecast, not a thin ray, which slips through door gaps). Check that it really moved: on 4 Dec
+   ANVIL's review rig still didn't walk after both fixes, so "move" stayed unchecked. Say so; don't count it as passed.
+6. **Report honestly.** Separate what was seen in play, what was checked only by a test, and what wasn't checked
+   (real phone, real controller, how it feels to a person).
+
+**Capture traps (Odyssey 9, 4 Dec):**
+- Studio's `screen_capture` and `video_capture` switch the camera to Scriptable. A first-person view model that only
+  shows in the game's first-person mode disappears from every capture. To film it, keep the camera Custom every frame
+  with a client `BindToRenderStep` at `Enum.RenderPriority.First`, and unbind it afterwards.
+- A dev "fire" command that fires on the server doesn't draw the shooter's own client effects (bolts, flash, lamps).
+  For a recording, fire with real input (`user_mouse_input` down/up, `user_keyboard_input` for weapon keys).
+- A dark material that reads in the art preview can be a black shape in the game's emergency light. A fill light
+  near the view model lights the nearby walls before the model, so fix the material instead.
+
 **Rule:** with the person's go for free development uploads, do imports and animation uploads yourself this way; the
 person is needed only for a stop rule above. Related: `import-3d-by-desktop-clicks` (the older click route),
 `import-3d-scene-wrapper`, `mcp-upload-approved-folders`, `glb-import-faces-backwards`. Works the same in every game
