@@ -114,6 +114,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [moving-groups-one-mesh-per-colour](moving-groups-one-mesh-per-colour.md): an exported moving piece is one mesh per colour; move the group by its name, not per part
 - [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
 - [held-models-grip-by-the-tail](held-models-grip-by-the-tail.md): a thick or flapping model can't sit in the fist (the hand ends up inside it): hold it by the tail, in front; look at it, don't trust weld numbers
+- [handheld-bake-grime-scale](handheld-bake-grime-scale.md): a gun baked near black because the corner grime looked 0.2 studs out on a 0.18-wide object; scale AO to the object, sample the baked map, test materials in Roblox with EditableImage first
 - [tiny-brick-shapes-read-as-crosses](tiny-brick-shapes-read-as-crosses.md): small brick diamonds, octagons and a pole on a wider layer read as crosses; use blocks and chips (small brick balls too: loosen the ball test for small radii)
 - [barrier-on-the-cliffs-tested-with-rays](barrier-on-the-cliffs-tested-with-rays.md): a map barrier is an invisible wall on top of the edge cliffs, cut into lengths (a part can't pass 2,048 studs) and proven with two ray tests
 - [count-triangles-before-placing-many](count-triangles-before-placing-many.md): the budget is triangles x how many times a model stands (257 scenery models, 680,000 triangles, lagged the published game); give decoration an off switch and test the published game
@@ -218,6 +219,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 ## Working together
 - [zero-spend-on-dashboards](zero-spend-on-dashboards.md): never spend money or Robux on the Creator Dashboard or in Studio; what's free, what's his
 - [commit-only-your-paths](commit-only-your-paths.md): several sessions in one folder: `git commit -- <paths>`, never `-a` or `add -A`
+- [click-only-in-your-own-window](click-only-in-your-own-window.md): two agents, one desk: fixed-point clicks landed in the other Studio; `tools/desk-click/safe-click.ps1` checks the window in front first
 - [edit-through-script-files](edit-through-script-files.md): bigger edits on Windows go through a Node script file; CRLF files; no Python
 - [icons-and-thumbnails-taste](icons-and-thumbnails-taste.md): icons speak for themselves; thumbnails illustrated like the "+1" games; let him do avatar likeness
 - [jakubs-laptop](jakubs-laptop.md): it crashes and runs short of memory; Rojo in its own window; Studio fps on the second screen; where files land; Blender renders crawl while a game runs
