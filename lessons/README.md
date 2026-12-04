@@ -206,6 +206,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 
 ## Models and art
 - [imported-model-pivot-not-body-frame](imported-model-pivot-not-body-frame.md): an imported model's main part was turned 180 degrees from its pivot, so hands built from Body's frame pointed the wrong way; measure from `GetPivot()` and attachments' WorldPosition
+- [held-item-clearance-include-accessories](held-item-clearance-include-accessories.md): a carbine's clearance check measured body parts only and missed it lying against the beard (an accessory); include accessory handles; confirm box overlaps with rays against the mesh, then one picture
 - [neon-lamps-bloom-in-first-person](neon-lamps-bloom-in-first-person.md): Neon charge lamps a stud from the eye merged into one cyan blob; close-up indicators are unlit SurfaceGui squares (LightInfluence 0, dark rim)
 - [tile-drift-needs-fourier-flatten](tile-drift-needs-fourier-flatten.md): a baked tile brighter on one side shows a grid on a long wall; a blur gain cannot reach it, remove the broadest FFT waves (k <= 3) as a gain; judge on 5 x 5 repeats
 - [foliage-cards-measure-overdraw](foliage-cards-measure-overdraw.md): sparse needle sprays vanish at distance (draw dense brushes); alpha cards cost 4.6 shaded layers vs 1 for opaque, measure it; pick LOD distances from pixel height
