@@ -200,6 +200,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [tile-drift-needs-fourier-flatten](tile-drift-needs-fourier-flatten.md): a baked tile brighter on one side shows a grid on a long wall; a blur gain cannot reach it, remove the broadest FFT waves (k <= 3) as a gain; judge on 5 x 5 repeats
+- [foliage-cards-measure-overdraw](foliage-cards-measure-overdraw.md): sparse needle sprays vanish at distance (draw dense brushes); alpha cards cost 4.6 shaded layers vs 1 for opaque, measure it; pick LOD distances from pixel height
 - [import-builders-move-originals-aside](import-builders-move-originals-aside.md): an import builder moves originals to a backup and remembers old values; revert(), pcall undo, a switch, a spec on a fake room
 - [compare-renders-in-one-sheet](compare-renders-in-one-sheet.md): judge Blender vs Roblox from one side-by-side sheet; single shots hid a warm, flat colour drift
 - [ui-from-an-ai-picture](ui-from-an-ai-picture.md): an approved AI-made UI picture is rebuilt from its own pixels (inpaint text out, difference-matte pieces, live fitted text, overlay QC), never redrawn in vectors

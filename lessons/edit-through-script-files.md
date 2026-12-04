@@ -14,3 +14,7 @@ endings. Single-line changes can use the Edit tool.
 
 **Rule:** never edit through two layers of quoting. Anchors must exist (throw if not), line endings stay as they were,
 and a half-applied multi-file edit while Rojo serves is worse than a failed one.
+
+**Also (2026-12-04, Tidewright):** a Windows path inside a JS template literal loses its backslashes:
+`"$HB\m3.jpg"` became `"$HBm3.jpg"` (`\m` is an escape), so the anchor never matched. Tag every
+literal that holds a path with `String.raw`; the throw-if-missing check caught it before anything was written.

@@ -29,3 +29,8 @@ inside breaks into "unknown arguments": Windows PowerShell 5.1 passes quotes to 
 wrongly. Write the text to a file and use `--body-file` (`git commit -F` for commits).
 Worse with commits (2026-11-15): when `git commit -m @'...'@` fails like this, its files stay staged, and the next
 `git add x; git commit` in the same command takes them all under the wrong message. Use `-F` from the start.
+
+**Also (2026-12-04, Tidewright):** from Git Bash, `powershell -File tool.ps1 -Only a,b` hands the script ONE string
+"a,b", so a `[string[]]$Only` filter matched nothing and the tool quietly built nothing. And `powershell -Command "& .\tool.ps1"`
+can fail on the execution policy. Run such tools from the PowerShell tool directly, or pass
+`-Command "& .\tool.ps1 -Only @('a','b')"` with `-ExecutionPolicy Bypass`.
