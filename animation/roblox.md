@@ -95,3 +95,6 @@ Always test in the running game, not only in the editor's preview.
 - "Animation Import Improvements", Roblox staff, 2026-08-04: devforum.roblox.com/t/4775593
 - "Animation Importer Malforms Animations", 2026-08-11, closed 2026-09-29: devforum.roblox.com/t/4804266
 - Forum pages open as data when the normal page comes back empty: `https://devforum.roblox.com/t/<id>.json`
+
+## Checking a script-made animation before the upload (2026-12-04)
+In a playtest, server side: `KeyframeSequenceProvider:RegisterKeyframeSequence(ks)` gives an id that plays on a real rig for that session only. Measure and screenshot it there; an Edit-mode preview ignores `Motor6D.Transform`. See `lessons/check-an-animation-without-uploading.md` and, for held items on a rig you may not resize, `lessons/pose-solver-on-the-roblox-rig.md`.

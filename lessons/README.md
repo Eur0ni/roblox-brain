@@ -172,6 +172,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [part-count](part-count.md): streaming, non-colliding decor, merged parts
 - [animation-constraint-joints](animation-constraint-joints.md): move joints with `Transform` in PreSimulation, never the attachment; every R15 joint's axes; a joint no track drives keeps YOUR last Transform (blend from identity then)
 - [held-item-aim-during-a-pose](held-item-aim-during-a-pose.md): a held item points where the forearm points; aim the hold weld's C0 in world space while the move plays
+- [check-an-animation-without-uploading](check-an-animation-without-uploading.md): KeyframeSequenceProvider plays a script-made pose on the real rig in a playtest, no upload; Edit mode ignores Transform; no loadstring or localhost in a playtest
+- [pose-solver-on-the-roblox-rig](pose-solver-on-the-roblox-rig.md): a chunky rig can't hold a long gun two-handed from a square stance; port arms + bladed aim, solved on the Roblox rig with a small Luau solver
+- [artifact-files-from-the-session-folder](artifact-files-from-the-session-folder.md): publish_files only attaches files from the session's own folder; copy pictures from other worktrees in first
 - [scrolling-canvas-in-pixels](scrolling-canvas-in-pixels.md): `CanvasPosition` is in real pixels; measure a real cell
 - [primarypart-pivot-beats-worldpivot](primarypart-pivot-beats-worldpivot.md): building a model in code: set `PivotOffset` on the PrimaryPart, not WorldPivot
 - [lighting-style-studio-only](lighting-style-studio-only.md): LightingStyle and Technology only from Studio (builder + save); warn in every pcall
