@@ -143,6 +143,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [fresh-uploads-render-grey](fresh-uploads-render-grey.md): a fresh import's textures can render grey in Play for a while though they read back fine; keep the last working maps and look again later
 
 ## Luau and engine traps
+- [low-blocks-are-stairs](low-blocks-are-stairs.md): collision blocks as high as a 1.45 rail (or a 3.6 desk) were walked over like stairs; a Humanoid steps onto anything under its hip height, so stopping blocks reach above it
 - [urgent-lines-skip-every-queue](urgent-lines-skip-every-queue.md): a "Help me!" subtitle came 4.3 s late (server pacing), then 20 s late (the client's lines held behind a document); an urgent flag on the remote jumps both queues
 - [glass-hides-surfaceguis-behind-it](glass-hides-surfaceguis-behind-it.md): a Glass pane hides transparent parts and their SurfaceGuis behind it (a black window); use SmoothPlastic for panes you look through
 - [surfacegui-draw-distance](surfacegui-draw-distance.md): far SurfaceGui tiles never draw (~550+ studs); scale a picture backdrop toward its eye point so every tile stays under ~450
