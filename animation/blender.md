@@ -57,6 +57,10 @@ animkit.contact_sheet(r"C:\...\sheet.png", count=10, columns=5, size=320)   # th
 For follow-through on a loop: `animkit.make_cyclic(rig)` then `animkit.overlap(rig, ["Hand", "Tail3"], 3)`. The
 curves repeat for ever, so shifting a child's keys 3 frames later leaves no hole, and the export bakes it.
 
+**A video preview in Blender 5:** `image_settings.file_format = "FFMPEG"` alone fails (enum "FFMPEG" not found):
+set `image_settings.media_type = "VIDEO"` first, then `file_format = "FFMPEG"`, and set `media_type = "IMAGE"` again
+before the next still (`render_banner_v3.py` in Tidewright, 2026-12-04).
+
 ## Exporting an FBX for Roblox's Animation Editor
 `animkit.export_fbx(path, armature, meshes, start, end)` sets all of this:
 

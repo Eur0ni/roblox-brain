@@ -60,6 +60,15 @@ Rules of thumb:
   multiple of every part's own cycle. A strong flap: down in a third of the beat, up slower, a small overshoot at the
   bottom, the body rising with the push and the nose dipping just after (`flap-clips-for-welded-meshes`).
 - **Boss slam:** lift (20 frames, easing out), hold at the top (8), down (3), squash and shake (4), recover (20).
+- **Flag or banner in the wind (a bone chain along the cloth):** a sine wave travelling from the hoist to the fly end,
+  the amplitude growing along the chain, plus a small ripple at twice the speed near the tip, a little twist and lift.
+  Three states as separate loops: calm 3 s (fly end swings ~11% of the length), breeze 2 s (~22%), fresh 1.5 s (~28%).
+  Each flag its own phase and wave length, so a fleet never moves in step. Check every loop: cloth edge stretch and
+  squash at most 3% against the rest pose, the hoist edge never moves, and a strip from straight above (the cloth
+  edge-on shows kinks). Too much stretch: make the wave LONGER (neighbouring bones turn together), not smaller; a
+  short-wave fresh state stretched 4.8%, the long-wave one 2.0% at almost the same swing (Tidewright
+  `art/production/banners/banner_anim_v3.py`, Q14). For a wind that changes with the ship, prefer the code route:
+  the same formula per bone each frame (`Bone.Transform`), so states blend and nothing is uploaded.
 
 ## The camera (cutscenes)
 - **One move per shot:** push in, or pull out, or pan, or circle. Not two at once.
