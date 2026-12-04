@@ -57,6 +57,15 @@ The new exit grille stood 0.47 studs behind the old dark placeholder plate (the 
 black wall. Every Studio overview looked fine. When a model replaces a placeholder that must stay (prompt, collision),
 make the placeholder invisible in the builder, and walk the route in first person before calling it done.
 
+## A check that could never fail
+The weapon pack built its pivot and attachments from the imported Root's frame, which the importer had turned 180
+degrees. Its "muzzle ahead" check compared the Muzzle attachment with that same frame, so it passed while the guns were
+backwards: the coil in front of the player's eye, ANVIL holding the stock forward (found by Agent 1 in play). Fix:
+turn the Root's frame by `CFrame.Angles(0, math.pi, 0)` before deriving anything, and **check against the mesh**: the
+Body's centre and a side detail (the charge lamps) must sit where the attachments say. A model already packed can be
+fixed in its `.rbxmx` without a new import (turn the PivotOffsets, attachments and WorldPivot about the pivot's Y).
+Pack welds into the file as `Weld` with an exact C0: a WeldConstraint written outside Studio stores no offset.
+
 **Rule:** with the person's go for free development uploads, do imports and animation uploads yourself this way; the
 person is needed only for a stop rule above. Related: `import-3d-by-desktop-clicks` (the older click route),
 `import-3d-scene-wrapper`, `mcp-upload-approved-folders`, `glb-import-faces-backwards`. Works the same in every game
