@@ -271,6 +271,13 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [see-a-sound-with-getwaveform](see-a-sound-with-getwaveform.md): "various takes" files hide the hit you want mid-file; `AudioPlayer:GetWaveformAsync` in Edit mode shows where the hits are (abs max per group, one digit each), then play only that part with `PlaybackRegion`; two copies of each one-shot
 - [incremental-bakes-by-hash](incremental-bakes-by-hash.md): hash each texture group's inputs (faces, UVs, sculpt pieces, material code) and rebake only changed groups: a 35-minute bake became 3.6 minutes
 - [roblox-pbr-maps-cap-1024](roblox-pbr-maps-cap-1024.md): Roblox stores SurfaceAppearance maps at 1024 at most: texture sets per R15 part group, colour and normal 1024, roughness and metalness 256
+- [approved-prototype-to-game-asset](approved-prototype-to-game-asset.md): approved prototype -> game asset from one config: pick by name+region, PBR zones, bake, split moving parts, pivots JSON, generated Studio import script
+- [hidden-originals-hide-their-copies](hidden-originals-hide-their-copies.md): `obj.copy()` keeps `hide_render`; unhide every render copy where it's made
+- [wear-scales-with-the-object](wear-scales-with-the-object.md): room-scale scratches read as marble veins on small/dark props; ~15 % on hand props, ~10 % on small dark parts; judge on the close-up
+- [blender-text-triangle-bloat](blender-text-triangle-bloat.md): text and curves default to 12 steps (one placard 5,568 tris); `resolution_u = 3` before meshing
+- [hiding-a-collection-hides-its-lights](hiding-a-collection-hides-its-lights.md): hiding a prototype's collection hid its lamps: the baked interior went black; skip LIGHT objects
+- [chunky-avatar-two-handed-hold](chunky-avatar-two-handed-hold.md): short thick arms can't reach a low two-handed hold; grid-search carries with two-bone IK, score by worst reach (port arms won)
+- [stow-scenery-instead-of-deleting](stow-scenery-instead-of-deleting.md): wrong-in-one-state scenery goes to ServerStorage per state, not deleted; backdrop gets an extra tile row; prove with first-person shots
 
 ## Offline tools
 - [blender-while-a-game-runs](blender-while-a-game-runs.md): Blender while a game holds the GPU: Cycles on the CPU (Workbench crawled to 4 min a picture), `tools/blender-guard` stops it on low commit memory, print with flush=True
