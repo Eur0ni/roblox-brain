@@ -39,6 +39,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [backticks-in-node-e-run-in-bash](backticks-in-node-e-run-in-bash.md): backticks inside `node -e "..."` run as shell commands in Git Bash; edits with backticks go in a script file
 
 ## Studio MCP and testing
+- [dev-jump-keeps-npc-state](dev-jump-keeps-npc-state.md): a companion stuck at a door after dev jumps: only reset() cleared his cooldown and door, and the jump skipped it while he had a body; reset singletons on every jump that isn't the natural next step, run live specs back to back twice
+- [review-at-real-speed](review-at-real-speed.md): "the walk pose never plays" was a 0.4 s review walk at the rig's default speed; demo commands use the game's real numbers, last seconds per state and log what played
 - [a-test-with-no-checks-is-a-skip](a-test-with-no-checks-is-a-skip.md): "no map: return" counted as a pass; count expect calls per case, report zero as SKIP, give each new check a planted defect
 - [word-checks-match-whole-words](word-checks-match-whole-words.md): a "never say Kie" test failed on "ROOKIE"; lower-case and match `%f[%a]word%f[%A]`
 - [live-tests-allow-for-drain](live-tests-allow-for-drain.md): a battery that drains or recharges while the test waits read 59.3, not 60; tolerance = rate x wait, far below the event's size
@@ -203,6 +205,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
+- [imported-model-pivot-not-body-frame](imported-model-pivot-not-body-frame.md): an imported model's main part was turned 180 degrees from its pivot, so hands built from Body's frame pointed the wrong way; measure from `GetPivot()` and attachments' WorldPosition
+- [neon-lamps-bloom-in-first-person](neon-lamps-bloom-in-first-person.md): Neon charge lamps a stud from the eye merged into one cyan blob; close-up indicators are unlit SurfaceGui squares (LightInfluence 0, dark rim)
 - [tile-drift-needs-fourier-flatten](tile-drift-needs-fourier-flatten.md): a baked tile brighter on one side shows a grid on a long wall; a blur gain cannot reach it, remove the broadest FFT waves (k <= 3) as a gain; judge on 5 x 5 repeats
 - [foliage-cards-measure-overdraw](foliage-cards-measure-overdraw.md): sparse needle sprays vanish at distance (draw dense brushes); alpha cards cost 4.6 shaded layers vs 1 for opaque, measure it; pick LOD distances from pixel height
 - [import-builders-move-originals-aside](import-builders-move-originals-aside.md): an import builder moves originals to a backup and remembers old values; revert(), pcall undo, a switch, a spec on a fake room
