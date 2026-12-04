@@ -39,6 +39,9 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [backticks-in-node-e-run-in-bash](backticks-in-node-e-run-in-bash.md): backticks inside `node -e "..."` run as shell commands in Git Bash; edits with backticks go in a script file
 
 ## Studio MCP and testing
+- [private-test-experience-for-save-checks](private-test-experience-for-save-checks.md): real save checks in a new private experience (Publish As, empty DataStores, Studio API access); Studio has JobId "" so no session lock, MCP DataStore writes need their own scope; the Player via `roblox://experiences/start?placeId=` for live servers, kill it for an interrupted save
+- [planted-defects-in-a-scratch-place](planted-defects-in-a-scratch-place.md): plant a defect in a `rojo build` place: original in `_G`, one `gsub`, compile, run, next defect from the original; prove the restore by length minus CRs
+- [playtest-pictures-check-the-eye](playtest-pictures-check-the-eye.md): the game camera stayed at the old seat after a re-seat, so a "POV" came from inside another character's head; assert eye-to-head < 0.5 before each picture, one hide/restore helper, restore known values
 - [a-test-with-no-checks-is-a-skip](a-test-with-no-checks-is-a-skip.md): "no map: return" counted as a pass; count expect calls per case, report zero as SKIP, give each new check a planted defect
 - [word-checks-match-whole-words](word-checks-match-whole-words.md): a "never say Kie" test failed on "ROOKIE"; lower-case and match `%f[%a]word%f[%A]`
 - [live-tests-allow-for-drain](live-tests-allow-for-drain.md): a battery that drains or recharges while the test waits read 59.3, not 60; tolerance = rate x wait, far below the event's size
@@ -141,6 +144,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [fresh-uploads-render-grey](fresh-uploads-render-grey.md): a fresh import's textures can render grey in Play for a while though they read back fine; keep the last working maps and look again later
 
 ## Luau and engine traps
+- [lighting-rebuild-after-camera-jump](lighting-rebuild-after-camera-jump.md): at low graphics quality a camera cut of hundreds of studs left a lamp-lit room black for ~255 frames (frames, not seconds; levels 1-6, measured on one PC); what was measured vs guessed, and the light bridge that hides it
+- [temporary-light-override-gets-saved](temporary-light-override-gets-saved.md): code that saves Lighting to put it back saved a temporary bridge colour, which then stayed for good; give the override a release, call it before every save, test the round trip frame by frame on a stand-in table
 - [urgent-lines-skip-every-queue](urgent-lines-skip-every-queue.md): a "Help me!" subtitle came 4.3 s late (server pacing), then 20 s late (the client's lines held behind a document); an urgent flag on the remote jumps both queues
 - [glass-hides-surfaceguis-behind-it](glass-hides-surfaceguis-behind-it.md): a Glass pane hides transparent parts and their SurfaceGuis behind it (a black window); use SmoothPlastic for panes you look through
 - [surfacegui-draw-distance](surfacegui-draw-distance.md): far SurfaceGui tiles never draw (~550+ studs); scale a picture backdrop toward its eye point so every tile stays under ~450
@@ -277,6 +282,11 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [creator-dashboard-uploads-by-browser](creator-dashboard-uploads-by-browser.md): the dashboard only takes a thumbnail after its Upload button was pressed (make the file picker harmless first); the game-page tab takes one file at a time, newest on top; read everything back
 
 ## Game design
+- [drag-cue-must-equal-the-drag](drag-cue-must-equal-the-drag.md): a repair's cue dot moved 110 px for a 150 px drag (and a day later a 69 px slide needed 90), so following it stopped at 0.74; compute the hint and the progress from one rule, every clamp included; test by following the dot only, at the smallest screen
+- [enemy-grace-and-its-own-noise](enemy-grace-and-its-own-noise.md): an enemy grabbed within 1 s of a respawn and looped on a door it opened itself; a spawn grace, ignore its own noise for a while, log long idle runs and count investigations
+- [status-line-must-match-the-recovery](status-line-must-match-the-recovery.md): "RETURNING TO CHECKPOINT" showed in a part that recovers the companion itself; show a recovery message only where that recovery runs, and test text and reset together
+- [companion-stuck-needs-a-step-fallback](companion-stuck-needs-a-step-fallback.md): a "wait for the NPC to arrive" step soft-locked with the companion alive behind a shut keypad door; watch progress (distance not shrinking for N s), then reset him to a spot with a clear route
+- [seated-view-who-blocks-it](seated-view-who-blocks-it.md): the seat ahead filled 55% of a seated first-person view; measure view share with rays and overlaps with GetPartsInPart before art; the R15 sit pose holds the arms out; reclined seats need the camera on the body's own up
 - [follower-path-to-the-floor-nearby](follower-path-to-the-floor-nearby.md): a follower NPC gets NoPath when you stand on furniture; try the floor around you before giving up, and test on benches, beds and tables
 - [respawn-must-not-strand](respawn-must-not-strand.md): for every mission step ask what a respawn does (items given once, camera modes, character vs Player attributes); give tools back, end client-only modes, test by killing the character mid-step
 - [story-parts-with-dev-jumps](story-parts-with-dev-jumps.md): a story chapter as a list of parts with one manager (token, ctx tools), a dev jump to every part and a step-skip, a chained test of all hand-offs; reuse an old system's map with a "hold" switch
