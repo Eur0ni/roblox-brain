@@ -11,3 +11,7 @@ copies. Don't commit them twice. Or the person adds the folder with `/add-dir`.
 step instead of retrying.
 
 Related: [[mcp-upload-approved-folders]] (the same idea for Studio uploads).
+
+**Also (Tidewright, 2026-12-05):** a multi-file artifact holds at most 512 files. A republish failed with "manifest
+exceeds 512 entries". Compare the live file list (list_files) with what the new index.html still references, and
+pass the unreferenced paths in `remove` in the same publish_files call. Upload only the files whose sha256 changed.
