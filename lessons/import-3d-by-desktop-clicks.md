@@ -90,3 +90,15 @@ their word. Related: `rojo-connect-with-a-desktop-click`, `mcp-cant-save-to-file
   count the names against the placement list. Small files (one object per mesh) kept the object names.
 - **After Save to File, Rojo's live copy can hold duplicates** for a moment (3 doubled children in a 62-child pack,
   the saved file had none): compare the saved copy's child names, then delete the doubles in the live tree.
+
+## Saving a pack back to its .rbxm (2026-12-06, Odyssey 9)
+- **The Explorer search shows the whole path to a match.** A search for an item inside a folder lists the service,
+  then every ancestor, then the item. A script that right-clicks "the second row" then saves the ancestor: three packs
+  came out as 3 MB copies of the whole Assets folder. Fix: clone the item straight under the service
+  (`ReplicatedStorage.X_SAVE`), save the clone, destroy it. Rojo names the instance after the file, so the clone's name
+  doesn't matter. Then compare the file size with `git show HEAD:<file> | wc -c`: a big jump means the wrong thing was
+  saved, so `git restore` it at once.
+- **A Model's right-click menu is laid out differently from a Folder's** (Group/Ungroup lines), so fixed-position clicks
+  that work for a Folder miss "Save to File" for a Model. The script reports `NOT CHANGED`; read that line.
+- **A Rojo reload of a big .rbxm can leave doubled children in the live copy** (40 doubles once, 3 another time, same
+  mesh ids). Before a build, keep one child per name.
