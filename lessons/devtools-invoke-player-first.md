@@ -9,4 +9,11 @@ command answered with its usage text, so a test ran for a minute with no match. 
 `DevTools:Invoke("timers", player, 300, 10, 4)`. Print every DevTools answer in the test and read it before trusting
 the rest of the run.
 
+**And it can look like a game bug (6 Dec):** `Invoke("startMatch", "6")` passes the text "6" as the player, so
+`MatchService.start({ "6" })` seats a fake human whose "player" is a string. The first private AI line to that seat
+failed in `PactService` with "Unable to cast value to Object" (`FireClient` got text), and the error was reported to
+the rules owner as a game bug for a day. The same match started with the real player: 0 errors in 11 turns. Before
+reporting an error from a dev-command test, re-run it with the arguments checked. A one-line guard in the hook helps:
+`assert(player == nil or (typeof(player) == "Instance" and player:IsA("Player")), "the second value is the player")`.
+
 Related: [[dev-preview-by-workspace-attribute]].
