@@ -34,3 +34,7 @@ Worse with commits (2026-11-15): when `git commit -m @'...'@` fails like this, i
 "a,b", so a `[string[]]$Only` filter matched nothing and the tool quietly built nothing. And `powershell -Command "& .\tool.ps1"`
 can fail on the execution policy. Run such tools from the PowerShell tool directly, or pass
 `-Command "& .\tool.ps1 -Only @('a','b')"` with `-ExecutionPolicy Bypass`.
+
+**Zips (Tidewright, 2026-12-04):** Windows PowerShell 5.1 `Compress-Archive` writes backslashes into zip paths, which
+some unzippers turn into one flat folder. `tar.exe -a -c -f out.zip <folder>` (built into Windows 10) writes forward
+slashes.

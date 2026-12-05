@@ -27,3 +27,8 @@ script saves a file for review, keep a small inspect script next to it (`inspect
 (Stone, Dressed, Roof, ... Ground), with its faces on one slot. A dressing script set `materials[0]` on the hill, and
 the hill stayed plain white in the render: its faces use the Ground slot, not slot 0. Replace the slot whose material
 name matches (or the one `polygon.material_index` points at), never "the first slot".
+
+**Use it on purpose (Tidewright, 2026-12-05):** `polygon.material_index` survives a bmesh join and a boolean, so a
+builder can tag each part before joining (`figkit.tag_parts(parts, [("Beak", 2), ("Eye", 3)])`: every face of a part
+whose name starts with the prefix gets that slot). The material script later reads the slots instead of guessing
+parts from normals or positions.

@@ -16,3 +16,8 @@ laptop.
   it.
 
 **Rule:** repair foreign image paths right after appending, and look for pink in the first preview.
+
+**Also (Tidewright, 2026-12-05):** a cut-down scene was saved into another folder with `//textures/...` relative
+image paths. Every render from the new file printed "Failed to load 40 image files" and showed pink. After relinking,
+store each image path as absolute (`os.path.normpath(bpy.path.abspath(img.filepath))`) before saving a scene
+somewhere else.

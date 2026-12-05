@@ -38,3 +38,8 @@ approved procedural renders, and at three-quarter distance the two are hard to t
 
 **Still to verify in Studio:** that SurfaceAppearance.Color tints like Blender's multiply, and the real
 GraphicsTexture memory.
+
+**Bigger pieces (Tidewright, 2026-12-05):** landmark buildings had pieces bigger than the house atlas regions (doors,
+big window frames, shop windows, awnings, a forecourt). Squeezing them into the atlas stretched the texture. Four more
+shared tiling sets (PAINTED, GLASS, CANVAS, COBBLES) fixed it without touching the approved houses' maps. Shop windows
+use a glass set with a dim room behind, not a curtain tile (repeated curtains looked like wallpaper).
