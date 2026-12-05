@@ -18,3 +18,5 @@ desk, you just can't step onto it. Low things you are meant to step on (a 0.6 pl
   sides, and read where the root stopped. A block that "is there" can still be walked over.
 - If first person (or anything else) switches collision on during the test, start the walk after it is on, or the
   character can end up inside the block and pop out on top.
+- Blocks that must keep the player IN (fences, high deck edges) also have to clear a running jump: see
+  [[keep-in-blocks-clear-a-jump]].
