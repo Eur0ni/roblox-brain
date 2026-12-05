@@ -21,7 +21,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [loose-pack-may-be-unsaved](loose-pack-may-be-unsaved.md): a pack folder in Workspace may be the only copy of an import; compare with `Assets` before deleting
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
-- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot
+- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot; some exports never had one: restore from a child named Root
 - [rojo-check-source-before-playtest](rojo-check-source-before-playtest.md): "connected" is not "this change is in Studio": read the script's Source for a marker before a test
 - [test-place-from-files](test-place-from-files.md): branch tests without clicks: `rojo build` a place per commit, run the builder from the MCP, pull changed scripts' Source from a localhost file server
 - [heredoc-eats-backslashes](heredoc-eats-backslashes.md): a regex written through a Git Bash heredoc lost its backslashes; write files with the Write tool and look at the number
@@ -315,7 +315,10 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [creator-dashboard-uploads-by-browser](creator-dashboard-uploads-by-browser.md): the dashboard only takes a thumbnail after its Upload button was pressed (make the file picker harmless first); the game-page tab takes one file at a time, newest on top; read everything back
 
 - [rbxm-parser-tool](rbxm-parser-tool.md): read a binary .rbxm offline (chunks, LZ4/ZSTD, PROP names, content ids); a tool whose first argument is its output overwrote a pack: give writers a required --out
+
 ## Game design
+- [running-jump-climbs-ledges](running-jump-climbs-ledges.md): a running jump catches an edge ~12.3 studs up: every collider top, invisible box, slab edge or trunk block below that near a walkway is a climb step
+- [prompt-at-eye-height-first-person](prompt-at-eye-height-first-person.md): in first person a prompt on the floor is off-screen: hang it at eye height; checks skip CanQuery-off art
 - [follower-path-to-the-floor-nearby](follower-path-to-the-floor-nearby.md): a follower NPC gets NoPath when you stand on furniture; try the floor around you before giving up, and test on benches, beds and tables
 - [respawn-must-not-strand](respawn-must-not-strand.md): for every mission step ask what a respawn does (items given once, camera modes, character vs Player attributes); give tools back, end client-only modes, test by killing the character mid-step
 - [story-parts-with-dev-jumps](story-parts-with-dev-jumps.md): a story chapter as a list of parts with one manager (token, ctx tools), a dev jump to every part and a step-skip, a chained test of all hand-offs; reuse an old system's map with a "hold" switch
