@@ -100,5 +100,8 @@ their word. Related: `rojo-connect-with-a-desktop-click`, `mcp-cant-save-to-file
   saved, so `git restore` it at once.
 - **A Model's right-click menu is laid out differently from a Folder's** (Group/Ungroup lines), so fixed-position clicks
   that work for a Folder miss "Save to File" for a Model. The script reports `NOT CHANGED`; read that line.
+  Fix (6 Dec): open the menu once, take a full-resolution screenshot and read where "Save / Export" and its
+  "Save to File..." sit. With two screens the picture starts at the left screen (VirtualScreen.Left can be -1920):
+  add that offset before cropping. Odyssey 9's `LocalTools/desk/save_model.ps1` has the Model positions.
 - **A Rojo reload of a big .rbxm can leave doubled children in the live copy** (40 doubles once, 3 another time, same
   mesh ids). Before a build, keep one child per name.
