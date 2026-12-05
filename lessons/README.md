@@ -459,3 +459,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [devtools-invoke-player-first](devtools-invoke-player-first.md): DevTools:Invoke(command, player, ...): without the player the arguments shift and a test runs with no match
 - [luau-cli-in-a-worktree](luau-cli-in-a-worktree.md): the git-ignored luau.exe is missing in a new worktree; point LUAU at the main checkout's copy
 - [recordings-without-a-video-tool](recordings-without-a-video-tool.md): timed screenshots, cropped and encoded to MP4 with Blender's FFmpeg (tools/flipbook), plus an HTML flipbook with captions
+- [desk-clicks-need-a-free-screen](desk-clicks-need-a-free-screen.md): an import click landed on the owner's full-screen stream; check idle time and a screenshot before any desk click, and do MCP/offline work while the screen is busy
+- [scratch-script-names-collide](scratch-script-names-collide.md): a Write to an existing scratch name failed and `node` ran yesterday's script on the main checkout; unique prefixes, never run in the same message as the Write
+- [import-3d-position-is-the-vertex-box](import-3d-position-is-the-vertex-box.md): an imported MeshPart sits at the centre of its world-space vertex box (rotation baked, orientation 0,180,0); `tools/glb-box` computes it from the GLB to 0.001 stud
+- [streamed-guis-miss-init-settings](streamed-guis-miss-init-settings.md): hiding labels at client start missed the 21 that streamed in later; keep the state and apply it on DescendantAdded
+- [shared-ambient-on-the-server-clock](shared-ambient-on-the-server-clock.md): one decorative whale for every player with no server change: server-clock watches, seed from the match number, hand-over only under water
