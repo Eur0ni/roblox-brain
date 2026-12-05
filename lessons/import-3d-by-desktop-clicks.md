@@ -79,3 +79,14 @@ their word. Related: `rojo-connect-with-a-desktop-click`, `mcp-cant-save-to-file
 - With Studio maximised on the left screen, the Explorer's right-click menu and its Save / Export submenu open to the
   LEFT of the mouse. A left click on an already selected row starts a rename (Esc cancels it); keys sent while no
   menu is open move the Explorer selection (Up Up Enter renamed Terrain once). Take a picture of the open menu first.
+
+**More from 2026-12-06** (Odyssey 9, five Earth packs):
+- **"Bring to front" can un-maximise Studio.** A helper that calls `ShowWindow(h, 9)` (SW_RESTORE) before clicking
+  turns a maximised Studio into a smaller window, so the fixed File-menu click (17, 33) landed on the browser behind it
+  and opened the browser's menu (twice). Bring Studio up with `ShowWindow(h, 3)` (maximise), check the foreground
+  title, then click; and take one picture right after the first File click of a session. Close a wrong menu with Esc.
+- **A big .glb names its parts after the mesh data.** A 38-mesh forest came in as Models named `Forest_*`, each with
+  one MeshPart called `m`, `m.004`...: rename each MeshPart to its Model's name before moving it into the pack, and
+  count the names against the placement list. Small files (one object per mesh) kept the object names.
+- **After Save to File, Rojo's live copy can hold duplicates** for a moment (3 doubled children in a 62-child pack,
+  the saved file had none): compare the saved copy's child names, then delete the doubles in the live tree.
