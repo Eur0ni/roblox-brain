@@ -18,3 +18,8 @@ went from 1732 see-through rays to 46, and those 46 were the leaf's own designed
   you call them gaps.
 - An artist's ray test in Blender is not the in-game check: re-test in Roblox after the import, from the approach and
   up close, and check the door still works (keypad, prompt, collision, opening).
+
+- Blender's `BVHTree.FromObject` works in the object's LOCAL space: cast each ray as `matrix_world.inverted() @ origin`
+  and the inverted 3x3 times the direction. With world rays the first test said every ray got through (Odyssey 9, 6 Dec).
+- Look for hairlines too: a frame's outer edge 0.02 inside the wall's hole, and a sliding leaf's travel slot. Cut the
+  wall's hole to the frame's real outline (chamfered corners), or tuck its edges 0.05+ under the frame.

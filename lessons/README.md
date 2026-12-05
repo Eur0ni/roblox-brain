@@ -146,6 +146,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [texture-memory-counter-not-per-model](texture-memory-counter-not-per-model.md): Studio's texture memory counter keeps earlier textures; report map sizes and mesh memory, measure texture memory on the device
 - [fresh-uploads-render-grey](fresh-uploads-render-grey.md): a fresh import's textures can render grey in Play for a while though they read back fine; keep the last working maps and look again later
 
+- [desk-shots-two-monitors](desk-shots-two-monitors.md): the left monitor has negative x: screen x = picture x + VirtualScreen.Left; check the window under the point before a desk click; a crop past the edge says "Out of memory"
+- [non-colliding-meshes-get-box-fidelity](non-colliding-meshes-get-box-fidelity.md): MeshParts with collide/query/touch off get CollisionFidelity Box in Edit; memory by tag in Edit (terrain is measurable, textures and meshes stay cached); a slope-following thin terrain shell gave no gain
 ## Luau and engine traps
 - [low-blocks-are-stairs](low-blocks-are-stairs.md): collision blocks as high as a 1.45 rail (or a 3.6 desk) were walked over like stairs; a Humanoid steps onto anything under its hip height, so stopping blocks reach above it
 - [keep-in-blocks-clear-a-jump](keep-in-blocks-clear-a-jump.md): fence and tower-rail blocks 10-13 high were climbed by a running jump plus the step-up (54 of 60 fell off a 3-stud rail); keep-in blocks reach 16-18 above the floor, tested by running and jumping
@@ -301,6 +303,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [chunky-avatar-two-handed-hold](chunky-avatar-two-handed-hold.md): short thick arms can't reach a low two-handed hold; grid-search carries with two-bone IK, score by worst reach (port arms won)
 - [stow-scenery-instead-of-deleting](stow-scenery-instead-of-deleting.md): wrong-in-one-state scenery goes to ServerStorage per state, not deleted; backdrop gets an extra tile row; prove with first-person shots
 
+- [patch-a-baked-mesh-without-a-rebake](patch-a-baked-mesh-without-a-rebake.md): fix islands, z-fights and gaps in a baked area mesh with a small Blender script; UVs for new faces fitted from the tiling neighbours; assert the box is unchanged so the Studio swap needs no move
+- [collision-slabs-fitted-to-a-curved-hull](collision-slabs-fitted-to-a-curved-hull.md): collision for a fuselage: thin slabs on ray hits round its axis, split finer at openings and concave dips, written as data for a Luau builder; switch off the old greybox blocks
 ## Offline tools
 - [blender-while-a-game-runs](blender-while-a-game-runs.md): Blender while a game holds the GPU: Cycles on the CPU (Workbench crawled to 4 min a picture), `tools/blender-guard` stops it on low commit memory, print with flush=True
 - [powershell-traps](powershell-traps.md): `[math]::Min(1, $x)` rounds; names ignore case; `"${var}:"`; `gh --body-file`, not `--body`; `@(...)` round a one-item result
@@ -309,6 +313,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [sharp-runs-in-its-own-order](sharp-runs-in-its-own-order.md): Node's `sharp` runs threshold before blur and keeps only the last blur; `removeAlpha` + `joinChannel` in one chain loses the alpha; one step per chain, and look at the picture
 - [creator-dashboard-uploads-by-browser](creator-dashboard-uploads-by-browser.md): the dashboard only takes a thumbnail after its Upload button was pressed (make the file picker harmless first); the game-page tab takes one file at a time, newest on top; read everything back
 
+- [rbxm-parser-tool](rbxm-parser-tool.md): read a binary .rbxm offline (chunks, LZ4/ZSTD, PROP names, content ids); a tool whose first argument is its output overwrote a pack: give writers a required --out
 ## Game design
 - [follower-path-to-the-floor-nearby](follower-path-to-the-floor-nearby.md): a follower NPC gets NoPath when you stand on furniture; try the floor around you before giving up, and test on benches, beds and tables
 - [respawn-must-not-strand](respawn-must-not-strand.md): for every mission step ask what a respawn does (items given once, camera modes, character vs Player attributes); give tools back, end client-only modes, test by killing the character mid-step

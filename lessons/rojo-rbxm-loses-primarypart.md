@@ -27,3 +27,9 @@ pieces their own pivots, exclude them from the root search by name.
 across files) surviving a Rojo-synced `.rbxm`. Restore them in code from something that does
 survive (the pivot, an attachment, a name), not from a guess like size. Test in a fresh session
 (restart `rojo serve`, no hand-placed copies in the place).
+
+**Fourth case (Odyssey 9, 2026-12-06): a pack saved again while Rojo runs.** The Earth art packs (a Folder with a Model
+`Set` whose PrimaryPart is `Root`) were saved again from Studio with new meshes. The files kept `PrimaryPart` (read
+from their PROP chunks), but Rojo's live reload gave Studio `PrimaryPart = nil`, the loader used placeholders, and
+BuildWorld's log said "0 art parts" for two areas with no error. In that session: `Set.PrimaryPart = Set.Root`, build
+again. After every pack save, read the builder's log for "placeholder" or "0 art parts".
