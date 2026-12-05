@@ -33,3 +33,9 @@ survive (the pivot, an attachment, a name), not from a guess like size. Test in 
 from their PROP chunks), but Rojo's live reload gave Studio `PrimaryPart = nil`, the loader used placeholders, and
 BuildWorld's log said "0 art parts" for two areas with no error. In that session: `Set.PrimaryPart = Set.Root`, build
 again. After every pack save, read the builder's log for "placeholder" or "0 art parts".
+
+**Fourth trap (the file never had one):** in Odyssey 9, five exported `.rbxm` files (CentrifugeArt, LineupArt,
+PlaneExtArt, LeakPipeRepair, SpaceArt) had no PrimaryPart in the file at all, read straight from the binary. Rojo
+wasn't the cause there. The loader returned its empty fallback Model, so the keypads were built with no housing.
+Every exported set has a child named `Root`, so `AssetLoader.find` now sets `PrimaryPart` from it when missing.
+Name the root part the same in every export, and restore from that name.
