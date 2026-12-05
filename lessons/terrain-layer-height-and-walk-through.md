@@ -23,3 +23,11 @@ it too (their `CollisionGroup` is Default), so read the height with `ReadVoxels`
 
 **Rule:** for a terrain layer at an exact height, use two voxels and `f = (height - floor of the upper voxel - 2) / 4`.
 For terrain that shows but never blocks, a server-made collision group that touches nothing.
+
+**Again, from a height field (Odyssey 9, 2026-12-06):** a valley builder wrote each column with
+`occupancy = clamp((h - voxelFloor) / 4, 0, 1)`, as if the surface sat at the fill height, and put the flat
+facility at h = -0.5, "under the floors". In the game it showed at **+1.5** (the 2-stud offset above) and grass came up
+through 19 floors, the player standing on it. Fix: write every column at `h - 4` (surface = written height + 2, so the
+facility shows at -2) and check it: raycast the terrain under every flat floor part and count the floors whose top is
+below it (must be 0). A height field already made for "surface = h" just moves down 4 as a whole, so slopes stay
+smooth.
