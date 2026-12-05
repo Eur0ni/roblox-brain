@@ -38,3 +38,8 @@ can fail on the execution policy. Run such tools from the PowerShell tool direct
 **Zips (Tidewright, 2026-12-04):** Windows PowerShell 5.1 `Compress-Archive` writes backslashes into zip paths, which
 some unzippers turn into one flat folder. `tar.exe -a -c -f out.zip <folder>` (built into Windows 10) writes forward
 slashes.
+
+**Also (2026-12-05, Tidewright Blender jobs):** from Git Bash, `powershell -NoProfile -Command "& .\tools\blendrun.ps1 ..." > /dev/null 2>&1`
+ran nothing, and with the output thrown away nothing said so. The job log on disk was the previous run's, so two rounds of
+"results" were stale and looked like the fix had no effect. Run PowerShell scripts with the PowerShell tool, keep the runner's
+own status line visible, and before trusting a log check that it has a field or a time from this run.
