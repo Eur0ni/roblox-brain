@@ -69,6 +69,19 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
 - The DEV menu is for the owners only: UserIds in one shared config, the server checks every dev remote, never on
   touch screens.
 
+## Folders (permanent, Jakub 2026-12-06)
+- Every Roblox game is ONE folder in `C:\Users\jakub\Documents\RobloxGames\` (e.g. `RobloxGames\Odyssey9\`).
+  Everything of that game lives inside it: worktrees, Blender sources, exports, builds, screenshots, recordings,
+  review packages, backups. Never make sibling folders like `<Game>-crew` or new folders in Documents, Desktop,
+  Downloads or the home folder. Shared tools (roblox-brain) stay directly in RobloxGames.
+- The game folder is its main git checkout. Inside it, these local folders are git-ignored through
+  `.git/info/exclude` (add the lines if missing): `Worktrees/` (every extra worktree:
+  `git worktree add Worktrees/<short-name> -b <branch>`), `Builds/` (playable .rbxl files; keep a read-only copy of
+  each milestone in `Builds/Recovery/`), `Reviews/` (review pages and ZIPs), `Media/` (screenshots, recordings),
+  `Backups/`, `LocalTools/` (desk and import helpers worth keeping; the session scratchpad is wiped).
+- Move a worktree only with `git worktree move` (never File Explorer), and not while a session, Studio or Rojo uses it.
+- Don't move another game's folders without its agent.
+
 ## Git
 - Several sessions can work in one folder at once: commit only your own files,
   `git commit -m "..." -- <paths>`, never `git add -A` or `git commit -a` (`lessons/commit-only-your-paths.md`).
