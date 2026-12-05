@@ -69,6 +69,15 @@ Rules of thumb:
   short-wave fresh state stretched 4.8%, the long-wave one 2.0% at almost the same swing (Tidewright
   `art/production/banners/banner_anim_v3.py`, Q14). For a wind that changes with the ship, prefer the code route:
   the same formula per bone each frame (`Bone.Transform`), so states blend and nothing is uploaded.
+- **Drape or sag on a flag: drop the bones, don't bend them.** A banner hangs as a vertical sheet, so turning its bones
+  downward bends the cloth in its own plane: one edge stretches, the other squashes (a 5% drop stretched it 3.6%).
+  Real cloth sags by shearing: lower each bone a little more toward the fly end (total drop x (k/n)^2, as increments
+  down the chain). 3% of the length kept stretch at 2.1-2.4%. In Blender a connected bone ignores its location, so
+  disconnect the chain (edit mode, `use_connect = False`; nothing moves at rest) to key or measure it; Roblox bones
+  have no such lock (`Bone.Transform` takes the offset). For the code route, keep the phase as an angle that only
+  moves forward and blend the numbers (the wave speed as a frequency), so a state change never jumps. Prove the
+  formula against the approved clips in Blender first (Tidewright `art/production/banners/wind_script_check.py` and
+  `banners/wind-script/`, Q21: within 0.00025 rad on all six banners).
 
 ## The camera (cutscenes)
 - **One move per shot:** push in, or pull out, or pan, or circle. Not two at once.
