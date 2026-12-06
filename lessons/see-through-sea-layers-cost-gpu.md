@@ -19,4 +19,9 @@ see-through, where it showed nothing. Dropping it gave 1.25 ms back with no visi
 - Measure each layer by itself with the render GPU time (see [[studio-fps-cap-hides-cost]]), not the frame time.
 - Tune a layer from the lowest camera angle first: if it only stops streaking near invisible, drop it.
 
-Related: [[foliage-cards-measure-overdraw]], [[render-memory-follows-pixels]], [[edge-effects-need-a-full-screen-layer]].
+**Also (Q24, the same day):** new opaque sea tiles laid just above the old sea part still cost ~0.3 ms GPU *more*
+than before, because the old part was drawn under them over the whole screen. Hiding the old part on the client
+(`LocalTransparencyModifier = 1`, restored when the tiles go) made the new sea ~1 ms *cheaper* than the old look
+(4.5 vs 5.5 ms). Anything fully covered by a new layer: hide it, don't leave it under.
+
+Related: [[hide-a-scene-on-the-client]], [[foliage-cards-measure-overdraw]], [[render-memory-follows-pixels]], [[edge-effects-need-a-full-screen-layer]].

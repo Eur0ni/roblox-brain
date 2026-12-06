@@ -30,3 +30,16 @@ colour (`Body_1_C_1c1a20`, `Body_2_C_2b2930`, ...) and drops `COLOR_0`. Grey ver
 **Rule:** keep the original `.glb` in `models/src/`, never next to the prepped one in
 `models/out/<name>/`. The user imported the original twice by mistake (it sat in the same
 folder): it came in grey and 2.7 studs tall. In the import steps, name the exact file to pick.
+
+## Or keep the vertex colours: write them as sRGB numbers
+
+**What happened:** Tidewright Q24 (2026-12-06), a sea in four tiles with deep, coastal-shelf and shallow colours
+painted per corner (`COLOR_0`), exported from Blender with the colours in linear values as glTF asks. Imported
+through Studio's 3D Importer, the tiles drew black.
+
+**Why:** Studio reads the numbers in `COLOR_0` as if they were already sRGB. Linear values are much smaller numbers,
+so dark sea colours land near black.
+
+**Fix:** in the exporter, convert each colour to sRGB before writing it (`c <= 0.0031308 ? 12.92c :
+1.055c^(1/2.4) - 0.055`), and do any mixing in linear first. The re-imported tiles matched the Blender colours.
+When a smooth colour gradient matters (water, ground), this is better than splitting by colour.
