@@ -105,3 +105,11 @@ their word. Related: `rojo-connect-with-a-desktop-click`, `mcp-cant-save-to-file
   add that offset before cropping. Odyssey 9's `LocalTools/desk/save_model.ps1` has the Model positions.
 - **A Rojo reload of a big .rbxm can leave doubled children in the live copy** (40 doubles once, 3 another time, same
   mesh ids). Before a build, keep one child per name.
+
+**More from 2026-12-06** (Tidewright, two board imports, Studio of December 2026):
+- The Home ribbon has an **Import** button (3D); it opens "Open 3D File". Typing the path with SendKeys put only "C:"
+  in the box. What worked: put the path on the clipboard (save the person's clipboard first and restore it after),
+  click the File name box, Ctrl+V, Enter.
+- After Import an **Import Queue** panel opens at the bottom and shrinks the 3D view: close it before screenshots.
+- The importer still turns the model 180 degrees about up ([[glb-import-faces-backwards]]); a model placed by the
+  file's own world positions needs `CFrame.Angles(0, math.pi, 0)` about the board centre in code.

@@ -454,7 +454,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [edit-mode-bones-dont-deform](edit-mode-bones-dont-deform.md): Bone.Transform bends nothing in Edit mode or a ViewportFrame; check bone math by numbers in Edit, by eye only in Play; start bone animation only in the Workspace
 - [upload-pictures-through-an-import-3d-card](upload-pictures-through-an-import-3d-card.md): four particle pictures uploaded in one Import 3D of textured planes; TextureID is the image id
 - [client-numbers-through-a-test-remote](client-numbers-through-a-test-remote.md): client prints never reach the MCP; a temporary probe LocalScript fires frame times, memory and counts to a RemoteEvent the test's server script prints
-- [studio-fps-cap-hides-cost](studio-fps-cap-hides-cost.md): art on and off both held 16.7 ms at the 60 fps cap; compare parts, memory and spikes, and use the MicroProfiler or a phone for real cost
+- [studio-fps-cap-hides-cost](studio-fps-cap-hides-cost.md): art on and off both held 16.7 ms at the 60 fps cap; measure `Stats.RenderCPUFrameTime` / `RenderGPUFrameTime` per frame (uncapped) and split costs by destroying pieces in one playtest
+- [see-through-sea-layers-cost-gpu](see-through-sea-layers-cost-gpu.md): each see-through Texture on a screen-filling sea part cost ~1.3 ms GPU (HD 520); small shore Decals almost nothing; one layer at most, tuned from the lowest camera
 - [flat-particles-negative-zoffset-sink](flat-particles-negative-zoffset-sink.md): foam with ZOffset -1 sank under the sea at the board camera; 0 and a lifted attachment; a blow seen from above must stay see-through
 - [devtools-invoke-player-first](devtools-invoke-player-first.md): DevTools:Invoke(command, player, ...): without the player the arguments shift and a test runs with no match
 - [luau-cli-in-a-worktree](luau-cli-in-a-worktree.md): the git-ignored luau.exe is missing in a new worktree; point LUAU at the main checkout's copy

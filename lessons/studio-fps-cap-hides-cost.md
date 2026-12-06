@@ -12,6 +12,13 @@ banner wind) was measured in Studio Play with the art on and off over the same c
   (Ctrl+F6, needs a person at the screen) or a mid-range phone with the Developer Console.
 - Same camera path, same match settings, on and off in separate playtests, so the two runs are comparable.
 
+**Uncapped, without a person (Tidewright, 2026-12-06):** a test LocalScript reads `Stats.RenderCPUFrameTime` and
+`Stats.RenderGPUFrameTime` (seconds) every frame (`RunService.RenderStepped`) for 15 s (~900 frames) and sends the
+median and p95 through the test remote. These are not capped. Identical rows (on, off, on again) repeated within
+0.2 ms GPU and 0.6 ms CPU on an Intel HD 520, enough to see a 1.2 ms layer. For a **cost split**, destroy one piece
+after another on the client in the same playtest (by name) and measure after each: one playtest, one camera, no
+reload. Example: [[see-through-sea-layers-cost-gpu]]. Keep Studio in front ([[studio-fps-capped-in-background]]).
+
 **Also:** the first 5-10 s of a playtest are loading (worst frames of 1-2 s); start measuring after the match starts.
 
 Related: [[client-numbers-through-a-test-remote]], [[render-memory-follows-pixels]].

@@ -13,5 +13,11 @@ Set the device in Edit mode before Play (setters fail on the Play server). After
 Jakub's "~315 points" budget. In Play, the MCP's Edit-side code can't read PlayerGui, but Client-side code can read
 `AbsolutePosition` to measure overlaps.
 
+**By hand (Studio of December 2026):** the "Current device" dropdown above the 3D view lists only desktop sizes. The
+phone is behind the small device-type icon to its left: one click shows an iPhone 17 Pro in landscape, drawn small in
+the middle of the view (crop that area for pictures; about 630 x 290 screen pixels at 1920 x 1080). The laptop icon
+next to it goes back to the desktop. A touch layout shows, so it is a real phone-layout check (device emulation),
+still not a phone.
+
 **Rule:** after switching devices, check the device id and viewport size in the same call before trusting a picture.
 Related: `modules/DeviceLayout`, the Roblox skill `rbx-device-simulator-lua`.
