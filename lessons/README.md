@@ -233,7 +233,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [creator-store-malware](creator-store-malware.md): free models hide malware; scan everything
 - [props-face-minus-z](props-face-minus-z.md): fix facing once in the library
 - [moving-groups-one-mesh-per-colour](moving-groups-one-mesh-per-colour.md): an exported moving piece is one mesh per colour; move the group by its name, not per part
-- [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black, split them by colour
+- [glb-import-loses-colours](glb-import-loses-colours.md): slim own .glb files and repaint them; vertex colours come in almost black: split them by colour, or write them as sRGB numbers (Studio reads `COLOR_0` as sRGB)
 - [held-models-grip-by-the-tail](held-models-grip-by-the-tail.md): a thick or flapping model can't sit in the fist (the hand ends up inside it): hold it by the tail, in front; look at it, don't trust weld numbers
 - [handheld-bake-grime-scale](handheld-bake-grime-scale.md): a gun baked near black because the corner grime looked 0.2 studs out on a 0.18-wide object; scale AO to the object, sample the baked map, test materials in Roblox with EditableImage first
 - [tiny-brick-shapes-read-as-crosses](tiny-brick-shapes-read-as-crosses.md): small brick diamonds, octagons and a pole on a wider layer read as crosses; use blocks and chips (small brick balls too: loosen the ball test for small radii)
@@ -455,7 +455,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [upload-pictures-through-an-import-3d-card](upload-pictures-through-an-import-3d-card.md): four particle pictures uploaded in one Import 3D of textured planes; TextureID is the image id
 - [client-numbers-through-a-test-remote](client-numbers-through-a-test-remote.md): client prints never reach the MCP; a temporary probe LocalScript fires frame times, memory and counts to a RemoteEvent the test's server script prints
 - [studio-fps-cap-hides-cost](studio-fps-cap-hides-cost.md): art on and off both held 16.7 ms at the 60 fps cap; measure `Stats.RenderCPUFrameTime` / `RenderGPUFrameTime` per frame (uncapped) and split costs by destroying pieces in one playtest
-- [see-through-sea-layers-cost-gpu](see-through-sea-layers-cost-gpu.md): each see-through Texture on a screen-filling sea part cost ~1.3 ms GPU (HD 520); small shore Decals almost nothing; one layer at most, tuned from the lowest camera
+- [see-through-sea-layers-cost-gpu](see-through-sea-layers-cost-gpu.md): each see-through Texture on a screen-filling sea part cost ~1.3 ms GPU (HD 520); small shore Decals almost nothing; one layer at most, tuned from the lowest camera; hide a sea part fully covered by new tiles (~1 ms)
+- [hide-a-scene-on-the-client](hide-a-scene-on-the-client.md): the spawn harbor showed round the strategy board; hide it on the client during the mode (LocalTransparencyModifier / Enabled, old values saved and put back, late pieces caught, characters every frame) and prove it with drawn-part counts per root
 - [flat-particles-negative-zoffset-sink](flat-particles-negative-zoffset-sink.md): foam with ZOffset -1 sank under the sea at the board camera; 0 and a lifted attachment; a blow seen from above must stay see-through
 - [devtools-invoke-player-first](devtools-invoke-player-first.md): DevTools:Invoke(command, player, ...): without the player the arguments shift and a test runs with no match
 - [luau-cli-in-a-worktree](luau-cli-in-a-worktree.md): the git-ignored luau.exe is missing in a new worktree; point LUAU at the main checkout's copy
