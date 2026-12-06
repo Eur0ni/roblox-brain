@@ -27,3 +27,8 @@ where a known part landed (the lamp's lens), turn and slide it from that. This a
 junction, a building with a door) against where it should be before placing the rest.
 
 Related: `glb-import-faces-backwards`, `editablemesh-preview-from-blender`, `import-leftovers-float-in-the-map`.
+
+**Still true in the December 2026 Studio (Tidewright Q26):** after Import 3D the MeshParts reported Orientation
+(0, 0, 0), not (0, 180, 0), yet the meshes were still turned: without the turn-back the terrain's flat pads sat under
+the wrong houses; with it, heights matched Blender at every test point. Don't trust the reported Orientation; check
+one asymmetric mesh.
