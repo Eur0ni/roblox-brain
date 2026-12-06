@@ -39,3 +39,10 @@ PlaneExtArt, LeakPipeRepair, SpaceArt) had no PrimaryPart in the file at all, re
 wasn't the cause there. The loader returned its empty fallback Model, so the keypads were built with no housing.
 Every exported set has a child named `Root`, so `AssetLoader.find` now sets `PrimaryPart` from it when missing.
 Name the root part the same in every export, and restore from that name.
+
+**Fifth case (Odyssey 9, 2026-12-07): the joints of a rig.** A rigged creature saved as `assets/Kies/Kie.rbxm`
+(Motor6Ds + WeldConstraints for the extra meshes). First the server crashed on `SetNetworkOwner` of a nil PrimaryPart.
+Then, after a live re-sync of the file, every WeldConstraint came in with Part0/Part1 nil and the welded meshes fell
+through the floor; plain Welds lost their parts the same way. Fix that survives: every joint carries a string attribute
+`P0` with its Part0's name, its Part1 is always its parent, and the code that clones the model relinks any nil one by
+name (Odyssey 9 `src/server/Deck/KieModel.luau`). Give every joined part a unique name.
