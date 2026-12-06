@@ -35,12 +35,20 @@ on the real models.
    `Root`: map a part named `Root` to its parent Model's name. A second run of the pack script first gives the parts
    of the last run back to the scene.
 6. **Write the model files:** serialize each model, hex the buffer (`buffer.tostring` > hex), POST it to
-   `receive_rbxm.js <outDir> <port>`, one port per destination folder (`assets/Props`, `backup`, the prototype). Rojo
+   `receive_rbxm.js <outDir> <port>` (a post is capped at 1024 KB: over ~500 KB of model, send the hex in parts with
+   `&part=k&parts=n`), one port per destination folder (`assets/Props`, `backup`, the prototype). Rojo
    builds them like any `.rbxm`.
 7. **Animations:** put the KeyframeSequences in the place, `Selection:Set({ks})` (the Explorer scrolls to it), find
    the blue row with `explorer_row.ps1`, right-click it > **Save / Export** (click it, hover doesn't open it) > **Save
    to Roblox...**. The Asset Configuration window: Title = the name, Creator = **Me**, Off Sale. Save. Read the "ID:"
    line from a cropped picture, then Close.
+   - **Use the Explorer search box, not the scrolled row** (6 Dec 2026, 12 crew clips): the Explorer did not scroll to a
+     sequence low in a long folder, and the blue row it still showed was the last one right-clicked, so one upload
+     went out under the wrong clip. Reliable: type the name in the Explorer search, right-click the filtered row
+     (ServerStorage > Folder > clip: the third row), then **check `Selection:Get()[1]` through the MCP** (the
+     right-click selects the row) and only then Save / Export > Save to Roblox. Script with the two stages:
+     Odyssey 9 `LocalTools/desk/anim_upload_one.ps1` (`-stage find`, MCP check, `-stage save`). The ID line is
+     easiest to read from a full-resolution picture (`Shot ... 3840`).
 8. **Check every id** with `MarketplaceService:GetProductInfo(id)`: AssetTypeId 24 (Animation) and the Creator =
    the game's owner (`game.CreatorId`). An animation only plays in games of the account that owns it.
 9. Builders, first-person playtest, tests twice, register.
