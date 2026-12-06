@@ -21,7 +21,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [loose-pack-may-be-unsaved](loose-pack-may-be-unsaved.md): a pack folder in Workspace may be the only copy of an import; compare with `Assets` before deleting
 - [save-the-place](save-the-place.md): the map must be rebuildable from `tools/`; remind to Ctrl+S
 - [roadmap-commits](roadmap-commits.md): roadmap-only edits go straight to `main`
-- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot; some exports never had one: restore from a child named Root
+- [rojo-rbxm-loses-primarypart](rojo-rbxm-loses-primarypart.md): restore PrimaryPart (and other Refs) in code: the part holding the pivot, not the biggest, and never a moving piece with its own hinge pivot; some exports never had one: restore from a child named Root; rig joints too (Part0/Part1 nil after a live re-sync): a P0 attribute + relink by name
 - [rojo-check-source-before-playtest](rojo-check-source-before-playtest.md): "connected" is not "this change is in Studio": read the script's Source for a marker before a test
 - [test-place-from-files](test-place-from-files.md): branch tests without clicks: `rojo build` a place per commit, run the builder from the MCP, pull changed scripts' Source from a localhost file server
 - [heredoc-eats-backslashes](heredoc-eats-backslashes.md): a regex written through a Git Bash heredoc lost its backslashes; write files with the Write tool and look at the number
@@ -273,7 +273,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [blender-matrix-world-needs-update](blender-matrix-world-needs-update.md): objects made in the same script have an identity `matrix_world` until `view_layer.update()`; export markers all landed on the origin
 - [blender-action-needs-its-slot](blender-action-needs-its-slot.md): Blender 5 animation scripts: an action given without its slot moves nothing (no error), and `action.fcurves` is gone; use `tools/blender-anim` (`assign`, `fcurves`). All animation and cutscene know-how: [animation/](../animation/)
 - [blender-background-renders-on-the-gpu](blender-background-renders-on-the-gpu.md): background EEVEE ran on the laptop iGPU (10 min a frame); `fast_render()` puts Cycles on the NVIDIA card (1 min); black renders = full metal against a black world
-- [blender-script-edit-traps](blender-script-edit-traps.md): an end-of-line comment ate a comma and the script never started (stderr not logged), `obj.copy()` kept "hidden" so no gun rendered; parse every script and log stderr before a render queue
+- [blender-script-edit-traps](blender-script-edit-traps.md): an end-of-line comment ate a comma and the script never started (stderr not logged), `obj.copy()` kept "hidden" so no gun rendered; parse every script and log stderr before a render queue; bmesh reuses freed vertex slots, so tag new verts instead of "index >= N"
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [import-3d-remembers-the-file](import-3d-remembers-the-file.md): re-importing a rebuilt .glb from the same path brought back the old shapes; new name per rebuild, check one size in Studio, one importable file per thing, count `Scene` copies
@@ -469,3 +469,4 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [import-3d-position-is-the-vertex-box](import-3d-position-is-the-vertex-box.md): an imported MeshPart sits at the centre of its world-space vertex box (rotation baked, orientation 0,180,0); `tools/glb-box` computes it from the GLB to 0.001 stud
 - [streamed-guis-miss-init-settings](streamed-guis-miss-init-settings.md): hiding labels at client start missed the 21 that streamed in later; keep the state and apply it on DescendantAdded
 - [shared-ambient-on-the-server-clock](shared-ambient-on-the-server-clock.md): one decorative whale for every player with no server change: server-clock watches, seed from the match number, hand-over only under water
+- [solve-poses-by-forward-kinematics](solve-poses-by-forward-kinematics.md): put a hand exactly on a target (a shoulder, a knee, a door) by searching angles with FK math in Luau, not by eye; runs in Edit or beside a playtest

@@ -21,3 +21,9 @@
 - Apply a hinge transform once: either move the pivot or multiply the object's matrix, not both.
 
 **Rule:** syntax-check before the queue, log stderr, and look at the first picture of every job before calling the round done.
+
+**Third trap (Odyssey 9, 2026-12-07): "new verts = index >= N" is wrong in bmesh.** A helper built a shape into a
+shared bmesh, then moved "its" verts as those with an index past the count before it. `bmesh.ops.create_uvsphere`
+(and ops that delete) reuse freed slots, so old verts got moved too and one part of the Master Key's head blew up to
+13 studs. Fix: tag verts instead: set `v.tag = True` on everything that exists, build, then transform only
+`not v.tag` and tag them. Check each part's dimensions in the log after a build.
