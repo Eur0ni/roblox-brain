@@ -43,3 +43,9 @@ so dark sea colours land near black.
 **Fix:** in the exporter, convert each colour to sRGB before writing it (`c <= 0.0031308 ? 12.92c :
 1.055c^(1/2.4) - 0.055`), and do any mixing in linear first. The re-imported tiles matched the Blender colours.
 When a smooth colour gradient matters (water, ground), this is better than splitting by colour.
+
+## Image-less and Overlay parts come in grey (Tidewright Q26, 6 Dec 2026)
+Pines exported with their needle images imported fine, but the trunk (colour only, no image) came in Studio grey,
+and the needle core's SurfaceAppearance uses AlphaMode Overlay, which shows the part's own Color where the image is
+see-through: grey again. The trees looked white. **Fix:** set Material and Color for those parts in the builder (the
+same table the game already uses for that material, e.g. dark green under needles, brown bark).

@@ -264,6 +264,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [hidden-pieces-for-hit-effects](hidden-pieces-for-hit-effects.md): cracks and rings as hidden pieces of the model, saved hidden; fit the reaction to how often hits come
 - [glb-import-faces-backwards](glb-import-faces-backwards.md): Import 3D turns models 180° (.glb and .obj): turn them before import, or fix a saved .rbxm with rojo build
 - [import-turn-hits-world-placed-packs](import-turn-hits-world-placed-packs.md): the same 180° turn mirrors world-placed pack meshes (forest chunks, roads) about their own centre; check one asymmetric mesh of each kind, place props from a measured feature
+- [reuse-approved-buildings-as-miniatures](reuse-approved-buildings-as-miniatures.md): close zoom shows blocks? clone the approved detailed buildings (LOD1) at miniature scale on the same plots before modelling more; copy tint properties when appending baked materials
+- [raycasts-hit-the-collision-shape](raycasts-hit-the-collision-shape.md): a ray against a MeshPart hits its collision hull (Default fidelity bridges hollows); measure art heights in Blender
 - [blender-hex-colours-linear](blender-hex-colours-linear.md): convert hex to linear in Blender scripts, or every colour looks washed out
 - [eevee-world-volume-goes-black](eevee-world-volume-goes-black.md): a Principled Volume on the World made every EEVEE render black; fake haze with the world colour
 - [prop-pose-as-data](prop-pose-as-data.md): a big Blender prop: joints as data, a block-out with a player and the game camera first, renders beside the concept; dark backs for holes, thick teeth, sparse ferns
