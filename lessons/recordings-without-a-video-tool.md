@@ -13,5 +13,11 @@ second laptop has no ffmpeg and no screen recorder we can drive, and Studio's ow
 4. Optional: a self-contained HTML flipbook (frames as base64, play / pause / speed, captions from the MARK times) for
    reviewers who want to step frame by frame.
 
+**A moving subject (Tidewright whale, 2026-12-06):** a test LocalScript camera bound at `RenderPriority.Last + 6`
+follows the model and sends a line with the Unix-ms time whenever its playing animation tracks change (told apart by
+`track.Length`). The server test script changes the zoom on those lines; the screenshot loop runs on its own clock
+(Unix-ms file names), and the frames are picked by the reported times. Two surfacings of a rare animal took one
+4-minute playtest. A "hide the HUD" test mode does not survive the game rebuilding its HUD: check the frames.
+
 Tools: `tools/flipbook/` (resize.ps1, frames_to_mp4.py, build.js).
 Related: [[mcp-capture-works-in-playtest]], [[render-memory-follows-pixels]].
