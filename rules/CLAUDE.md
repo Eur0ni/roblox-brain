@@ -49,9 +49,8 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
 - After a change, say what to test. If the MCP is connected, playtest yourself and read the Output.
 - **Never more than 2 Studio windows** (Zrzy69, 2026-12-07): the person's own game window and at most 1 test copy.
   Reuse that one test copy for all test work (close it, `rojo build` over the same file, open it again); never open
-  a new one beside it. Before opening Studio check the memory in use: above 24 GB, close something first. Close
-  every window you opened when the task ends, and end every log entry with the list of open Studio windows
-  (`lessons/two-studio-windows.md`).
+  a new one beside it. Close every window you opened when you're done with it, and end every log entry with the
+  list of open Studio windows (`lessons/two-studio-windows.md`).
 
 ## Quality rules (check before calling visual work done)
 - No crowns, anywhere.
