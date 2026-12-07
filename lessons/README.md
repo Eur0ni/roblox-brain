@@ -219,6 +219,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [ordered-datastore-big-numbers](ordered-datastore-big-numbers.md): a leaderboard stores the logarithm (numbers pass 9e18) and shows the best ever (`UpdateAsync` + `math.max`)
 - [edge-effects-need-a-full-screen-layer](edge-effects-need-a-full-screen-layer.md): edge glows and flashes need `ScreenInsets = None` or they stop short of the glass on a notched phone; guide bubbles need their own scale by screen; an overlap check for the phone previews
 - [clocktime-dusk-goes-black](clocktime-dusk-goes-black.md): `ClockTime` just past 18 is a black night; dusk and sunset at about 17.6-17.8
+- [decorate-client-copies-per-copy](decorate-client-copies-per-copy.md): effects added to copies another module creates and drops: count and remember them per copy in weak-keyed tables; a global counter said 83 smokes with two islands on screen
 - [spin-parts-round-a-shared-middle](spin-parts-round-a-shared-middle.md): set loose parts' `PivotOffset` to a shared middle, and a per-part spinner turns them all round it (portal swirls, holograms)
 
 ## Models and art
@@ -277,6 +278,8 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [blender-background-renders-on-the-gpu](blender-background-renders-on-the-gpu.md): background EEVEE ran on the laptop iGPU (10 min a frame); `fast_render()` puts Cycles on the NVIDIA card (1 min); black renders = full metal against a black world
 - [blender-script-edit-traps](blender-script-edit-traps.md): an end-of-line comment ate a comma and the script never started (stderr not logged), `obj.copy()` kept "hidden" so no gun rendered; parse every script and log stderr before a render queue; bmesh reuses freed vertex slots, so tag new verts instead of "index >= N"
 - [save-to-file-remembers-folder](save-to-file-remembers-folder.md): give the full `assets/<Folder>` path; when they say done, find the file and move it
+- [import-3d-drops-unweighted-bones](import-3d-drops-unweighted-bones.md): helper bones with no weights vanish on Import 3D and the import can swap sides; find forward from weighted bones and read limb directions from the imported rest pose
+- [big-glb-import-click-too-early](big-glb-import-click-too-early.md): a 24 MB .glb was still loading when the helper clicked Import, so nothing happened; wait 60 s for big files and count the MeshParts that arrived
 - [import-3d-scene-wrapper](import-3d-scene-wrapper.md): imports land in `Workspace.Scene`; batch models in one .glb; delete the Workspace copies once saved
 - [import-3d-remembers-the-file](import-3d-remembers-the-file.md): re-importing a rebuilt .glb from the same path brought back the old shapes; new name per rebuild, check one size in Studio, one importable file per thing, count `Scene` copies
 - [colliders-from-the-blender-script](colliders-from-the-blender-script.md): an imported scene's MeshParts can't collide usefully; the Blender script writes a Luau collider list from the same numbers, the builder makes invisible parts; check with red colliders in one picture
