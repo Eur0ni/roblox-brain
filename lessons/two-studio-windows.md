@@ -9,16 +9,17 @@ Blender running. Zrzy69 made it a rule.
 - At most 2 Studio windows: the person's own game window and 1 test copy.
 - One test copy file for all test work, for example `claude-log/test-copies/TestCopy.rbxl`: close its window,
   `rojo build -o` over the same file, open it again. A new job is not a reason for a new file.
-- Before opening Studio, read the memory in use. Above 24 GB: close something of yours first; if nothing of yours is
-  open, tell the person instead of opening.
 - Close every window you opened when the task ends. Screenshots in the log are what the person looks at, not a
   window left open.
 - End every log entry with the list of open Studio windows.
 
+**No memory check (Zrzy69, 2026-12-07, the same evening):** the first version of this rule also said "check the memory
+before opening Studio; above 24 GB close something first". With a game, a browser and Discord open the PC sat at
+31 GB all evening, none of it Claude's to close, so the check only blocked the work. He removed it: the window
+count is the rule.
+
 **How:**
 ```powershell
-$os = Get-CimInstance Win32_OperatingSystem
-[math]::Round(($os.TotalVisibleMemorySize - $os.FreePhysicalMemory) / 1MB, 1)   # GB in use
 Get-Process RobloxStudioBeta | Select-Object Id, MainWindowTitle                 # the open windows
 ```
 Close only a window this session opened (`Stop-Process -Id <its id>`): a test copy has nothing to save, the map is
