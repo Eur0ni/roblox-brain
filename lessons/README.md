@@ -406,6 +406,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [click-only-in-your-own-window](click-only-in-your-own-window.md): two agents, one desk: fixed-point clicks landed in the other Studio; `tools/desk-click/safe-click.ps1` checks the window in front first
 - [edit-through-script-files](edit-through-script-files.md): bigger edits on Windows go through a Node script file; CRLF files; no Python
 - [icons-and-thumbnails-taste](icons-and-thumbnails-taste.md): icons speak for themselves; thumbnails illustrated like the "+1" games; let him do avatar likeness
+- [two-studio-windows](two-studio-windows.md): 4 Studio windows and 36 GB in use: at most the person's game and 1 reused test copy, check memory (24 GB) before opening, close what you opened, list the open windows in every log entry
 - [jakubs-laptop](jakubs-laptop.md): it crashes and runs short of memory; Rojo in its own window; Studio fps on the second screen; where files land; Blender renders crawl while a game runs
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
 - [watch-videos-captions-first](watch-videos-captions-first.md): the video skill uses YouTube's captions and skips Gemini, so test the Gemini key on a local clip with no captions; analyze a long video first, then look only at the screens with numbers; a tutorial is one person's (often sponsored) view: check it against our numbers
