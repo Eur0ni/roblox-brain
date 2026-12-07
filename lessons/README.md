@@ -408,6 +408,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [click-only-in-your-own-window](click-only-in-your-own-window.md): two agents, one desk: fixed-point clicks landed in the other Studio; `tools/desk-click/safe-click.ps1` checks the window in front first
 - [edit-through-script-files](edit-through-script-files.md): bigger edits on Windows go through a Node script file; CRLF files; no Python
 - [icons-and-thumbnails-taste](icons-and-thumbnails-taste.md): icons speak for themselves; thumbnails illustrated like the "+1" games; let him do avatar likeness
+- [mesh-upload-rate-limit](mesh-upload-rate-limit.md): Import 3D ends in a red cross with no message: the log file says "Rate limit exceeded for Mesh uploads"; one small file per model goes through; opening the importer, the file name and the Creator check without the person's keyboard
 - [two-studio-windows](two-studio-windows.md): 4 Studio windows open at once: at most the person's game and 1 reused test copy, close what you opened, list the open windows in every log entry (the memory check was dropped)
 - [jakubs-laptop](jakubs-laptop.md): it crashes and runs short of memory; Rojo in its own window; Studio fps on the second screen; where files land; Blender renders crawl while a game runs
 - [big-batches](big-batches.md): the owner likes big batches and one report at the end
