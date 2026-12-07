@@ -39,6 +39,7 @@ rule. Add a new note when something costs us time, and add it to this list.
 - [backticks-in-node-e-run-in-bash](backticks-in-node-e-run-in-bash.md): backticks inside `node -e "..."` run as shell commands in Git Bash; edits with backticks go in a script file
 
 ## Studio MCP and testing
+- [tests-that-assume-todays-date](tests-that-assume-todays-date.md): 2 tests went red with no code change when a street's date passed; a test that touches a date rule sets the game clock first and resets it after
 - [dev-jump-keeps-npc-state](dev-jump-keeps-npc-state.md): a companion stuck at a door after dev jumps: only reset() cleared his cooldown and door, and the jump skipped it while he had a body; reset singletons on every jump that isn't the natural next step, run live specs back to back twice
 - [review-at-real-speed](review-at-real-speed.md): "the walk pose never plays" was a 0.4 s review walk at the rig's default speed; demo commands use the game's real numbers, last seconds per state and log what played
 - [a-test-with-no-checks-is-a-skip](a-test-with-no-checks-is-a-skip.md): "no map: return" counted as a pass; count expect calls per case, report zero as SKIP, give each new check a planted defect
