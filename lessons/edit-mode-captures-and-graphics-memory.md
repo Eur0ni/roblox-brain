@@ -17,3 +17,5 @@
 **Rule:** in Edit mode, aim the camera from code and capture without camera arguments. Never report Edit-mode
 graphics memory as a performance result. Temporary preview models get a `_` name and are destroyed in the same
 session (check `workspace` for `_` leftovers before saving).
+
+**Also (Snow Day Shovelers, 2026-12-07):** with camera arguments it did work when the call was sent alone (a few seconds each), and hung when three were sent at once: the calls share one camera, so send one, wait, send the next. The same Studio hung on `get_console_output` and `LogService:GetLogHistory()`; a `LogService.MessageOut` listener for a few seconds worked.
