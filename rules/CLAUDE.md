@@ -47,6 +47,11 @@ CLAUDE.md with its details. If the two disagree, the game's own file wins.
   `module:Clone()` to skip the require cache. If Roblox blocks that ("Capabilities"), press the
   game's DEV panel with mouse input instead. Details: `roblox-playtest` skill.
 - After a change, say what to test. If the MCP is connected, playtest yourself and read the Output.
+- **Never more than 2 Studio windows** (Zrzy69, 2026-12-07): the person's own game window and at most 1 test copy.
+  Reuse that one test copy for all test work (close it, `rojo build` over the same file, open it again); never open
+  a new one beside it. Before opening Studio check the memory in use: above 24 GB, close something first. Close
+  every window you opened when the task ends, and end every log entry with the list of open Studio windows
+  (`lessons/two-studio-windows.md`).
 
 ## Quality rules (check before calling visual work done)
 - No crowns, anywhere.
