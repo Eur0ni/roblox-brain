@@ -19,5 +19,15 @@ follows the model and sends a line with the Unix-ms time whenever its playing an
 (Unix-ms file names), and the frames are picked by the reported times. Two surfacings of a rare animal took one
 4-minute playtest. A "hide the HUD" test mode does not survive the game rebuilding its HUD: check the frames.
 
-Tools: `tools/flipbook/` (resize.ps1, frames_to_mp4.py, build.js).
-Related: [[mcp-capture-works-in-playtest]], [[render-memory-follows-pixels]].
+**Real time (Tidewright Q28, 2026-12-08):** `tools/flipbook/bgclip.ps1` grabs the Studio window with `PrintWindow`
+in a tight loop (9-11 frames a second on the 8 GB laptop) without bringing it to the front, so the person's screen is
+untouched, and writes `start.txt` (the wall clock of frame 0) beside `times.txt`. The play script prints
+`[view] name HH:mm:ss.SSS` lines; `cut_clips.js` cuts the capture into clips and stills by those times and prints the
+frame rate to give `frames_to_mp4.py`, so the MP4 plays at real speed. Two traps:
+- **Do not capture while the machine is busy** (a Blender encode in the background): PowerShell started 3-4 s late
+  and the grabs came late too (6 fps), so every still showed the next view. Before `start.txt` the start time was
+  guessed; now it is measured, but a busy capture is still thrown away and repeated.
+- **Check a sheet of the stills against their labels** before they go in a review: a one-view shift is easy to miss.
+
+Tools: `tools/flipbook/` (bgclip.ps1, cut_clips.js, resize.ps1, frames_to_mp4.py, build.js).
+Related: [[mcp-capture-works-in-playtest]], [[render-memory-follows-pixels]], [[small-animals-at-strategy-zoom]].
