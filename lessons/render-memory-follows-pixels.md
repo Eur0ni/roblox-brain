@@ -16,3 +16,7 @@ the seventh met a busier machine.
 - Run long renders in the foreground, job by job: Claude Code may stop a background shell when memory runs short
   while the session is idle, and then it must not be restarted without the person's say.
 - Do not lower the resolution or denoiser settings of a set that is half done: the review compares the pictures.
+- **The stop takes every background job with it**, local servers too (Tidewright Q28, 7-8 Dec: twice, with Studio, a
+  browser and Steam open beside Blender). Ask the person before closing their apps; once they said "close whatever you
+  need", closing Studio, the browser and the launcher before the Blender chain let it finish, and Studio was rebuilt
+  afterwards from files ([[check-a-saved-place-against-the-commit]]).
