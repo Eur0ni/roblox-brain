@@ -27,3 +27,7 @@ once ticked "Import as Package"; the check stopped it.
 - In a published place the MCP's `HttpService` calls to `127.0.0.1` are refused ("not in the Assistant HTTP
   allowlist"); in an unpublished test copy they work. So files can be pushed into a test copy, not into the person's
   game. That needs Rojo connected.
+- While the "Open 3D File" dialog is open, the Studio process's `MainWindowTitle` can read empty, so a script that
+  finds the test copy by its title finds nothing. Remember the process id when you open the test copy and pass it in.
+- When the crops don't match, do it in steps and look at a picture between them: unfold, pick the group, read
+  "Creator: <group>", then press Import (Snow Day Shovelers `LocalTools/quiet-import/step.ps1`).
