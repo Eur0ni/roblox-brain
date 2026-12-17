@@ -17,7 +17,8 @@ The Edit side isn't there while a playtest runs, so do it before Play, or wait f
 blocked), Studio still has the old `Source`. Serve the files read-only to Studio instead: a 10-line Node script in the
 scratchpad that answers `GET /src/...` and `/tools/...` from the repo, bound to `127.0.0.1`, exiting by itself after
 15 minutes, run in the background. In Edit mode, `HttpService:GetAsync("http://127.0.0.1:<port>/src/server/X.luau")`
-then `loadstring(text, path)` checks each file. The one exception to "never call `fn`": a module of pure maths that
+then `loadstring(text, path)` checks each file. (Tidewright, 2026-12-17: on that Studio `HttpService` refused every
+`http://127.0.0.1:<port>` request but `http://localhost:<port>` worked; if one is refused, try the other.) The one exception to "never call `fn`": a module of pure maths that
 touches no Instance and changes nothing (a boss's poses) may run with a stub `script`/`require` (`setfenv`), called
 over its whole timeline to look for nil maths and NaN. It reaches nothing the sandbox guards, so it's a test, not a
 way round it.

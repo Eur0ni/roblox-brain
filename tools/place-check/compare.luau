@@ -2,7 +2,7 @@
 -- Run in Studio (the MCP's run_code, Edit mode) after code_manifest.js wrote code_manifest.json into a folder served
 -- on localhost (e.g. tools/studio-desk/serve_luau.js <folder> 8776). Prints: checked N, differ, missing, extra.
 -- Edit the URL and ROOTS for the game. Lesson: lessons/check-a-saved-place-against-the-commit.md
-local URL = "http://127.0.0.1:8776/code_manifest.json"
+local URL = "http://127.0.0.1:8776/code_manifest.json" -- if Studio refuses 127.0.0.1, use http://localhost:8776 (2026-12-17)
 local ROOTS = {
 	["ServerScriptService/Server"] = game:GetService("ServerScriptService"):FindFirstChild("Server"),
 	["StarterPlayer/StarterPlayerScripts/Client"] = game:GetService("StarterPlayer").StarterPlayerScripts:FindFirstChild("Client"),
