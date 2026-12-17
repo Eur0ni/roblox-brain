@@ -9,7 +9,7 @@ clicks:
    game here). Compile every script with `loadstring` (never called).
 3. Changed a script afterwards? A tiny Node server serves the worktree's `src/` and `tools/` on `127.0.0.1`
    (GET `/f?p=<path>`); in Edit mode the MCP sets `script.Source` from `HttpService:GetAsync(url .. "&t=" .. os.clock())`.
-   Server modules load once per Play: stop, pull, play.
+   Server modules load once per Play: stop, pull, play. If Studio refuses `127.0.0.1`, use `localhost` (2026-12-17).
 4. Bigger changes: just build a new place from the new commit and open it. Close only that window (by its title).
 
 **Rule:** for branch tests, prefer a place built from the files over a Rojo-served shared place: it needs no clicks,
